@@ -1,9 +1,3 @@
-<<<<<<< HEAD
-import Loginform from './components/Loginform'
-
-export default function LoginPage() {
-  return <Loginform />
-=======
 import Link from 'next/link'
 import { ButtonLink } from '@/components/ui/button'
 
@@ -35,5 +29,5 @@ export default function LoginPage() {
       </div>
     </main>
   )
->>>>>>> e9c8e8f (feat: add landing page and sidenav)
 }
+
