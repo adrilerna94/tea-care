@@ -30,10 +30,9 @@ Web app to support caregivers and therapists of children with ASD (TEA). This is
 
 ```
 # app/
-# ├── layout.tsx
-# ├── (landing)/
-# │   ├── layout.tsx
-# │   └── page.tsx
+# |__ page.tsx
+# |__ layout.tsx
+# |
 # ├── (auth)/
 # │   ├── login/
 # │   │   └── page.tsx
@@ -80,7 +79,7 @@ Web app to support caregivers and therapists of children with ASD (TEA). This is
 # │       │   ├── types/
 # │       │   │   └── index.ts
 # │       │   └── components/
-# │       │       
+# │       │
 # │       ├── roles/
 # │       │   ├── page.tsx
 # │       │   ├── data.ts
@@ -91,7 +90,6 @@ Web app to support caregivers and therapists of children with ASD (TEA). This is
 # ├── globals.css
 # └── favicon.ico
 ```
-
 
 ## Development Setup
 

@@ -1,10 +1,10 @@
-import Landingsidenav from './Landingsidenav'
+import HomeSidenav from './home-sidenav'
 
 export default function Home() {
   return (
     <main className="min-h-screen">
       <div className="grid min-h-screen grid-cols-[250px_1fr]">
-        <Landingsidenav />
+        <HomeSidenav />
 
         <section className="bg-[#f3f5f7]">
           <div className="h-[220px] w-full border-b border-slate-200 bg-slate-200" />
