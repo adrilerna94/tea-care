@@ -1,6 +1,6 @@
-import Landingsidenav from './Landingsidenav'
+import Landingsidenav from './landing-sidenav'
 
-export default function Home() {
+export default function Landing() {
   return (
     <main className="min-h-screen">
       <div className="grid min-h-screen grid-cols-[250px_1fr]">

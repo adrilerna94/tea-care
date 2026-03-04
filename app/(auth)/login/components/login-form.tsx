@@ -1,5 +1,4 @@
-// app/(auth)/login/page.tsx
-export default function LoginPage() {
+export default function LoginForm() {
   return (
     <main className="min-h-screen grid place-items-center bg-[#f3f5f7]">
       <div className="border border-slate-200 bg-white px-10 py-8 shadow-sm">
