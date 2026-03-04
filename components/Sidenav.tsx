@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { ButtonLink } from '@/components/ui/button'
 
-export default function SideNav() {
+export default function Sidenav() {
   return (
     <aside className="relative border-r border-slate-200 bg-white p-6">
       <div className="flex">
