@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
 import { ButtonLink } from '@/components/ui/button'
-import { setAuth } from '@/lib/auth'
-import { API_BASE } from '@/lib/api'
+import { setAuth } from '@/auth/actions'
+
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? ''
 
 function LoginForm() {
   const router = useRouter()
