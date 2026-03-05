@@ -6,7 +6,7 @@ import type {
   ReactNode,
 } from 'react'
 
-function cn(...classes: Array<string | undefined | false>) {
+export function cn(...classes: Array<string | undefined | false>) {
   return classes.filter(Boolean).join(' ')
 }
 
