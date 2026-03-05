@@ -1,4 +1,5 @@
 import './globals.css'
+import { SidebarContainer } from '@/components/sidebar-container'
 
 export const metadata = {
   title: 'TEA Care',
@@ -8,7 +9,9 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body className="min-h-screen bg-slate-50">
+        <SidebarContainer>{children}</SidebarContainer>
+      </body>
     </html>
   )
 }
