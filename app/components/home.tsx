@@ -1,6 +1,3 @@
-//import { SidebarContainer } from '@/components/sidebar-container'
-
-// app/(protected)/dashboard/page.tsx  (o donde sea tu home protegida)
 export default function Home() {
   return (
     <>
