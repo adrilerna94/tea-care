@@ -17,13 +17,25 @@ export function useLoginForm(next: string) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError(null)
+
+    const KNOWN_EMAILS = ['terapeuta@gmail.com', 'cuidador@gmail.com', 'admin@gmail.com']
+
+    const normalizedEmail = email.trim().toLowerCase()
+
+    // MVP (login simulado): si el email no está en los de prueba -> register
+    // TODO: cuando el backend distinga USER_NOT_FOUND (404 o code),
+    // usar esa respuesta en vez de esta lista.
+    if (normalizedEmail && !KNOWN_EMAILS.includes(normalizedEmail)) {
+      router.push(`/register?email=${encodeURIComponent(normalizedEmail)}`)
+      return
+    }
     setLoading(true)
 
     try {
       const res = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
+        body: JSON.stringify({ email: normalizedEmail, password }),
       })
 
       const data = await res.json().catch(() => ({}))
