@@ -1,50 +1,16 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { ButtonLink } from '@/components/ui/button'
-import { setAuth } from '@/auth/actions'
-
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? ''
+import { useLoginForm } from '../hooks/use-login-form'
 
 export default function LoginForm() {
-  const router = useRouter()
   const searchParams = useSearchParams()
   const next = searchParams.get('next') ?? '/dashboard'
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [loading, setLoading] = useState(false)
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setError(null)
-    setLoading(true)
-
-    try {
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
-      })
-
-      const data = await res.json().catch(() => ({}))
-
-      if (!res.ok) {
-        setError(data?.message ?? 'Error al iniciar sesión')
-        return
-      }
-
-      await setAuth({ accessToken: data.accessToken, role: data.role, user: data.user })
-      router.replace(next)
-    } catch {
-      setError('Error de conexión')
-    } finally {
-      setLoading(false)
-    }
-  }
+  const { email, setEmail, password, setPassword, error, loading, handleSubmit } =
+    useLoginForm(next)
 
   return (
     <main className="min-h-screen bg-[#f3f5f7]">
