@@ -35,13 +35,6 @@ export default function RegisterPage() {
             <ButtonLink href="/login" variant="primary" className="w-full justify-center">
               Iniciar sesión
             </ButtonLink>
-
-            <Link
-              href="/"
-              className="text-center text-sm font-semibold text-slate-800 hover:underline"
-            >
-              Volver a la landing
-            </Link>
           </div>
         </section>
       </div>
