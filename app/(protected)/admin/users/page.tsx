@@ -18,8 +18,8 @@ export default function AdminUsersPage() {
         user.fullName.toLowerCase().includes(search.toLowerCase()) ||
         user.email.toLowerCase().includes(search.toLowerCase())
 
-      const matchesRole = role === 'all' ? true : user.role === role
-      const matchesStatus = status === 'all' ? true : user.status === status
+      const matchesRole = role === 'all' || user.role === role
+      const matchesStatus = status === 'all' || user.status === status
 
       return matchesSearch && matchesRole && matchesStatus
     })
