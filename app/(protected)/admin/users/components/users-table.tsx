@@ -13,11 +13,11 @@ export default function UsersTable({ users }: UsersTableProps) {
         <table className="min-w-full text-left">
           <thead className="bg-slate-50">
             <tr className="text-sm text-slate-500">
-              <th className="px-6 py-4 font-medium">Name</th>
+              <th className="px-6 py-4 font-medium">Nombre</th>
               <th className="px-6 py-4 font-medium">Email</th>
-              <th className="px-6 py-4 font-medium">Role</th>
-              <th className="px-6 py-4 font-medium">Status</th>
-              <th className="px-6 py-4 font-medium">Actions</th>
+              <th className="px-6 py-4 font-medium">Rol</th>
+              <th className="px-6 py-4 font-medium">Estado</th>
+              <th className="px-6 py-4 font-medium">Acciones</th>
             </tr>
           </thead>
 
@@ -36,10 +36,10 @@ export default function UsersTable({ users }: UsersTableProps) {
                 <td className="px-6 py-4">
                   <div className="flex gap-2">
                     <Button variant="ghost" className="px-3 py-1.5">
-                      Edit
+                      Editar
                     </Button>
                     <Button variant="ghost" className="px-3 py-1.5">
-                      Delete
+                      Borrar
                     </Button>
                   </div>
                 </td>

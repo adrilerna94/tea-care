@@ -35,10 +35,10 @@ export default function UsersFilters({
           }
           className="rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400"
         >
-          <option>Todos los roles</option>
-          <option>Admin</option>
-          <option>Terapeuta</option>
-          <option>Cuidador</option>
+          <option value="all">Todos los roles</option>
+          <option value="admin">Admin</option>
+          <option value="therapist">Terapeuta</option>
+          <option value="caregiver">Cuidador</option>
         </select>
 
         <select
@@ -48,10 +48,10 @@ export default function UsersFilters({
           }
           className="rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400"
         >
-          <option>Todos los estados</option>
-          <option>Active</option>
-          <option>Inactive</option>
-          <option>Pending</option>
+          <option value="all">Todos los estados</option>
+          <option value="active">Activo</option>
+          <option value="inactive">Inactivo</option>
+          <option value="pending">Pendiente</option>
         </select>
       </div>
     </div>
