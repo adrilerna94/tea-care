@@ -1,4 +1,5 @@
 import { mockUsers } from './data'
+import UsersTable from './components/users-table'
 
 export default function AdminUsersPage() {
   return (
@@ -6,6 +7,10 @@ export default function AdminUsersPage() {
       <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Users</h1>
 
       <p className="mt-2 text-sm text-slate-500">Total mock users: {mockUsers.length}</p>
+
+      <div className="mt-6">
+        <UsersTable users={mockUsers} />
+      </div>
     </section>
   )
 }
