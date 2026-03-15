@@ -18,7 +18,7 @@ type ButtonProps<C extends ElementType> = {
 } & ComponentPropsWithoutRef<C>
 
 const base =
-  'inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400'
+  'inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50 disabled:pointer-events-none'
 function styles(variant: Variant) {
   return variant === 'ghost'
     ? 'border border-slate-200 bg-white text-slate-800 hover:bg-slate-100'
