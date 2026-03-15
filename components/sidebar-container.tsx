@@ -144,7 +144,17 @@ export function SidebarContainer({ children }: { children: React.ReactNode }) {
         >
           {open ? '✕' : '☰'}
         </button>
-        <span className="font-semibold">TEA Care</span>
+
+        <Link href="/" className="flex items-center gap-2">
+          <Image
+            src="/logo1.png"
+            alt="TEA Care"
+            width={50}
+            height={50}
+            priority
+            className="h-14 w-14 object-contain"
+          />
+        </Link>
       </header>
 
       <div className="md:grid md:min-h-screen md:grid-cols-[250px_1fr]">
