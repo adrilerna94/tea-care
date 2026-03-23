@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useState } from 'react'
 import {
   LayoutDashboard,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/button'
 import { isActive, getSidebarLinks } from '@/auth/utils'
-import { useAuth } from '@/hooks/use-auth'
+import { logoutAction } from '@/app/(auth)/actions'
 import type { ApiRole, NavLink, NavLinkIcon } from '@/auth/types'
 
 const NAV_BUTTON_CLASS = 'w-full max-w-[200px] justify-center gap-2'
@@ -31,26 +31,16 @@ const ICON_MAP: Record<NavLinkIcon, React.ElementType> = {
 }
 
 type SidebarPanelProps = {
-  role: ApiRole | null
+  role: ApiRole
   links: NavLink[]
   onNavClick?: () => void
 }
 
-function SidebarPanel({ role, links, onNavClick }: SidebarPanelProps) {
+function SidebarPanel({ links, onNavClick }: SidebarPanelProps) {
   const pathname = usePathname()
-  const router = useRouter()
-  const { clearAuth } = useAuth()
-  const isAuthed = role !== null
-
-  function handleLogout(e: React.MouseEvent) {
-    e.preventDefault()
-    clearAuth()
-    router.replace('/login')
-  }
 
   return (
     <aside className="flex h-full flex-col border-r border-slate-200 bg-white p-6">
-      {/* Logo = Inicio (centrado) */}
       <div className="flex justify-center">
         <Link href="/" className="inline-flex" onClick={onNavClick}>
           <Image
@@ -64,66 +54,46 @@ function SidebarPanel({ role, links, onNavClick }: SidebarPanelProps) {
         </Link>
       </div>
 
-      {isAuthed && (
-        <nav className="mt-8 flex flex-col items-center gap-2">
-          {(links ?? []).map((l) => {
-            const Icon = ICON_MAP[l.icon]
-            return (
-              <ButtonLink
-                key={l.id}
-                href={l.href}
-                variant={isActive(pathname, l.href) ? 'primary' : 'ghost'}
-                className={NAV_BUTTON_CLASS}
-                onClick={onNavClick}
-              >
-                {Icon && <Icon size={18} />}
-                {l.label}
-              </ButtonLink>
-            )
-          })}
-        </nav>
-      )}
+      <nav className="mt-8 flex flex-col items-center gap-2">
+        {links.map((l) => {
+          const Icon = ICON_MAP[l.icon]
+          return (
+            <ButtonLink
+              key={l.id}
+              href={l.href}
+              variant={isActive(pathname, l.href) ? 'primary' : 'ghost'}
+              className={NAV_BUTTON_CLASS}
+              onClick={onNavClick}
+            >
+              {Icon && <Icon size={18} />}
+              {l.label}
+            </ButtonLink>
+          )
+        })}
+      </nav>
 
-      <div className="mt-auto pt-6">
-        {!isAuthed ? (
-          <div className="flex flex-col items-center gap-3">
-            <ButtonLink
-              href="/login"
-              variant={isActive(pathname, '/login') ? 'primary' : 'ghost'}
-              className={NAV_BUTTON_CLASS}
-              onClick={onNavClick}
-            >
-              Iniciar sesión
-            </ButtonLink>
-            <ButtonLink
-              href="/register"
-              variant={isActive(pathname, '/register') ? 'primary' : 'ghost'}
-              className={NAV_BUTTON_CLASS}
-              onClick={onNavClick}
-            >
-              Regístrate
-            </ButtonLink>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center">
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="inline-flex w-full max-w-[200px] items-center justify-center gap-2 rounded-md border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
-            >
-              Cerrar sesión
-            </button>
-          </div>
-        )}
+      <div className="mt-auto pt-6 flex flex-col items-center">
+        <form action={logoutAction}>
+          <button
+            type="submit"
+            className="inline-flex w-full max-w-[200px] items-center justify-center gap-2 rounded-md border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+          >
+            Cerrar sesión
+          </button>
+        </form>
       </div>
     </aside>
   )
 }
 
-export function SidebarContainer({ children }: { children: React.ReactNode }) {
+type SidebarContainerProps = {
+  role: ApiRole
+  children: React.ReactNode
+}
+
+export function SidebarContainer({ role, children }: SidebarContainerProps) {
   const pathname = usePathname()
-  const { role } = useAuth()
-  const links = role ? getSidebarLinks(role) : []
+  const links = getSidebarLinks(role)
   const [open, setOpen] = useState(false)
 
   const close = useCallback(() => setOpen(false), [])
