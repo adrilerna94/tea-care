@@ -1,15 +1,3 @@
-export type Role = 'admin' | 'terapeuta' | 'cuidador'
-
-export type User = {
-  id: string
-  email: string
-  role: Role
-}
-
-export type Session = {
-  user: User
-}
-
 /** Icon name from lucide-react */
 export type NavLinkIcon =
   | 'LayoutDashboard'
@@ -27,18 +15,15 @@ export type NavLink = {
   icon: NavLinkIcon
 }
 
-/** Role from API: admin | terapeuta | cuidador */
-export type ApiRole = 'admin' | 'terapeuta' | 'cuidador'
-export type LoginBody = { email?: string; password?: string }
+/** Role values as returned by the backend API. */
+export type ApiRole = 'therapist' | 'carer' | 'admin'
 
-export type AuthUser = {
-  id: string
+/** DTO returned by POST /api/v1/auth/login and POST /api/v1/auth/register */
+export type AuthResponse = {
+  id: number
   email: string
-  name: string
-}
-
-export type AuthData = {
-  accessToken: string
+  userName: string
+  fullName: string
+  token: string
   role: ApiRole
-  user: AuthUser
 }
