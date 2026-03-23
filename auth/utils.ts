@@ -1,11 +1,15 @@
 import type { ApiRole, NavLink } from './types'
 
-/** Comprueba si href es la ruta activa. Excluir para el logo (href="/"). */
+/** Returns true if href is the currently active route. Excluded for the logo (href="/"). */
 export function isActive(pathname: string, href: string): boolean {
   if (href === '/') return false
   return pathname === href || pathname.startsWith(href + '/')
 }
 
+/**
+ * Returns the sidebar navigation links for a given role.
+ * This is the single source of truth for role-based navigation.
+ */
 export function getSidebarLinks(role: ApiRole): NavLink[] {
   const base: NavLink[] = [
     { id: 'dashboard', href: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
@@ -31,10 +35,10 @@ export function getSidebarLinks(role: ApiRole): NavLink[] {
     ]
   }
 
-  if (role === 'cuidador') {
+  if (role === 'carer') {
     return [...base, { id: 'sos', href: '/sos', label: 'SOS', icon: 'AlertCircle' }]
   }
 
-  // terapeuta: solo base
+  // therapist: base links only
   return base
 }
