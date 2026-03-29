@@ -2,13 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Full viewport for mobile modals */
+/*
+ * Radix Select envuelve el listado con `react-remove-scroll`, que mide el ancho de la scrollbar
+ * y aplica padding/margin derechos al `body` (atributo `data-scroll-locked`).
+ * Con `scrollbar-gutter: stable` en `html` ese hueco ya está reservado en el layout, así que
+ * la compensación del body duplica el efecto y provoca un shift lateral en desktop.
+ */
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body[data-scroll-locked] {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* Full viewport para modales móvil; sin `100vw` (evita overflow-x por barra de scroll) */
 .mobile-modal-backdrop {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100dvh;
   min-height: -webkit-fill-available;
 }
 

@@ -1,0 +1,55 @@
+import type { User } from './types'
+
+/** Datos de ejemplo alineados con `UserListResponse` del API (solo referencia / pruebas locales). */
+export const mockUsers: User[] = [
+  {
+    id: '00000000-0000-0000-0000-000000000001',
+    email: 'admin@gmail.com',
+    userName: 'admin',
+    isActive: true,
+    role: 'Admin',
+    extended: {
+      userId: '00000000-0000-0000-0000-000000000001',
+      firstName: 'Admin',
+      lastName: 'Principal',
+      phone: null,
+      city: 'Madrid',
+      address: null,
+      postalCode: null,
+      municipality: null,
+      province: null,
+      createdAt: new Date().toISOString(),
+      lastUpdateAt: null,
+      isDeleted: false,
+    },
+  },
+  {
+    id: '00000000-0000-0000-0000-000000000002',
+    email: 'terapeuta@gmail.com',
+    userName: 'terapeuta1',
+    isActive: true,
+    role: 'Terapeuta',
+    extended: {
+      userId: '00000000-0000-0000-0000-000000000002',
+      firstName: 'María',
+      lastName: 'Terapeuta',
+      phone: '600000000',
+      city: 'Barcelona',
+      address: null,
+      postalCode: null,
+      municipality: null,
+      province: null,
+      createdAt: new Date().toISOString(),
+      lastUpdateAt: null,
+      isDeleted: false,
+    },
+  },
+  {
+    id: '00000000-0000-0000-0000-000000000003',
+    email: 'cuidador@gmail.com',
+    userName: 'cuidador1',
+    isActive: false,
+    role: 'Cuidador',
+    extended: null,
+  },
+]
