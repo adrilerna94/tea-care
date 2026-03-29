@@ -1,19 +1,12 @@
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
+import { requireAuth } from '@/server/auth/session'
 import { SidebarContainer } from '@/components/sidebar-container'
-import type { ApiRole } from '@/auth/types'
 
 export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const cookieStore = await cookies()
-  const role = cookieStore.get('auth_role')?.value as ApiRole | undefined
+  const session = await requireAuth()
 
-  if (!role) {
-    redirect('/login')
-  }
-
-  return <SidebarContainer role={role}>{children}</SidebarContainer>
+  return <SidebarContainer role={session.role}>{children}</SidebarContainer>
 }

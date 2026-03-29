@@ -32,6 +32,7 @@ type AppFormReturn<TValues extends FieldValues> = {
   getFieldState: UseFormReturn<TValues>['getFieldState']
   watch: UseFormReturn<TValues>['watch']
   setValue: UseFormReturn<TValues>['setValue']
+  reset: UseFormReturn<TValues>['reset']
 }
 
 /**
@@ -80,5 +81,6 @@ export function useAppForm<TValues extends FieldValues>(
     getFieldState: form.getFieldState,
     watch: form.watch,
     setValue: form.setValue,
+    reset: form.reset,
   }
 }

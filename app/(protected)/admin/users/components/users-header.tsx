@@ -1,9 +1,15 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 
-export default function UsersHeader() {
+type UsersHeaderProps = {
+  onCreateUser?: () => void
+}
+
+export default function UsersHeader({ onCreateUser }: UsersHeaderProps) {
   return (
-    <div className="mb-6 flex items-center justify-between">
-      <div>
+    <div className="mb-6 flex min-w-0 items-center justify-between gap-4">
+      <div className="min-w-0">
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
           Usuarios
         </h1>
@@ -12,7 +18,13 @@ export default function UsersHeader() {
         </p>
       </div>
 
-      <Button>Crear usuario</Button>
+      <Button
+        type="button"
+        onClick={onCreateUser}
+        className="hidden shrink-0 md:inline-flex"
+      >
+        Crear usuario
+      </Button>
     </div>
   )
 }

@@ -31,7 +31,6 @@ const ICON_MAP: Record<NavLinkIcon, React.ElementType> = {
 }
 
 type SidebarPanelProps = {
-  role: ApiRole
   links: NavLink[]
   onNavClick?: () => void
 }
@@ -72,7 +71,7 @@ function SidebarPanel({ links, onNavClick }: SidebarPanelProps) {
         })}
       </nav>
 
-      <div className="mt-auto pt-6 flex flex-col items-center">
+      <div className="mt-auto flex flex-col items-center pt-6">
         <form action={logoutAction}>
           <button
             type="submit"
@@ -104,7 +103,6 @@ export function SidebarContainer({ role, children }: SidebarContainerProps) {
 
   return (
     <div className="min-h-screen">
-      {/* Mobile topbar - always visible */}
       <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3 md:hidden">
         <button
           type="button"
@@ -129,13 +127,12 @@ export function SidebarContainer({ role, children }: SidebarContainerProps) {
 
       <div className="md:grid md:min-h-screen md:grid-cols-[250px_1fr]">
         <div className="hidden md:sticky md:top-0 md:block md:h-screen">
-          <SidebarPanel role={role} links={links} />
+          <SidebarPanel links={links} />
         </div>
 
-        <main className="min-h-screen bg-[#f3f5f7]">{children}</main>
+        <main className="min-h-screen min-w-0 bg-[#f3f5f7]">{children}</main>
       </div>
 
-      {/* Mobile: full-screen overlay + modal (100vw x 100dvh) */}
       {open && (
         <div
           className="mobile-modal-backdrop fixed left-0 top-0 z-50 md:hidden"
@@ -162,7 +159,7 @@ export function SidebarContainer({ role, children }: SidebarContainerProps) {
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-auto">
-              <SidebarPanel role={role} links={links} onNavClick={close} />
+              <SidebarPanel links={links} onNavClick={close} />
             </div>
           </div>
         </div>
