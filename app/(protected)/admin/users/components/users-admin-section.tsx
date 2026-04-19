@@ -9,6 +9,7 @@ import {
 } from '../types'
 import UsersFilters from './users-filters'
 import UsersTable from './users-table'
+import UsersCardList from './users-card-list'
 
 type UsersAdminSectionProps = {
   initialUsers: User[]
@@ -82,11 +83,23 @@ export default function UsersAdminSection({
         onRoleChange={onRoleChange}
         onStatusChange={onStatusChange}
       />
-      <UsersTable
-        users={filteredUsers}
-        onEditUser={onEditUser}
-        onDeleteUser={onDeleteUser}
-      />
+      {/* Visible de xs hasta xl */}
+      <div className="2xl:hidden">
+        <UsersCardList
+          users={filteredUsers}
+          onEditUser={onEditUser}
+          onDeleteUser={onDeleteUser}
+        />
+      </div>
+
+      {/* Visible solo desde 2xl */}
+      <div className="hidden 2xl:block">
+        <UsersTable
+          users={filteredUsers}
+          onEditUser={onEditUser}
+          onDeleteUser={onDeleteUser}
+        />
+      </div>
     </div>
   )
 }

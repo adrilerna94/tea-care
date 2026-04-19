@@ -1,12 +1,13 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
+import { CreateButton } from '@/components/ui/create-button'
 
 type UsersHeaderProps = {
   onCreateUser?: () => void
+  overlayOpen?: boolean
 }
 
-export default function UsersHeader({ onCreateUser }: UsersHeaderProps) {
+export default function UsersHeader({ onCreateUser, overlayOpen }: UsersHeaderProps) {
   return (
     <div className="mb-6 flex min-w-0 items-center justify-between gap-4">
       <div className="min-w-0">
@@ -18,13 +19,11 @@ export default function UsersHeader({ onCreateUser }: UsersHeaderProps) {
         </p>
       </div>
 
-      <Button
-        type="button"
-        onClick={onCreateUser}
-        className="hidden shrink-0 md:inline-flex"
-      >
-        Crear usuario
-      </Button>
+      <CreateButton
+        onClick={() => onCreateUser?.()}
+        label="Crear usuario"
+        hidden={overlayOpen}
+      />
     </div>
   )
 }

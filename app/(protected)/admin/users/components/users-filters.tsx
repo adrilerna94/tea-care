@@ -1,6 +1,6 @@
 'use client'
 
-import { formFieldControlClass } from '@/components/ui/form-field-classes'
+import { SearchBar } from '@/components/ui/search-bar'
 import {
   FormSelect,
   FormSelectContent,
@@ -30,12 +30,10 @@ export default function UsersFilters({
   return (
     <div className="mb-6 min-w-0 max-w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex min-w-0 flex-col gap-3">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+        <SearchBar
+          searchQuery={search}
+          onSearchChange={onSearchChange}
           placeholder="Buscar usuarios..."
-          className={formFieldControlClass}
         />
 
         <div className="grid min-w-0 grid-cols-2 gap-3">
