@@ -17,20 +17,8 @@ const ROUTES = {
 
 export type Session = BffSessionPayload
 
-// Temporal para maquetar con mocks sin login real. Luego poner en false.
-const DEV_BYPASS_AUTH = true
-
-const MOCK_ADMIN_SESSION: Session = {
-  sub: 'mock-admin-id',
-  email: 'admin@mock.local',
-  userName: 'mockadmin',
-  fullName: 'Mock Admin',
-  role: 'admin',
-}
-
 /** Sesión BFF firmada (servidor). No expone JWT al cliente. */
 export async function getSession(): Promise<Session | null> {
-  if (DEV_BYPASS_AUTH) return MOCK_ADMIN_SESSION
   return readBffSessionPayload()
 }
 
