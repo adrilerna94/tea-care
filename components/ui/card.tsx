@@ -30,10 +30,15 @@ export type CardFooterProps = {
   className?: string
 }
 
-function CardHeader({ title, actions, className }: CardHeaderProps) {
+export function CardHeader({ title, actions, className }: CardHeaderProps) {
   return (
-    <div className={cn('p-5 pb-4', className)}>
-      <div className="flex items-start justify-between gap-4">
+    <div
+      className={cn(
+        'flex flex-col items-between justify-center w-full pt-4 pb-0 px-4',
+        className,
+      )}
+    >
+      <div className="flex items-start justify-between">
         <div className="min-w-0 flex-1">
           <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-tight text-slate-900">
             {title}
@@ -45,11 +50,11 @@ function CardHeader({ title, actions, className }: CardHeaderProps) {
   )
 }
 
-function CardBody({ children, className }: CardBodyProps) {
-  return <dl className={cn('mt-4 space-y-3', className)}>{children}</dl>
+export function CardBody({ children, className }: CardBodyProps) {
+  return <dl className={cn('flex flex-col gap-4 px-4 py-2', className)}>{children}</dl>
 }
 
-function CardField({ icon: Icon, label, value, className }: CardFieldProps) {
+export function CardField({ icon: Icon, label, value, className }: CardFieldProps) {
   return (
     <div className={cn('flex gap-3', className)}>
       {Icon && (
@@ -69,11 +74,11 @@ function CardField({ icon: Icon, label, value, className }: CardFieldProps) {
   )
 }
 
-function CardFooter({ children, className }: CardFooterProps) {
+export function CardFooter({ children, className }: CardFooterProps) {
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-3 border-t border-slate-100/90 bg-slate-50/40 px-5 py-3.5',
+        'mt-auto flex items-center justify-between gap-3 border-t border-slate-100/90 bg-slate-50/40 px-5 py-3.5',
         className,
       )}
     >
@@ -86,7 +91,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <article
       className={cn(
-        'overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03]',
+        'flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/[0.03]',
         className,
       )}
     >
@@ -94,10 +99,4 @@ export function Card({ children, className }: CardProps) {
     </article>
   )
 }
-
-Card.Header = CardHeader
-Card.Body = CardBody
-Card.Field = CardField
-Card.Footer = CardFooter
-
 export default Card
