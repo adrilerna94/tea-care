@@ -8,7 +8,7 @@ type CategoriesHeaderProps = {
 
 export default function CategoriesHeader({ onCreateCategory }: CategoriesHeaderProps) {
   return (
-    <div className="mb-6 flex min-w-0 items-center justify-between gap-4">
+    <div className="mb-6 flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
           Categorías
@@ -21,7 +21,7 @@ export default function CategoriesHeader({ onCreateCategory }: CategoriesHeaderP
       <Button
         type="button"
         onClick={onCreateCategory}
-        className="hidden shrink-0 md:inline-flex"
+        className="w-full shrink-0 sm:w-auto"
       >
         Crear categoría
       </Button>
