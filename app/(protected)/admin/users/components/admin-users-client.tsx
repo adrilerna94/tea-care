@@ -137,6 +137,7 @@ export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps
           initialUsers={initialUsers}
           onEditUser={handleEditUser}
           onDeleteUser={handleDeleteRequest}
+          onCreateUser={openCreate}
         />
       </div>
 
