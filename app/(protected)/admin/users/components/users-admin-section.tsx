@@ -1,12 +1,15 @@
 'use client'
 
 import { useCallback, useDeferredValue, useMemo, useState } from 'react'
+import { SearchX, Users } from 'lucide-react'
 import {
   normalizeApiRoleToFilter,
   type User,
   type UserRoleFilter,
   type UserStatusFilter,
 } from '../types'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Button } from '@/components/ui/button'
 import UsersFilters from './users-filters'
 import UsersTable from './users-table'
 import UsersCardList from './users-card-list'
@@ -15,6 +18,7 @@ type UsersAdminSectionProps = {
   initialUsers: User[]
   onEditUser?: (id: string) => void
   onDeleteUser?: (user: User) => void
+  onCreateUser?: () => void
 }
 
 function filterUsers(
@@ -49,6 +53,7 @@ export default function UsersAdminSection({
   initialUsers,
   onEditUser,
   onDeleteUser,
+  onCreateUser,
 }: UsersAdminSectionProps) {
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
@@ -60,6 +65,8 @@ export default function UsersAdminSection({
     () => filterUsers(initialUsers, deferredSearch, role, status),
     [initialUsers, deferredSearch, role, status],
   )
+
+  const hasFilters = search !== '' || role !== 'all' || status !== 'all'
 
   const onSearchChange = useCallback((value: string) => {
     setSearch(value)
@@ -73,16 +80,62 @@ export default function UsersAdminSection({
     setStatus(value)
   }, [])
 
+  const resetFilters = useCallback(() => {
+    setSearch('')
+    setRole('all')
+    setStatus('all')
+  }, [])
+
+  const filters = (
+    <UsersFilters
+      search={search}
+      role={role}
+      status={status}
+      onSearchChange={onSearchChange}
+      onRoleChange={onRoleChange}
+      onStatusChange={onStatusChange}
+    />
+  )
+
+  if (filteredUsers.length === 0 && hasFilters) {
+    return (
+      <div className="min-w-0 max-w-full">
+        {filters}
+        <EmptyState
+          icon={<SearchX className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+          title="No se encontraron usuarios"
+          description="No hay resultados que coincidan con los filtros aplicados. Prueba a ajustar la búsqueda."
+          primaryAction={
+            <Button variant="ghost" onClick={resetFilters}>
+              Resetear búsqueda
+            </Button>
+          }
+        />
+      </div>
+    )
+  }
+
+  if (filteredUsers.length === 0) {
+    return (
+      <div className="min-w-0 max-w-full">
+        {filters}
+        <EmptyState
+          icon={<Users className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+          title="Aún no hay usuarios"
+          description="Empieza creando un usuario para poder gestionarlos desde esta sección."
+          primaryAction={
+            onCreateUser ? (
+              <Button onClick={onCreateUser}>Crear usuario</Button>
+            ) : undefined
+          }
+        />
+      </div>
+    )
+  }
+
   return (
     <div className="min-w-0 max-w-full">
-      <UsersFilters
-        search={search}
-        role={role}
-        status={status}
-        onSearchChange={onSearchChange}
-        onRoleChange={onRoleChange}
-        onStatusChange={onStatusChange}
-      />
+      {filters}
       {/* Visible de xs hasta xl */}
       <div className="2xl:hidden">
         <UsersCardList

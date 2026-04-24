@@ -29,6 +29,7 @@ export function DrawerForm({
   onClose,
   title,
   description,
+  variant,
   children,
 }: DrawerFormProps) {
   const [mounted, setMounted] = useState(false)
@@ -140,6 +141,7 @@ export function DrawerForm({
         }}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Drag handle */}
         <div
           className="flex shrink-0 cursor-grab touch-none flex-col items-center pb-1 pt-3 active:cursor-grabbing"
           onPointerDown={onPointerDown}
@@ -150,25 +152,44 @@ export function DrawerForm({
           <span className="h-1 w-9 rounded-full bg-slate-200/90" aria-hidden />
         </div>
 
-        <div className="relative shrink-0 px-5 pb-1 pt-0">
-          <button
-            type="button"
-            aria-label="Cerrar"
-            className="absolute right-1 top-0 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
-            onClick={onClose}
-          >
-            <X className="h-4 w-4" strokeWidth={2} aria-hidden />
-          </button>
-        </div>
+        {/* Header */}
+        {variant !== 'delete' ? (
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 bg-slate-50 px-5 py-4">
+            <div className="min-w-0 pr-1 pt-0.5">
+              <h2
+                id="drawer-form-title"
+                className="text-lg font-bold tracking-tight text-slate-900"
+              >
+                {title}
+              </h2>
+              {description && (
+                <p className="mt-1 text-sm text-slate-500">{description}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label="Cerrar"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              onClick={onClose}
+            >
+              <X className="h-6 w-6" strokeWidth={2.25} aria-hidden />
+            </button>
+          </div>
+        ) : (
+          <div className="relative shrink-0 px-5 pb-1 pt-0">
+            <button
+              type="button"
+              aria-label="Cerrar"
+              className="absolute right-3 top-1 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              onClick={onClose}
+            >
+              <X className="h-5 w-5" strokeWidth={2.25} aria-hidden />
+            </button>
+          </div>
+        )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-2">
-          <h2
-            id="drawer-form-title"
-            className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl"
-          >
-            {title}
-          </h2>
-          {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
+        {/* Content */}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-5">
           {children}
         </div>
       </div>

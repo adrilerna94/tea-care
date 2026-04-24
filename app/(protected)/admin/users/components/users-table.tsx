@@ -84,7 +84,6 @@ export default function UsersTable({ users, onEditUser, onDeleteUser }: UsersTab
         </>
       )}
       actionsColumnWidth="17%"
-      emptyMessage="No hay usuarios"
     />
   )
 }

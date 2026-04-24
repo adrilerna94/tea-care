@@ -1,8 +1,13 @@
-export default function AdminRolesPage() {
+import AdminRolesClient from './components/admin-roles-client'
+import { getRoles } from './data'
+
+export default async function AdminRolesPage() {
+  const roles = await getRoles()
+  // const roles: Role[] = []
+
   return (
-    <div className="px-6 py-10">
-      <h1 className="text-2xl font-bold">Roles (Admin)</h1>
-      <p className="mt-2 text-slate-600">Ruta protegida admin.</p>
-    </div>
+    <section className="min-w-0 max-w-full p-6">
+      <AdminRolesClient initialRoles={roles} />
+    </section>
   )
 }
