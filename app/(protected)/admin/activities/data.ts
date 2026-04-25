@@ -1,13 +1,13 @@
 import type { Activity } from './types'
 
-export const mockActivities: Activity[] = [
+export const mockActivities = [
   {
     id: 1,
     title: 'Lavarse las manos',
     category: 'Higiene personal',
     createdBy: 'admin',
-    favoritesCount: 8,
     imageUrl: '/pictures/higiene personal.webp',
+    objective: 'Fomentar la higiene personal',
   },
   {
     id: 2,
@@ -31,6 +31,29 @@ export const mockActivities: Activity[] = [
     category: 'Vestirse',
     createdBy: 'therapist2',
     favoritesCount: 5,
+    imageUrl: '/pictures/vestir.webp',
+  },
+]
+
+export const mockCategoryOptions = [
+  {
+    label: 'Higiene personal',
+    value: 'Higiene personal',
+    imageUrl: '/pictures/higiene personal.webp',
+  },
+  {
+    label: 'Calle',
+    value: 'Calle',
+    imageUrl: '/pictures/calle.webp',
+  },
+  {
+    label: 'Comunicación',
+    value: 'Comunicación',
+    imageUrl: '/pictures/comunicacion.webp',
+  },
+  {
+    label: 'Vestirse',
+    value: 'Vestirse',
     imageUrl: '/pictures/vestir.webp',
   },
 ]

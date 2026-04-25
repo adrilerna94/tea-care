@@ -5,4 +5,7 @@ export interface Activity {
   createdBy: string
   favoritesCount: number
   imageUrl?: string | null
+  objective?: string
+  materials?: string
+  steps?: string
 }
