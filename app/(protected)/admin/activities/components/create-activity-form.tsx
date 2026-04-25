@@ -197,6 +197,23 @@ function ActivityAdminFormBody({
             placeholder="/pictures/higiene personal.webp"
             {...register('imageUrl')}
           />
+
+          {/* Preview */}
+          {watch('imageUrl') && (
+            <div className="mt-3">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Preview
+              </p>
+
+              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                <img
+                  src={watch('imageUrl')}
+                  alt="Preview"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
