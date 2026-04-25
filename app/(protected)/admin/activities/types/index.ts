@@ -3,6 +3,6 @@ export interface Activity {
   title: string
   category: string
   createdBy: string
-  isFavorite: boolean
+  favoritesCount: number
   imageUrl?: string | null
 }

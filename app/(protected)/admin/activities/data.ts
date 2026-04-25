@@ -6,7 +6,7 @@ export const mockActivities: Activity[] = [
     title: 'Lavarse las manos',
     category: 'Higiene personal',
     createdBy: 'admin',
-    isFavorite: true,
+    favoritesCount: 8,
     imageUrl: '/pictures/higiene personal.webp',
   },
   {
@@ -14,7 +14,7 @@ export const mockActivities: Activity[] = [
     title: 'Cruzar la calle',
     category: 'Calle',
     createdBy: 'therapist1',
-    isFavorite: false,
+    favoritesCount: 3,
     imageUrl: '/pictures/calle.webp',
   },
   {
@@ -22,15 +22,15 @@ export const mockActivities: Activity[] = [
     title: 'Pedir ayuda',
     category: 'Comunicación',
     createdBy: 'admin',
-    isFavorite: true,
-    imageUrl: '/pictures/comunicación.webp',
+    favoritesCount: 12,
+    imageUrl: '/pictures/comunicacion.webp',
   },
   {
     id: 4,
     title: 'Vestirse solo',
     category: 'Vestirse',
     createdBy: 'therapist2',
-    isFavorite: false,
+    favoritesCount: 5,
     imageUrl: '/pictures/vestir.webp',
   },
 ]

@@ -95,16 +95,14 @@ export default function ActivitiesTable({
             <div className="flex items-center justify-between gap-3 border-t border-slate-100/90 bg-slate-50/40 px-5 py-3.5">
               <p className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
                 <span className="shrink-0 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] text-slate-400">
-                  Favorito
+                  Favoritos
                 </span>
                 <span className="min-w-0 font-medium text-slate-800">
-                  {activity.isFavorite ? 'Sí' : 'No'}
+                  {activity.favoritesCount}
                 </span>
               </p>
 
-              {activity.isFavorite && (
-                <Star className="h-4 w-4 fill-current text-amber-500" strokeWidth={2} />
-              )}
+              <Star className="h-4 w-4 fill-current text-amber-500" strokeWidth={2} />
             </div>
           </article>
         ))}
@@ -135,7 +133,7 @@ export default function ActivitiesTable({
                     Categoría
                   </th>
                   <th className="px-3 py-3.5 font-medium md:px-4 md:py-4 lg:px-6">
-                    Favorito
+                    Favoritos
                   </th>
                   <th className="px-3 py-3.5 font-medium md:px-4 md:py-4 lg:px-6">
                     Creado por
@@ -184,13 +182,11 @@ export default function ActivitiesTable({
 
                     <td className="px-3 py-3.5 md:px-4 md:py-4 lg:px-6">
                       <div className="flex items-center gap-2">
-                        <span>{activity.isFavorite ? 'Sí' : 'No'}</span>
-                        {activity.isFavorite && (
-                          <Star
-                            className="h-4 w-4 fill-current text-amber-500"
-                            strokeWidth={2}
-                          />
-                        )}
+                        <span>{activity.favoritesCount}</span>
+                        <Star
+                          className="h-4 w-4 fill-current text-amber-500"
+                          strokeWidth={2}
+                        />
                       </div>
                     </td>
 
