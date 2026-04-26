@@ -17,48 +17,95 @@ export default function CarerActivitiesView() {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
 
-  // 🔥 estado REAL (sustituye mock)
+  // 🔥 estados
   const [statuses, setStatuses] = useState<Record<number, string>>({})
+  const [favorites, setFavorites] = useState<number[]>([])
+  const [filter, setFilter] = useState<'all' | 'solo' | 'ayuda' | 'no' | 'fav'>('all')
 
-  // 🔥 cargar desde localStorage
+  // 🔥 cargar datos
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem('activityLogs') || '{}')
+    const storedLogs = JSON.parse(localStorage.getItem('activityLogs') || '{}')
+    const storedFavs = JSON.parse(localStorage.getItem('favorites') || '[]')
 
     const formatted: Record<number, string> = {}
 
-    Object.keys(stored).forEach((id) => {
-      formatted[Number(id)] = stored[id].status
+    Object.keys(storedLogs).forEach((id) => {
+      formatted[Number(id)] = storedLogs[id].status
     })
 
     setStatuses(formatted)
+    setFavorites(storedFavs)
   }, [])
+
+  // 🔥 toggle favorito
+  const toggleFavorite = (id: number) => {
+    let updated
+
+    if (favorites.includes(id)) {
+      updated = favorites.filter((fav) => fav !== id)
+    } else {
+      updated = [...favorites, id]
+    }
+
+    setFavorites(updated)
+    localStorage.setItem('favorites', JSON.stringify(updated))
+  }
 
   const categories = ['all', ...new Set(mockActivities.map((a) => a.category))]
 
+  // 🔥 FILTRO FINAL
   const filteredActivities = mockActivities.filter((activity) => {
     const matchSearch = activity.title.toLowerCase().includes(search.toLowerCase())
     const matchCategory = category === 'all' || activity.category === category
-    return matchSearch && matchCategory
+
+    const status = statuses[activity.id]
+
+    const matchFilter =
+      filter === 'all' ||
+      (filter === 'fav' && favorites.includes(activity.id)) ||
+      (filter !== 'fav' && status === filter)
+
+    return matchSearch && matchCategory && matchFilter
   })
 
   return (
     <div className="space-y-6">
       {/* HEADER */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Actividades
-          </h1>
+      <div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
+          Actividades
+        </h1>
 
-          <p className="text-sm text-slate-500 mt-1">
-            Explora las actividades disponibles.
-          </p>
-        </div>
+        <p className="text-sm text-slate-500 mt-1">
+          Explora las actividades disponibles.
+        </p>
+      </div>
+
+      {/* 🔥 TABS */}
+      <div className="flex gap-4 text-sm border-b pb-2">
+        {[
+          { key: 'all', label: 'Todos' },
+          { key: 'solo', label: 'Completados' },
+          { key: 'ayuda', label: 'Con ayuda' },
+          { key: 'no', label: 'No completados' },
+          { key: 'fav', label: 'Favoritos ⭐' },
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            onClick={() => setFilter(tab.key as any)}
+            className={`pb-1 ${
+              filter === tab.key
+                ? 'border-b-2 border-blue-500 font-semibold text-blue-600'
+                : 'text-slate-500'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {/* FILTROS */}
       <div className="flex flex-col gap-4 sm:flex-row">
-        {/* BUSCADOR */}
         <input
           type="text"
           placeholder="Buscar actividades..."
@@ -67,7 +114,6 @@ export default function CarerActivitiesView() {
           className="w-full rounded-lg border px-4 py-2"
         />
 
-        {/* SELECT */}
         <div className="w-full sm:w-64">
           <FormSelect value={category} onValueChange={(value) => setCategory(value)}>
             <FormSelectTrigger>
@@ -94,18 +140,27 @@ export default function CarerActivitiesView() {
               onClick={() => router.push(`/activities/${activity.id}`)}
               className="cursor-pointer rounded-xl border bg-white shadow-sm overflow-hidden hover:shadow-md transition"
             >
-              {/* Imagen */}
-              <div className="h-40 w-full bg-slate-100">
+              {/* Imagen + estrella */}
+              <div className="relative h-40 w-full bg-slate-100">
                 <img
                   src={activity.imageUrl || '/placeholder.png'}
                   alt={activity.title}
                   className="h-full w-full object-cover"
                 />
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    toggleFavorite(activity.id)
+                  }}
+                  className="absolute top-2 right-2 text-lg"
+                >
+                  {favorites.includes(activity.id) ? '⭐' : '☆'}
+                </button>
               </div>
 
               {/* Contenido */}
               <div className="p-4">
-                {/* 🔥 STATUS REAL */}
                 {statuses[activity.id] && (
                   <span
                     className={`inline-block text-xs px-2 py-1 rounded-full mb-2 ${
