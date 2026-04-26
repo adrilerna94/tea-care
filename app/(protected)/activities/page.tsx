@@ -4,7 +4,13 @@ import CarerActivitiesView from './components/carer-activities-view'
 const ROLE = 'carer'
 
 export default function ActivitiesPage() {
-  if (ROLE === 'carer') return <CarerActivitiesView />
+  if (ROLE === 'carer') {
+    return (
+      <div className="p-6">
+        <CarerActivitiesView />
+      </div>
+    )
+  }
 
   return null
 }
