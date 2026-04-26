@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { mockActivities } from '../../admin/activities/data'
 
 import {
@@ -12,25 +12,32 @@ import {
   FormSelectValue,
 } from '@/components/ui/select'
 
-const mockStatus: Record<number, 'solo' | 'ayuda' | 'no'> = {
-  1: 'solo',
-  2: 'ayuda',
-  3: 'no',
-  4: 'solo',
-}
-
 export default function CarerActivitiesView() {
   const router = useRouter()
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
 
+  // 🔥 estado REAL (sustituye mock)
+  const [statuses, setStatuses] = useState<Record<number, string>>({})
+
+  // 🔥 cargar desde localStorage
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem('activityLogs') || '{}')
+
+    const formatted: Record<number, string> = {}
+
+    Object.keys(stored).forEach((id) => {
+      formatted[Number(id)] = stored[id].status
+    })
+
+    setStatuses(formatted)
+  }, [])
+
   const categories = ['all', ...new Set(mockActivities.map((a) => a.category))]
 
   const filteredActivities = mockActivities.filter((activity) => {
     const matchSearch = activity.title.toLowerCase().includes(search.toLowerCase())
-
     const matchCategory = category === 'all' || activity.category === category
-
     return matchSearch && matchCategory
   })
 
@@ -87,6 +94,7 @@ export default function CarerActivitiesView() {
               onClick={() => router.push(`/activities/${activity.id}`)}
               className="cursor-pointer rounded-xl border bg-white shadow-sm overflow-hidden hover:shadow-md transition"
             >
+              {/* Imagen */}
               <div className="h-40 w-full bg-slate-100">
                 <img
                   src={activity.imageUrl || '/placeholder.png'}
@@ -95,20 +103,22 @@ export default function CarerActivitiesView() {
                 />
               </div>
 
+              {/* Contenido */}
               <div className="p-4">
-                {mockStatus[activity.id] && (
+                {/* 🔥 STATUS REAL */}
+                {statuses[activity.id] && (
                   <span
                     className={`inline-block text-xs px-2 py-1 rounded-full mb-2 ${
-                      mockStatus[activity.id] === 'solo'
+                      statuses[activity.id] === 'solo'
                         ? 'bg-green-100 text-green-700'
-                        : mockStatus[activity.id] === 'ayuda'
+                        : statuses[activity.id] === 'ayuda'
                           ? 'bg-yellow-100 text-yellow-700'
                           : 'bg-red-100 text-red-700'
                     }`}
                   >
-                    {mockStatus[activity.id] === 'solo'
+                    {statuses[activity.id] === 'solo'
                       ? 'Completado'
-                      : mockStatus[activity.id] === 'ayuda'
+                      : statuses[activity.id] === 'ayuda'
                         ? 'Con ayuda'
                         : 'No completado'}
                   </span>
