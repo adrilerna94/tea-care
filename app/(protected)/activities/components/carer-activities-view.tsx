@@ -14,10 +14,10 @@ import {
 
 export default function CarerActivitiesView() {
   const router = useRouter()
+
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
 
-  // 🔥 estados
   const [statuses, setStatuses] = useState<Record<number, string>>({})
   const [favorites, setFavorites] = useState<number[]>([])
   const [filter, setFilter] = useState<'all' | 'solo' | 'ayuda' | 'no' | 'fav'>('all')
@@ -53,7 +53,7 @@ export default function CarerActivitiesView() {
 
   const categories = ['all', ...new Set(mockActivities.map((a) => a.category))]
 
-  // 🔥 FILTRO FINAL
+  // 🔥 filtro final
   const filteredActivities = mockActivities.filter((activity) => {
     const matchSearch = activity.title.toLowerCase().includes(search.toLowerCase())
     const matchCategory = category === 'all' || activity.category === category
@@ -81,7 +81,7 @@ export default function CarerActivitiesView() {
         </p>
       </div>
 
-      {/* 🔥 TABS */}
+      {/* TABS */}
       <div className="flex gap-4 text-sm border-b pb-2">
         {[
           { key: 'all', label: 'Todos' },
@@ -106,6 +106,7 @@ export default function CarerActivitiesView() {
 
       {/* FILTROS */}
       <div className="flex flex-col gap-4 sm:flex-row">
+        {/* BUSCADOR */}
         <input
           type="text"
           placeholder="Buscar actividades..."
@@ -114,6 +115,7 @@ export default function CarerActivitiesView() {
           className="w-full rounded-lg border px-4 py-2"
         />
 
+        {/* SELECT */}
         <div className="w-full sm:w-64">
           <FormSelect value={category} onValueChange={(value) => setCategory(value)}>
             <FormSelectTrigger>
@@ -140,48 +142,54 @@ export default function CarerActivitiesView() {
               onClick={() => router.push(`/activities/${activity.id}`)}
               className="cursor-pointer rounded-xl border bg-white shadow-sm overflow-hidden hover:shadow-md transition"
             >
-              {/* Imagen + estrella */}
-              <div className="relative h-40 w-full bg-slate-100">
+              {/* IMAGEN */}
+              <div className="h-40 w-full bg-slate-100">
                 <img
                   src={activity.imageUrl || '/placeholder.png'}
                   alt={activity.title}
                   className="h-full w-full object-cover"
                 />
+              </div>
 
+              {/* CONTENIDO */}
+              <div className="p-4 flex items-start justify-between">
+                {/* TEXTO */}
+                <div>
+                  {statuses[activity.id] && (
+                    <span
+                      className={`inline-block text-xs px-2 py-1 rounded-full mb-2 ${
+                        statuses[activity.id] === 'solo'
+                          ? 'bg-green-100 text-green-700'
+                          : statuses[activity.id] === 'ayuda'
+                            ? 'bg-yellow-100 text-yellow-700'
+                            : 'bg-red-100 text-red-700'
+                      }`}
+                    >
+                      {statuses[activity.id] === 'solo'
+                        ? 'Completado'
+                        : statuses[activity.id] === 'ayuda'
+                          ? 'Con ayuda'
+                          : 'No completado'}
+                    </span>
+                  )}
+
+                  <h3 className="font-semibold text-slate-900">{activity.title}</h3>
+
+                  <p className="text-sm text-slate-500 mt-1">{activity.category}</p>
+                </div>
+
+                {/* ⭐ FAVORITO */}
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     toggleFavorite(activity.id)
                   }}
-                  className="absolute top-2 right-2 text-lg"
+                  className={`text-lg mt-1 ${
+                    favorites.includes(activity.id) ? 'text-yellow-500' : 'text-slate-400'
+                  }`}
                 >
                   {favorites.includes(activity.id) ? '⭐' : '☆'}
                 </button>
-              </div>
-
-              {/* Contenido */}
-              <div className="p-4">
-                {statuses[activity.id] && (
-                  <span
-                    className={`inline-block text-xs px-2 py-1 rounded-full mb-2 ${
-                      statuses[activity.id] === 'solo'
-                        ? 'bg-green-100 text-green-700'
-                        : statuses[activity.id] === 'ayuda'
-                          ? 'bg-yellow-100 text-yellow-700'
-                          : 'bg-red-100 text-red-700'
-                    }`}
-                  >
-                    {statuses[activity.id] === 'solo'
-                      ? 'Completado'
-                      : statuses[activity.id] === 'ayuda'
-                        ? 'Con ayuda'
-                        : 'No completado'}
-                  </span>
-                )}
-
-                <h3 className="font-semibold text-slate-900">{activity.title}</h3>
-
-                <p className="text-sm text-slate-500 mt-1">{activity.category}</p>
               </div>
             </div>
           ))}

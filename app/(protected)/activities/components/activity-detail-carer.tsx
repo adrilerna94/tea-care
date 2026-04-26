@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
+import { useRouter } from 'next/navigation'
 
 type Activity = {
   id: number
@@ -19,22 +20,41 @@ type Props = {
 export default function ActivityDetailCarer({ activity }: Props) {
   const [status, setStatus] = useState<string | null>(null)
   const [notes, setNotes] = useState('')
+  const router = useRouter()
+  const [saved, setSaved] = useState(false)
+  useEffect(() => {
+    const stored = JSON.parse(localStorage.getItem('activityLogs') || '{}')
+
+    if (stored[activity.id]) {
+      setStatus(stored[activity.id].status || null)
+      setNotes(stored[activity.id].notes || '')
+    }
+  }, [activity.id])
 
   const handleSave = () => {
     if (!status) return
 
-    const existing = JSON.parse(localStorage.getItem('activityLogs') || '{}')
+    const stored = JSON.parse(localStorage.getItem('activityLogs') || '{}')
 
-    existing[activity.id] = {
+    stored[activity.id] = {
       status,
       notes,
+      date: new Date().toISOString(),
     }
 
-    localStorage.setItem('activityLogs', JSON.stringify(existing))
+    localStorage.setItem('activityLogs', JSON.stringify(stored))
+
+    setSaved(true)
+
+    // ⏱️ pequeño delay para que se vea el mensaje
+    setTimeout(() => {
+      router.back()
+    }, 800)
   }
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
+      {/* HEADER */}
       <div className="flex flex-col gap-4 sm:flex-row">
         <img
           src={activity.imageUrl || '/placeholder.png'}
@@ -44,17 +64,22 @@ export default function ActivityDetailCarer({ activity }: Props) {
 
         <div className="flex-1">
           <h1 className="text-3xl font-bold text-slate-900">{activity.title}</h1>
+
           <p className="mt-1 text-xs text-slate-400">{activity.category}</p>
+
           <p className="mt-2 text-sm text-slate-500">{activity.objective}</p>
         </div>
       </div>
 
+      {/* CARD */}
       <div className="rounded-xl border bg-white p-6 shadow-sm space-y-6">
+        {/* Material */}
         <div>
           <h3 className="font-semibold text-slate-900">Material</h3>
           <p className="text-sm text-slate-600 mt-1">Agua, jabón, toalla</p>
         </div>
 
+        {/* Pasos */}
         <div>
           <h3 className="font-semibold text-slate-900">Pasos</h3>
           <ul className="list-decimal pl-5 text-sm text-slate-600 mt-1 space-y-1">
@@ -65,25 +90,42 @@ export default function ActivityDetailCarer({ activity }: Props) {
           </ul>
         </div>
 
+        {/* Registro */}
         <div className="space-y-3">
           <h3 className="font-semibold text-slate-900">Registro</h3>
 
           <label className="flex items-center gap-2">
-            <input type="radio" name="status" onChange={() => setStatus('solo')} />
+            <input
+              type="radio"
+              name="status"
+              checked={status === 'solo'}
+              onChange={() => setStatus('solo')}
+            />{' '}
             Solo
           </label>
 
           <label className="flex items-center gap-2">
-            <input type="radio" name="status" onChange={() => setStatus('ayuda')} />
+            <input
+              type="radio"
+              name="status"
+              checked={status === 'ayuda'}
+              onChange={() => setStatus('ayuda')}
+            />{' '}
             Con ayuda
           </label>
 
           <label className="flex items-center gap-2">
-            <input type="radio" name="status" onChange={() => setStatus('no')} />
+            <input
+              type="radio"
+              name="status"
+              checked={status === 'no'}
+              onChange={() => setStatus('no')}
+            />{' '}
             No completado
           </label>
         </div>
 
+        {/* Notas */}
         <div>
           <h3 className="font-semibold text-slate-900">Notas</h3>
           <textarea
@@ -94,9 +136,15 @@ export default function ActivityDetailCarer({ activity }: Props) {
           />
         </div>
 
+        {/* Botón */}
         <div className="flex justify-end">
           <Button onClick={handleSave}>Guardar registro</Button>
         </div>
+        {saved && (
+          <p className="text-sm text-green-600 text-right font-medium">
+            Guardado correctamente
+          </p>
+        )}
       </div>
     </div>
   )
