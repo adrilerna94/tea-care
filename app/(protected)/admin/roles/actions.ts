@@ -1,18 +1,30 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { apiFetch } from '@/server/bff/api-client'
+import { mapBackendError } from '@/auth/backend-errors'
 import type { ActionResult } from '@/auth/types'
-import { mockRoles } from './constants'
 import type { CreateRoleFormValues } from './schemas/create-role-schema'
-import type { Role } from './types'
-import { getRoleById } from './data'
+import { getRoles } from './data'
+import type { Role, RoleAdminResponse } from './types'
+import { mapRoleAdminResponseToRole } from './mappers'
+
+// Definida aquí y no en data.ts porque los Client Components no pueden importar
+// módulos 'server-only'. Al vivir en un archivo 'use server', Next.js la expone
+// como server action callable desde el cliente. Re-exportar con `export { x } from`
+// no está permitido en archivos 'use server' — solo se aceptan `async function`.
+export async function getRoleById(roleId: string): Promise<Role | null> {
+  const res = await apiFetch(`/roles/${encodeURIComponent(roleId)}`, {
+    method: 'GET',
+    redirectOnForbidden: true,
+  })
+  if (!res.ok) return null
+  const data = (await res.json()) as RoleAdminResponse
+  return mapRoleAdminResponseToRole(data)
+}
 
 const ADMIN_ROLES_PATH = '/admin/roles'
 const ROLE_NAME_TAKEN = 'Ya existe un rol con este nombre'
-
-export async function loadRoleForEdit(id: string): Promise<Role | null> {
-  return getRoleById(id)
-}
 
 export async function checkRoleByName(
   name: string,
@@ -21,75 +33,71 @@ export async function checkRoleByName(
   const trimmed = name.trim().toLowerCase()
   if (!trimmed) return { available: true }
 
-  const taken = mockRoles.some(
+  const roles = await getRoles()
+  const taken = roles.some(
     (r) =>
       r.name.trim().toLowerCase() === trimmed &&
       (!excludeRoleId || r.role_id !== excludeRoleId),
   )
-
   if (taken) return { available: false, message: ROLE_NAME_TAKEN }
   return { available: true }
 }
 
 export async function createRole(data: CreateRoleFormValues): Promise<ActionResult> {
-  const nameCheck = await checkRoleByName(data.name)
-  if (!nameCheck.available) {
-    return {
-      success: false,
-      fieldErrors: [{ field: 'name', message: nameCheck.message }],
-    }
+  let res: Response
+  try {
+    res = await apiFetch('/roles', {
+      method: 'POST',
+      body: JSON.stringify({ name: data.name.trim() }),
+      redirectOnForbidden: true,
+    })
+  } catch {
+    return { success: false, globalError: 'Error de conexión con el servidor' }
   }
-
-  const newRole: Role = {
-    role_id: crypto.randomUUID(),
-    name: data.name.trim(),
-    description: data.description.trim(),
-    usersCount: 0,
-    isActive: data.isActive,
-    updatedAt: new Date().toISOString(),
+  if (res.ok) {
+    revalidatePath(ADMIN_ROLES_PATH)
+    return { success: true }
   }
-
-  mockRoles.push(newRole)
-  revalidatePath(ADMIN_ROLES_PATH)
-  return { success: true }
+  const body = await res.json().catch(() => ({}))
+  return { success: false, ...mapBackendError(body) }
 }
 
 export async function updateRole(
   roleId: string,
   data: CreateRoleFormValues,
 ): Promise<ActionResult> {
-  const idx = mockRoles.findIndex((r) => r.role_id === roleId)
-  if (idx === -1) {
-    return { success: false, globalError: 'Rol no encontrado' }
+  let res: Response
+  try {
+    res = await apiFetch(`/roles/${encodeURIComponent(roleId)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ name: data.name.trim() }),
+      redirectOnForbidden: true,
+    })
+  } catch {
+    return { success: false, globalError: 'Error de conexión con el servidor' }
   }
-
-  const nameCheck = await checkRoleByName(data.name, roleId)
-  if (!nameCheck.available) {
-    return {
-      success: false,
-      fieldErrors: [{ field: 'name', message: nameCheck.message }],
-    }
+  if (res.ok) {
+    revalidatePath(ADMIN_ROLES_PATH)
+    return { success: true }
   }
-
-  mockRoles[idx] = {
-    ...mockRoles[idx],
-    name: data.name.trim(),
-    description: data.description.trim(),
-    isActive: data.isActive,
-    updatedAt: new Date().toISOString(),
-  }
-
-  revalidatePath(ADMIN_ROLES_PATH)
-  return { success: true }
+  const body = await res.json().catch(() => ({}))
+  return { success: false, ...mapBackendError(body) }
 }
 
 export async function deleteRoleById(id: string): Promise<ActionResult> {
-  const idx = mockRoles.findIndex((r) => r.role_id === id)
-  if (idx === -1) {
-    return { success: false, globalError: 'Rol no encontrado' }
+  let res: Response
+  try {
+    res = await apiFetch(`/roles/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      redirectOnForbidden: true,
+    })
+  } catch {
+    return { success: false, globalError: 'Error de conexión con el servidor' }
   }
-
-  mockRoles.splice(idx, 1)
-  revalidatePath(ADMIN_ROLES_PATH)
-  return { success: true }
+  if (res.ok) {
+    revalidatePath(ADMIN_ROLES_PATH)
+    return { success: true }
+  }
+  const body = await res.json().catch(() => ({}))
+  return { success: false, ...mapBackendError(body) }
 }
