@@ -2,7 +2,7 @@
 
 import { useCallback, useDeferredValue, useMemo, useState } from 'react'
 import { SearchX, Shield } from 'lucide-react'
-import type { Role, RoleStatusFilter } from '../types'
+import type { Role } from '../types'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Button } from '@/components/ui/button'
 import RolesFilters from './roles-filters'
@@ -17,20 +17,10 @@ type RolesAdminSectionProps = {
   onCreateRole?: () => void
 }
 
-function filterRoles(roles: Role[], search: string, status: RoleStatusFilter): Role[] {
+function filterRoles(roles: Role[], search: string): Role[] {
   const q = search.trim().toLowerCase()
-
-  return roles.filter((r) => {
-    if (q) {
-      const haystack = `${r.name} ${r.description}`.toLowerCase()
-      if (!haystack.includes(q)) return false
-    }
-
-    if (status === 'all') return true
-    if (status === 'active') return r.isActive
-    if (status === 'inactive') return !r.isActive
-    return false
-  })
+  if (!q) return roles
+  return roles.filter((r) => `${r.name} ${r.description ?? ''}`.toLowerCase().includes(q))
 }
 
 export default function RolesAdminSection({
@@ -41,22 +31,17 @@ export default function RolesAdminSection({
 }: RolesAdminSectionProps) {
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
-  const [status, setStatus] = useState<RoleStatusFilter>('all')
 
   const filteredRoles = useMemo(
-    () => filterRoles(initialRoles, deferredSearch, status),
-    [initialRoles, deferredSearch, status],
+    () => filterRoles(initialRoles, deferredSearch),
+    [initialRoles, deferredSearch],
   )
 
-  const hasFilters = search !== '' || status !== 'all'
+  const hasFilters = search !== ''
 
   const onSearchChange = useCallback((value: string) => setSearch(value), [])
-  const onStatusChange = useCallback((value: RoleStatusFilter) => setStatus(value), [])
 
-  const resetFilters = useCallback(() => {
-    setSearch('')
-    setStatus('all')
-  }, [])
+  const resetFilters = useCallback(() => setSearch(''), [])
 
   const listContent =
     filteredRoles.length === 0 && hasFilters ? (
@@ -102,12 +87,7 @@ export default function RolesAdminSection({
     <div className="min-w-0 max-w-full">
       <RolesStatList roles={initialRoles} />
 
-      <RolesFilters
-        search={search}
-        status={status}
-        onSearchChange={onSearchChange}
-        onStatusChange={onStatusChange}
-      />
+      <RolesFilters search={search} onSearchChange={onSearchChange} />
 
       {listContent}
     </div>
