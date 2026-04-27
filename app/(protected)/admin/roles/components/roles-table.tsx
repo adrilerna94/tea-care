@@ -3,7 +3,6 @@
 import { Table, type ColumnDef } from '@/components/ui/table'
 import { EditButton } from '@/components/ui/edit-button'
 import { DeleteButton } from '@/components/ui/delete-button'
-import RolesStatusBadge from './roles-status-badge'
 import { getRoleDisplayName, type Role } from '../types'
 
 export interface RolesTableProps {
@@ -31,9 +30,9 @@ const columns: ColumnDef<RoleRow>[] = [
   {
     key: 'description',
     header: 'Descripción',
-    width: '40%',
+    width: '38%',
     render: (role) => (
-      <span className="block truncate text-slate-600" title={role.description}>
+      <span className="block truncate text-slate-600" title={role.description ?? ''}>
         {role.description || '—'}
       </span>
     ),
@@ -45,10 +44,18 @@ const columns: ColumnDef<RoleRow>[] = [
     render: (role) => <span className="block text-slate-700">{role.usersCount}</span>,
   },
   {
-    key: 'status',
-    header: 'Estado',
-    width: '12%',
-    render: (role) => <RolesStatusBadge status={role.isActive ? 'active' : 'inactive'} />,
+    key: 'updatedAt',
+    header: 'Última Actualización',
+    width: '14%',
+    render: (role) => (
+      <span className="block text-slate-600">
+        {new Date(role.updatedAt).toLocaleDateString('es-ES', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+        })}
+      </span>
+    ),
   },
 ]
 
