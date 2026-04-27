@@ -11,7 +11,7 @@ import RolesDialog from './roles-dialog'
 import RolesDrawer from './roles-drawer'
 import CreateRoleForm from './create-role-form'
 import DeleteRolesConfirm from './delete-roles-confirm'
-import { deleteRoleById, loadRoleForEdit } from '../actions'
+import { deleteRoleById, getRoleById } from '../actions'
 import { getRoleDisplayName } from '../types'
 import { roleToFormValues } from '../role-to-form-values'
 
@@ -82,7 +82,7 @@ export default function AdminRolesClient({ initialRoles }: AdminRolesClientProps
     setSheet('edit')
     setEditLoad('loading')
     setEditRole(null)
-    const r = await loadRoleForEdit(id)
+    const r = await getRoleById(id)
     if (seq !== loadSeq.current) return
     if (!r) {
       setEditLoad('error')
