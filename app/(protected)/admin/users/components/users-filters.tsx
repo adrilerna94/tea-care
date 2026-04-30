@@ -8,14 +8,15 @@ import {
   FormSelectTrigger,
   FormSelectValue,
 } from '@/components/ui/select'
-import type { UserRoleFilter, UserStatusFilter } from '../types'
+import type { RoleFilterOption, UserStatusFilter } from '../types'
 
 type UsersFiltersProps = {
   search: string
-  role: UserRoleFilter
+  role: string
   status: UserStatusFilter
+  roleOptions: RoleFilterOption[]
   onSearchChange: (value: string) => void
-  onRoleChange: (value: UserRoleFilter) => void
+  onRoleChange: (value: string) => void
   onStatusChange: (value: UserStatusFilter) => void
 }
 
@@ -23,6 +24,7 @@ export default function UsersFilters({
   search,
   role,
   status,
+  roleOptions,
   onSearchChange,
   onRoleChange,
   onStatusChange,
@@ -38,18 +40,16 @@ export default function UsersFilters({
 
         <div className="grid min-w-0 grid-cols-2 gap-3">
           <div className="relative min-w-0 max-w-full">
-            <FormSelect
-              value={role}
-              onValueChange={(v) => onRoleChange(v as UserRoleFilter)}
-            >
+            <FormSelect value={role} onValueChange={onRoleChange}>
               <FormSelectTrigger aria-label="Filtrar por rol">
                 <FormSelectValue />
               </FormSelectTrigger>
               <FormSelectContent>
-                <FormSelectItem value="all">Todos los roles</FormSelectItem>
-                <FormSelectItem value="admin">Admin</FormSelectItem>
-                <FormSelectItem value="therapist">Terapeuta</FormSelectItem>
-                <FormSelectItem value="caregiver">Cuidador</FormSelectItem>
+                {roleOptions.map(({ value, label }) => (
+                  <FormSelectItem key={value} value={value}>
+                    {label}
+                  </FormSelectItem>
+                ))}
               </FormSelectContent>
             </FormSelect>
           </div>

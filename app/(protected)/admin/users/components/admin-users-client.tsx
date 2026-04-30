@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
-import type { User } from '../types'
+import type { User, RoleFilterOption } from '../types'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import UsersHeader from './users-header'
 import UsersAdminSection from './users-admin-section'
@@ -19,9 +19,10 @@ type Sheet = 'closed' | 'create' | 'edit'
 
 type AdminUsersClientProps = {
   initialUsers: User[]
+  roleOptions: RoleFilterOption[]
 }
 
-export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
+export default function AdminUsersClient({ initialUsers, roleOptions }: AdminUsersClientProps) {
   const router = useRouter()
   const [sheet, setSheet] = useState<Sheet>('closed')
   const [editUser, setEditUser] = useState<User | null>(null)
@@ -135,6 +136,7 @@ export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps
       <div className="mt-6 min-w-0 max-w-full">
         <UsersAdminSection
           initialUsers={initialUsers}
+          roleOptions={roleOptions}
           onEditUser={handleEditUser}
           onDeleteUser={handleDeleteRequest}
           onCreateUser={openCreate}

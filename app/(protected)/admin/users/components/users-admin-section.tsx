@@ -5,8 +5,8 @@ import { SearchX, Users } from 'lucide-react'
 import {
   normalizeApiRoleToFilter,
   type User,
-  type UserRoleFilter,
   type UserStatusFilter,
+  type RoleFilterOption,
 } from '../types'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Button } from '@/components/ui/button'
@@ -16,15 +16,18 @@ import UsersCardList from './users-card-list'
 
 type UsersAdminSectionProps = {
   initialUsers: User[]
+  roleOptions: RoleFilterOption[]
   onEditUser?: (id: string) => void
   onDeleteUser?: (user: User) => void
   onCreateUser?: () => void
 }
 
+const KNOWN_ROLE_FILTERS = new Set(['admin', 'therapist', 'caregiver'])
+
 function filterUsers(
   users: User[],
   search: string,
-  role: UserRoleFilter,
+  role: string,
   status: UserStatusFilter,
 ): User[] {
   const q = search.trim().toLowerCase()
@@ -38,8 +41,11 @@ function filterUsers(
     }
 
     if (role !== 'all') {
-      const mapped = normalizeApiRoleToFilter(u.role)
-      if (mapped !== role) return false
+      if (KNOWN_ROLE_FILTERS.has(role)) {
+        if (normalizeApiRoleToFilter(u.role) !== role) return false
+      } else {
+        if (u.role.toLowerCase() !== role.toLowerCase()) return false
+      }
     }
 
     if (status === 'all') return true
@@ -51,6 +57,7 @@ function filterUsers(
 
 export default function UsersAdminSection({
   initialUsers,
+  roleOptions,
   onEditUser,
   onDeleteUser,
   onCreateUser,
@@ -58,7 +65,7 @@ export default function UsersAdminSection({
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
 
-  const [role, setRole] = useState<UserRoleFilter>('all')
+  const [role, setRole] = useState<string>('all')
   const [status, setStatus] = useState<UserStatusFilter>('all')
 
   const filteredUsers = useMemo(
@@ -72,7 +79,7 @@ export default function UsersAdminSection({
     setSearch(value)
   }, [])
 
-  const onRoleChange = useCallback((value: UserRoleFilter) => {
+  const onRoleChange = useCallback((value: string) => {
     setRole(value)
   }, [])
 
@@ -91,6 +98,7 @@ export default function UsersAdminSection({
       search={search}
       role={role}
       status={status}
+      roleOptions={roleOptions}
       onSearchChange={onSearchChange}
       onRoleChange={onRoleChange}
       onStatusChange={onStatusChange}
