@@ -1,10 +1,11 @@
-import { mockCategories } from './data'
+import { getCategories } from './data'
 import CategoriesAdminSection from './components/categories-admin-section'
 
-export default function AdminCategoriesPage() {
+export default async function AdminCategoriesPage() {
+  const categories = await getCategories()
   return (
     <section className="p-6">
-      <CategoriesAdminSection initialCategories={mockCategories} />
+      <CategoriesAdminSection initialCategories={categories} />
     </section>
   )
 }
