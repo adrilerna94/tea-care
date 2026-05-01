@@ -6,6 +6,7 @@ import BreathTest from './breath/components/breath-test'
 import BreathingCard from './breath/components/breathing-card'
 import RelaxationCard from './relaxation/components/relaxation-card'
 import JacobsonStep from './relaxation/components/jacobson-step'
+import RestTimer from './rest/components/rest-timer'
 
 export default function SOSPage() {
   const [tab, setTab] = useState('breath')
@@ -24,15 +25,13 @@ export default function SOSPage() {
             <BreathTest />
           </div>
         )}
-
         {tab === 'relax' && (
           <div className="space-y-6">
             <RelaxationCard />
             <JacobsonStep />
           </div>
         )}
-
-        {tab === 'rest' && <div>Descanso (luego)</div>}
+        {tab === 'rest' && <RestTimer />}{' '}
       </div>
     </div>
   )
