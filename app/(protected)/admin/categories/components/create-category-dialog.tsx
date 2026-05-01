@@ -2,7 +2,7 @@
 
 import { X } from 'lucide-react'
 import type { Category } from '../types'
-import type { CreateCategoryFormValues } from '../schemas/create-category-schema'
+import { toRelativeImagePath } from '../utils'
 import CreateCategoryForm from './create-category-form'
 
 type CreateCategoryDialogProps = {
@@ -10,7 +10,7 @@ type CreateCategoryDialogProps = {
   mode: 'create' | 'edit'
   category?: Category | null
   onClose: () => void
-  onSubmit: (values: CreateCategoryFormValues) => void
+  onSuccess: () => void
 }
 
 export default function CreateCategoryDialog({
@@ -18,7 +18,7 @@ export default function CreateCategoryDialog({
   mode,
   category,
   onClose,
-  onSubmit,
+  onSuccess,
 }: CreateCategoryDialogProps) {
   if (!open) return null
 
@@ -26,7 +26,7 @@ export default function CreateCategoryDialog({
     mode === 'edit' && category
       ? {
           name: category.name,
-          urlImage: category.urlImage ?? '',
+          urlImage: toRelativeImagePath(category.urlImage) ?? '',
         }
       : undefined
 
@@ -59,9 +59,9 @@ export default function CreateCategoryDialog({
           <CreateCategoryForm
             mode={mode}
             initialValues={initialValues}
-            onSuccess={onClose}
+            onSuccess={onSuccess}
             onCancel={onClose}
-            onSubmitCategory={onSubmit}
+            editingCategoryId={mode === 'edit' && category ? category.id : undefined}
           />
         </div>
       </div>
