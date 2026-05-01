@@ -4,7 +4,7 @@ export const createCategoryFormSchema = z.object({
   name: z
     .string()
     .min(1, 'El nombre es obligatorio')
-    .max(100, 'El nombre no puede superar 100 caracteres'),
+    .max(50, 'El nombre no puede superar 50 caracteres'),
   urlImage: z.string().optional(),
 })
 
