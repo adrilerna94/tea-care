@@ -22,7 +22,10 @@ type AdminUsersClientProps = {
   roleOptions: RoleFilterOption[]
 }
 
-export default function AdminUsersClient({ initialUsers, roleOptions }: AdminUsersClientProps) {
+export default function AdminUsersClient({
+  initialUsers,
+  roleOptions,
+}: AdminUsersClientProps) {
   const router = useRouter()
   const [sheet, setSheet] = useState<Sheet>('closed')
   const [editUser, setEditUser] = useState<User | null>(null)
