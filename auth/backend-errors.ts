@@ -19,6 +19,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   ROLE_NOT_FOUND: 'El rol indicado no existe en el sistema',
   USER_NAME_REQUIRED: 'El nombre de usuario es obligatorio',
   USER_NAME_TOO_LONG: 'El nombre de usuario no puede superar 50 caracteres',
+  CATEGORY_ALREADY_EXISTS: 'Ya existe una categoría con este nombre',
+  CATEGORY_NAME_TOO_LONG: 'El nombre de la categoría no puede superar 50 caracteres',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -36,6 +38,8 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   EMAIL_ALREADY_EXISTS: 'email',
   USER_NAME_REQUIRED: 'userName',
   USER_NAME_TOO_LONG: 'userName',
+  CATEGORY_ALREADY_EXISTS: 'name',
+  CATEGORY_NAME_TOO_LONG: 'name',
 }
 
 type BackendError = {
@@ -49,6 +53,8 @@ type BackendError = {
 const ERROR_CODE_ALIASES: Record<string, string> = {
   RoleNotFound: 'ROLE_NOT_FOUND',
   EmailAlreadyExists: 'EMAIL_ALREADY_EXISTS',
+  CategoryAlreadyExists: 'CATEGORY_ALREADY_EXISTS',
+  CategoryNameTooLong: 'CATEGORY_NAME_TOO_LONG',
 }
 
 function resolveErrorCode(raw: string): string {
@@ -56,6 +62,8 @@ function resolveErrorCode(raw: string): string {
   if (ERROR_MESSAGES[raw] !== undefined || ERROR_FIELD_MAP[raw]) return raw
   const alias = ERROR_CODE_ALIASES[raw]
   if (alias) return alias
+  const upper = raw.toUpperCase()
+  if (ERROR_MESSAGES[upper] !== undefined || ERROR_FIELD_MAP[upper]) return upper
   return raw
 }
 
@@ -63,7 +71,9 @@ export function mapBackendError(
   body: BackendError,
   forceGlobal = false,
 ): Pick<ActionFailure, 'globalError' | 'fieldErrors'> {
-  const code = resolveErrorCode(body.errorCode ?? '')
+  // Try errorCode first; if absent or unrecognised, try body.message as the code
+  const rawCode = body.errorCode || body.message || ''
+  const code = resolveErrorCode(rawCode)
   const message = ERROR_MESSAGES[code] ?? body.message ?? 'Error inesperado'
 
   if (forceGlobal || !ERROR_FIELD_MAP[code]) {
