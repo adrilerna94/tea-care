@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import type { ZodType } from 'zod'
 import { useAppForm } from '@/hooks/use-form'
 import { Button } from '@/components/ui/button'
@@ -13,12 +12,11 @@ import {
   createRoleFormSchema,
   type CreateRoleFormValues,
 } from '../schemas/create-role-schema'
-import { checkRoleByName, createRole, updateRole } from '../actions'
-
-const NAME_CHECK_DEBOUNCE_MS = 400
+import { createRole, updateRole } from '../actions'
 
 export const emptyRoleFormValues: CreateRoleFormValues = {
   name: '',
+  description: '',
 }
 
 export type CreateRoleFormProps = {
@@ -56,49 +54,10 @@ function RoleAdminFormBody({
     isSubmitting,
     setFieldErrors,
     setGlobalError,
-    setError,
     reset,
-    watch,
   } = useAppForm(schema, defaultValues)
 
-  const nameValue = watch('name')
-  const [nameTakenMessage, setNameTakenMessage] = useState<string | null>(null)
-  const nameCheckSeq = useRef(0)
-
-  useEffect(() => {
-    const v = (nameValue ?? '').trim()
-    if (!v) {
-      setNameTakenMessage(null)
-      return
-    }
-
-    const seq = ++nameCheckSeq.current
-    const timer = window.setTimeout(() => {
-      void checkRoleByName(v, mode === 'edit' ? editingRoleId : undefined).then((r) => {
-        if (nameCheckSeq.current !== seq) return
-        setNameTakenMessage(r.available ? null : r.message)
-      })
-    }, NAME_CHECK_DEBOUNCE_MS)
-
-    return () => window.clearTimeout(timer)
-  }, [nameValue, mode, editingRoleId])
-
   const onSubmit = handleSubmit(async (data) => {
-    if (nameTakenMessage) {
-      setError('name', { message: nameTakenMessage })
-      return
-    }
-
-    const nameFree = await checkRoleByName(
-      data.name,
-      mode === 'edit' ? editingRoleId : undefined,
-    )
-    if (!nameFree.available) {
-      setError('name', { message: nameFree.message })
-      setNameTakenMessage(nameFree.message)
-      return
-    }
-
     if (mode === 'create') {
       const result = await createRole(data as CreateRoleFormValues)
       if (!result.success) {
@@ -125,7 +84,6 @@ function RoleAdminFormBody({
       }
     }
 
-    setNameTakenMessage(null)
     reset(mode === 'create' ? emptyRoleFormValues : defaultValues)
     onSuccess?.()
   })
@@ -153,12 +111,24 @@ function RoleAdminFormBody({
             type="text"
             autoComplete="off"
             className={inputClass}
-            aria-invalid={Boolean(errors.name || nameTakenMessage)}
+            aria-invalid={Boolean(errors.name)}
             {...register('name')}
           />
           {errors.name && <p className={errorClass}>{errors.name.message}</p>}
-          {!errors.name && nameTakenMessage && (
-            <p className={errorClass}>{nameTakenMessage}</p>
+        </div>
+        <div>
+          <label htmlFor={`${formId}-description`} className={labelClass}>
+            Descripción
+          </label>
+          <textarea
+            id={`${formId}-description`}
+            rows={10}
+            className={inputClass}
+            aria-invalid={Boolean(errors.description)}
+            {...register('description')}
+          />
+          {errors.description && (
+            <p className={errorClass}>{errors.description.message}</p>
           )}
         </div>
       </div>

@@ -17,7 +17,6 @@ const ERROR_MESSAGES: Record<string, string> = {
   ROLE_REQUIRED: 'El rol es obligatorio',
   EMAIL_ALREADY_EXISTS: 'Ya existe un usuario con este correo',
   ROLE_NOT_FOUND: 'El rol indicado no existe en el sistema',
-  ROLE_ALREADY_EXISTS: 'Ya existe un rol con este nombre',
   USER_NAME_REQUIRED: 'El nombre de usuario es obligatorio',
   USER_NAME_TOO_LONG: 'El nombre de usuario no puede superar 50 caracteres',
 }
@@ -34,7 +33,6 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   LASTNAME_REQUIRED: 'lastName',
   ROLE_REQUIRED: 'role',
   ROLE_NOT_FOUND: 'role',
-  ROLE_ALREADY_EXISTS: 'name',
   EMAIL_ALREADY_EXISTS: 'email',
   USER_NAME_REQUIRED: 'userName',
   USER_NAME_TOO_LONG: 'userName',
@@ -50,7 +48,6 @@ type BackendError = {
 /** PascalCase / variantes del API .NET → claves UPPER_SNAKE del mapa. */
 const ERROR_CODE_ALIASES: Record<string, string> = {
   RoleNotFound: 'ROLE_NOT_FOUND',
-  RoleAlreadyExists: 'ROLE_ALREADY_EXISTS',
   EmailAlreadyExists: 'EMAIL_ALREADY_EXISTS',
 }
 

@@ -48,7 +48,10 @@ export async function createRole(data: CreateRoleFormValues): Promise<ActionResu
   try {
     res = await apiFetch('/roles', {
       method: 'POST',
-      body: JSON.stringify({ name: data.name.trim() }),
+      body: JSON.stringify({
+        name: data.name.trim(),
+        description: data.description.trim(),
+      }),
       redirectOnForbidden: true,
     })
   } catch {
@@ -70,7 +73,10 @@ export async function updateRole(
   try {
     res = await apiFetch(`/roles/${encodeURIComponent(roleId)}`, {
       method: 'PUT',
-      body: JSON.stringify({ name: data.name.trim() }),
+      body: JSON.stringify({
+        name: data.name.trim(),
+        description: data.description.trim(),
+      }),
       redirectOnForbidden: true,
     })
   } catch {

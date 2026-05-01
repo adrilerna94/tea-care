@@ -22,8 +22,9 @@ export const createUserFormSchema = z.object({
     .max(50, 'El nombre de usuario no puede superar 50 caracteres'),
   password: z
     .string()
-    .min(1, 'La contraseña es obligatoria')
-    .min(8, 'Mínimo 8 caracteres'),
+    .optional()
+    .refine((val) => !val || val.length >= 8, 'Mínimo 8 caracteres'),
+  isActive: z.boolean().optional(),
   role: z.enum(['admin', 'therapist', 'caregiver']),
   firstName: z.string().min(1, 'El nombre es obligatorio'),
   lastName: z.string().min(1, 'Los apellidos son obligatorios'),
