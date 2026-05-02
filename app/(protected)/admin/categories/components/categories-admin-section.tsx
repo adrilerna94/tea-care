@@ -2,7 +2,10 @@
 
 import { useDeferredValue, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { SearchX, Tag } from 'lucide-react'
 import type { Category } from '../types'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Button } from '@/components/ui/button'
 import CategoriesHeader from './categories-header'
 import CategoriesFilters from './categories-filters'
 import CategoriesTable from './categories-table'
@@ -81,15 +84,40 @@ export default function CategoriesAdminSection({
     router.refresh()
   }
 
-  return (
-    <div className="min-w-0 max-w-full">
-      <CategoriesHeader onCreateCategory={handleOpenCreate} />
-      <CategoriesFilters search={search} onSearchChange={setSearch} />
+  const hasFilters = search !== ''
+
+  const listContent =
+    filteredCategories.length === 0 && hasFilters ? (
+      <EmptyState
+        icon={<SearchX className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+        title="No se encontraron categorías"
+        description="No hay resultados con los filtros aplicados. Prueba a ajustar la búsqueda."
+        primaryAction={
+          <Button variant="ghost" onClick={() => setSearch('')}>
+            Resetear búsqueda
+          </Button>
+        }
+      />
+    ) : filteredCategories.length === 0 ? (
+      <EmptyState
+        icon={<Tag className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+        title="No hay categorías disponibles"
+        description="Crea categorías para organizar las actividades de la plataforma."
+        primaryAction={<Button onClick={handleOpenCreate}>Crear categoría</Button>}
+      />
+    ) : (
       <CategoriesTable
         categories={filteredCategories}
         onEditCategory={handleOpenEdit}
         onDeleteCategory={handleOpenDelete}
       />
+    )
+
+  return (
+    <div className="min-w-0 max-w-full">
+      <CategoriesHeader onCreateCategory={handleOpenCreate} />
+      <CategoriesFilters search={search} onSearchChange={setSearch} />
+      {listContent}
 
       <CreateCategoryDialog
         open={dialogOpen}
