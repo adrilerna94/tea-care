@@ -18,6 +18,7 @@ export function getSidebarLinks(role: ApiRole): NavLink[] {
 
   if (role === 'admin') {
     return [
+      base[0],
       { id: 'admin-users', href: '/admin/users', label: 'Usuarios', icon: 'Users' },
       {
         id: 'admin-categories',
