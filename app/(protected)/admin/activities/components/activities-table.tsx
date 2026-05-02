@@ -52,7 +52,9 @@ const columns: ColumnDef<ActivityAdminRow>[] = [
     header: 'Tiempo',
     width: '10%',
     render: (row) => (
-      <span>{row.estimatedMinutes != null ? `${row.estimatedMinutes} minutos` : '—'}</span>
+      <span>
+        {row.estimatedMinutes != null ? `${row.estimatedMinutes} minutos` : '—'}
+      </span>
     ),
   },
   {

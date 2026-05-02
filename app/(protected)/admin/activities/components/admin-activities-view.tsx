@@ -74,7 +74,10 @@ export default function AdminActivitiesView({
     for (const a of adminActivities) {
       if (a.estimatedMinutes != null && !seen.has(a.estimatedMinutes)) {
         seen.add(a.estimatedMinutes)
-        opts.push({ value: String(a.estimatedMinutes), label: `${a.estimatedMinutes} min` })
+        opts.push({
+          value: String(a.estimatedMinutes),
+          label: `${a.estimatedMinutes} min`,
+        })
       }
     }
     return [opts[0], ...opts.slice(1).sort((a, b) => Number(a.value) - Number(b.value))]
@@ -85,7 +88,9 @@ export default function AdminActivitiesView({
     const q = deferredSearch.trim().toLowerCase()
     if (q) {
       result = result.filter((a) =>
-        `${a.title} ${a.categoryName ?? ''} ${a.createdByName ?? ''}`.toLowerCase().includes(q),
+        `${a.title} ${a.categoryName ?? ''} ${a.createdByName ?? ''}`
+          .toLowerCase()
+          .includes(q),
       )
     }
     if (categoryFilter) {
