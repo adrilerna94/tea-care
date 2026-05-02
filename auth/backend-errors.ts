@@ -19,6 +19,18 @@ const ERROR_MESSAGES: Record<string, string> = {
   ROLE_NOT_FOUND: 'El rol indicado no existe en el sistema',
   USER_NAME_REQUIRED: 'El nombre de usuario es obligatorio',
   USER_NAME_TOO_LONG: 'El nombre de usuario no puede superar 50 caracteres',
+  CATEGORY_ALREADY_EXISTS: 'Ya existe una categoría con este nombre',
+  CATEGORY_NAME_TOO_LONG: 'El nombre de la categoría no puede superar 50 caracteres',
+  CATEGORY_REQUIRED: 'La categoría es obligatoria',
+  ACTIVITY_TITLE_REQUIRED: 'El título de la actividad es obligatorio',
+  ACTIVITY_TITLE_TOO_LONG: 'El título no puede superar 50 caracteres',
+  ACTIVITY_ESTIMATED_MINUTES_INVALID: 'La duración estimada debe ser un número positivo',
+  ACTIVITY_ALREADY_EXISTS: 'Ya existe una actividad con este título',
+  ROLE_ALREADY_EXISTS: 'Ya existe un rol con este nombre',
+  ROLE_NAME_REQUIRED: 'El nombre del rol es obligatorio',
+  ROLE_NAME_TOO_LONG: 'El nombre del rol no puede superar 50 caracteres',
+  ROLE_DESCRIPTION_REQUIRED: 'La descripción del rol es obligatoria',
+  ROLE_DESCRIPTION_TOO_SHORT: 'La descripción debe tener al menos 20 caracteres',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -36,6 +48,19 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   EMAIL_ALREADY_EXISTS: 'email',
   USER_NAME_REQUIRED: 'userName',
   USER_NAME_TOO_LONG: 'userName',
+  CATEGORY_ALREADY_EXISTS: 'name',
+  CATEGORY_NAME_TOO_LONG: 'name',
+  ACTIVITY_TITLE_REQUIRED: 'title',
+  ACTIVITY_TITLE_TOO_LONG: 'title',
+  CATEGORY_REQUIRED: 'categoryId',
+  ACTIVITY_ESTIMATED_MINUTES_INVALID: 'estimatedMinutes',
+  ACTIVITY_ALREADY_EXISTS: 'title',
+  ROLE_ALREADY_EXISTS: 'name',
+  ROLE_NAME_REQUIRED: 'name',
+  ROLE_NAME_TOO_LONG: 'name',
+  ROLE_DESCRIPTION_REQUIRED: 'description',
+  ROLE_DESCRIPTION_TOO_SHORT: 'description',
+  // ACTIVITY_NOT_FOUND / ACTIVITY_REQUIRED / ROLE_NOT_FOUND / ROLE_REQUIRED → no form field; fall through to globalError
 }
 
 type BackendError = {
@@ -49,6 +74,20 @@ type BackendError = {
 const ERROR_CODE_ALIASES: Record<string, string> = {
   RoleNotFound: 'ROLE_NOT_FOUND',
   EmailAlreadyExists: 'EMAIL_ALREADY_EXISTS',
+  CategoryAlreadyExists: 'CATEGORY_ALREADY_EXISTS',
+  CategoryNameTooLong: 'CATEGORY_NAME_TOO_LONG',
+  ActivityTitleRequired: 'ACTIVITY_TITLE_REQUIRED',
+  ActivityTitleTooLong: 'ACTIVITY_TITLE_TOO_LONG',
+  CategoryRequired: 'CATEGORY_REQUIRED',
+  ActivityEstimatedMinutesInvalid: 'ACTIVITY_ESTIMATED_MINUTES_INVALID',
+  ActivityAlreadyExists: 'ACTIVITY_ALREADY_EXISTS',
+  ActivityNotFound: 'ACTIVITY_NOT_FOUND',
+  ActivityRequired: 'ACTIVITY_REQUIRED',
+  RoleAlreadyExists: 'ROLE_ALREADY_EXISTS',
+  RoleNameRequired: 'ROLE_NAME_REQUIRED',
+  RoleNameTooLong: 'ROLE_NAME_TOO_LONG',
+  RoleDescriptionRequired: 'ROLE_DESCRIPTION_REQUIRED',
+  RoleDescriptionTooShort: 'ROLE_DESCRIPTION_TOO_SHORT',
 }
 
 function resolveErrorCode(raw: string): string {
@@ -56,6 +95,8 @@ function resolveErrorCode(raw: string): string {
   if (ERROR_MESSAGES[raw] !== undefined || ERROR_FIELD_MAP[raw]) return raw
   const alias = ERROR_CODE_ALIASES[raw]
   if (alias) return alias
+  const upper = raw.toUpperCase()
+  if (ERROR_MESSAGES[upper] !== undefined || ERROR_FIELD_MAP[upper]) return upper
   return raw
 }
 
@@ -63,7 +104,9 @@ export function mapBackendError(
   body: BackendError,
   forceGlobal = false,
 ): Pick<ActionFailure, 'globalError' | 'fieldErrors'> {
-  const code = resolveErrorCode(body.errorCode ?? '')
+  // Try errorCode first; if absent or unrecognised, try body.message as the code
+  const rawCode = body.errorCode || body.message || ''
+  const code = resolveErrorCode(rawCode)
   const message = ERROR_MESSAGES[code] ?? body.message ?? 'Error inesperado'
 
   if (forceGlobal || !ERROR_FIELD_MAP[code]) {

@@ -4,6 +4,14 @@ export type UserStatus = 'active' | 'inactive'
 export type UserRoleFilter = UserRole | 'all'
 export type UserStatusFilter = UserStatus | 'all'
 
+export type RoleFilterOption = { value: string; label: string }
+
+export const ROLE_DISPLAY_LABELS: Record<UserRole, string> = {
+  admin: 'Administrador',
+  therapist: 'Terapeuta',
+  caregiver: 'Cuidador',
+}
+
 /** Coincide con `UserExtendedResponse` del API (.NET, serialización camelCase). */
 export interface UserExtendedResponse {
   userId: string

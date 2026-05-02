@@ -2,8 +2,6 @@
 
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { mockActivities } from '@/app/(protected)/admin/activities/data'
-
 import {
   FormSelect,
   FormSelectContent,
@@ -17,6 +15,10 @@ export default function TherapistActivitiesView() {
 
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('all')
+
+  // TODO: replace with real API data
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mockActivities: any[] = []
 
   const categories = ['all', ...new Set(mockActivities.map((a) => a.category))]
 

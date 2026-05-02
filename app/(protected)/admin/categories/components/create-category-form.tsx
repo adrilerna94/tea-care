@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
 import {
@@ -11,11 +12,15 @@ import {
   createCategoryFormSchema,
   type CreateCategoryFormValues,
 } from '../schemas/create-category-schema'
+import { checkCategoryNameAvailable, createCategory, updateCategory } from '../actions'
+import { checkCategoryLength } from '../utils'
 
 export const emptyCategoryFormValues: CreateCategoryFormValues = {
   name: '',
   urlImage: '',
 }
+
+const NAME_CHECK_DEBOUNCE_MS = 400
 
 export type CreateCategoryFormProps = {
   id?: string
@@ -23,7 +28,7 @@ export type CreateCategoryFormProps = {
   onCancel?: () => void
   mode?: 'create' | 'edit'
   initialValues?: CreateCategoryFormValues
-  onSubmitCategory: (values: CreateCategoryFormValues) => void
+  editingCategoryId?: number
 }
 
 type FormBodyProps = {
@@ -32,7 +37,7 @@ type FormBodyProps = {
   mode: 'create' | 'edit'
   onSuccess?: () => void
   onCancel?: () => void
-  onSubmitCategory: (values: CreateCategoryFormValues) => void
+  editingCategoryId?: number
 }
 
 function CategoryAdminFormBody({
@@ -41,24 +46,68 @@ function CategoryAdminFormBody({
   mode,
   onSuccess,
   onCancel,
-  onSubmitCategory,
+  editingCategoryId,
 }: FormBodyProps) {
-  const { register, handleSubmit, errors, isSubmitting, reset } = useAppForm(
-    createCategoryFormSchema,
-    defaultValues,
-  )
+  const {
+    register,
+    handleSubmit,
+    errors,
+    isSubmitting,
+    reset,
+    setFieldErrors,
+    setGlobalError,
+    watch,
+  } = useAppForm(createCategoryFormSchema, defaultValues)
+
+  const [nameTakenError, setNameTakenError] = useState<string | null>(null)
+  const nameCheckSeq = useRef(0)
+  const nameValue = watch('name')
+  const nameLengthError = checkCategoryLength(nameValue ?? '')
+
+  useEffect(() => {
+    setNameTakenError(null)
+    const trimmed = (nameValue ?? '').trim()
+    if (!trimmed || nameLengthError) return
+
+    const seq = ++nameCheckSeq.current
+    const timer = setTimeout(async () => {
+      const result = await checkCategoryNameAvailable(trimmed, editingCategoryId)
+      if (seq !== nameCheckSeq.current) return
+      setNameTakenError(!result.available ? result.message : null)
+    }, NAME_CHECK_DEBOUNCE_MS)
+
+    return () => clearTimeout(timer)
+  }, [nameValue, editingCategoryId, nameLengthError])
 
   const isEdit = mode === 'edit'
 
   const onSubmit = handleSubmit(async (data) => {
-    onSubmitCategory({
+    if (nameTakenError) return
+
+    const values: CreateCategoryFormValues = {
       name: data.name.trim(),
       urlImage: data.urlImage?.trim() ?? '',
-    })
+    }
+
+    const result =
+      mode === 'create'
+        ? await createCategory(values)
+        : await updateCategory(editingCategoryId!, values)
+
+    if (!result.success) {
+      if (result.fieldErrors?.length) {
+        setFieldErrors(result.fieldErrors)
+      } else {
+        setGlobalError(result.globalError ?? 'No se pudo guardar la categoría')
+      }
+      return
+    }
 
     reset(mode === 'create' ? emptyCategoryFormValues : defaultValues)
     onSuccess?.()
   })
+
+  const nameError = errors.name?.message ?? nameLengthError ?? nameTakenError
 
   return (
     <form id={formId} className="space-y-6" onSubmit={onSubmit} noValidate>
@@ -80,11 +129,11 @@ function CategoryAdminFormBody({
             id={`${formId}-name`}
             type="text"
             className={inputClass}
-            aria-invalid={Boolean(errors.name)}
+            aria-invalid={Boolean(nameError)}
             placeholder="Ej. Comunicación"
             {...register('name')}
           />
-          {errors.name && <p className={errorClass}>{errors.name.message}</p>}
+          {nameError && <p className={errorClass}>{nameError}</p>}
         </div>
 
         <div>
@@ -95,9 +144,13 @@ function CategoryAdminFormBody({
             id={`${formId}-urlImage`}
             type="text"
             className={inputClass}
-            placeholder="/pictures/calle.webp"
+            placeholder="/pictos/comunicacion.webp"
             {...register('urlImage')}
           />
+          <p className="mt-1 text-xs text-slate-400">
+            Solo la ruta relativa: <code>/nombre-bucket/nombre-archivo.webp</code>. Sin
+            espacios ni caracteres especiales.
+          </p>
           {errors.urlImage && <p className={errorClass}>{errors.urlImage.message}</p>}
         </div>
       </div>
@@ -111,7 +164,11 @@ function CategoryAdminFormBody({
         >
           Cancelar
         </Button>
-        <Button type="submit" className="w-full sm:w-auto" disabled={isSubmitting}>
+        <Button
+          type="submit"
+          className="w-full sm:w-auto"
+          disabled={isSubmitting || Boolean(nameLengthError) || Boolean(nameTakenError)}
+        >
           {isSubmitting
             ? isEdit
               ? 'Guardando…'
@@ -131,7 +188,7 @@ export default function CreateCategoryForm({
   onCancel,
   mode = 'create',
   initialValues,
-  onSubmitCategory,
+  editingCategoryId,
 }: CreateCategoryFormProps) {
   const defaults = initialValues ?? emptyCategoryFormValues
 
@@ -142,7 +199,7 @@ export default function CreateCategoryForm({
       mode={mode}
       onSuccess={onSuccess}
       onCancel={onCancel}
-      onSubmitCategory={onSubmitCategory}
+      editingCategoryId={editingCategoryId}
     />
   )
 }

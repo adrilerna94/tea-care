@@ -1,10 +1,9 @@
 'use client'
 
-import { Users, FileText } from 'lucide-react'
-import { Card, CardHeader, CardBody, CardField, CardFooter } from '@/components/ui/card'
+import { Users, FileText, Clock } from 'lucide-react'
+import { Card, CardHeader, CardBody, CardField } from '@/components/ui/card'
 import { EditButton } from '@/components/ui/edit-button'
 import { DeleteButton } from '@/components/ui/delete-button'
-import RolesStatusBadge from './roles-status-badge'
 import { getRoleDisplayName, type Role } from '../types'
 
 interface RolesCardProps {
@@ -36,10 +35,16 @@ export default function RolesCard({ role, onEditRole, onDeleteRole }: RolesCardP
       <CardBody>
         <CardField icon={FileText} label="Descripción" value={role.description || '—'} />
         <CardField icon={Users} label="Usuarios asignados" value={role.usersCount} />
+        <CardField
+          icon={Clock}
+          label="Última Actualización"
+          value={new Date(role.updatedAt).toLocaleDateString('es-ES', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+          })}
+        />
       </CardBody>
-      <CardFooter>
-        <RolesStatusBadge status={role.isActive ? 'active' : 'inactive'} />
-      </CardFooter>
     </Card>
   )
 }

@@ -2,8 +2,6 @@
 
 import { useRouter } from 'next/navigation'
 import { useState, useEffect } from 'react'
-import { mockActivities } from '../../admin/activities/data'
-
 import {
   FormSelect,
   FormSelectContent,
@@ -50,6 +48,10 @@ export default function CarerActivitiesView() {
     setFavorites(updated)
     localStorage.setItem('favorites', JSON.stringify(updated))
   }
+
+  // TODO: replace with real API data
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mockActivities: any[] = []
 
   const categories = ['all', ...new Set(mockActivities.map((a) => a.category))]
 

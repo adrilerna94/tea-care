@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
+import { CreateButton } from '@/components/ui/create-button'
 
 type CategoriesHeaderProps = {
   onCreateCategory?: () => void
@@ -18,13 +18,7 @@ export default function CategoriesHeader({ onCreateCategory }: CategoriesHeaderP
         </p>
       </div>
 
-      <Button
-        type="button"
-        onClick={onCreateCategory}
-        className="w-full shrink-0 sm:w-auto"
-      >
-        Crear categoría
-      </Button>
+      <CreateButton onClick={() => onCreateCategory?.()} label="Crear categoría" />
     </div>
   )
 }

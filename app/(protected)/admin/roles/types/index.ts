@@ -1,12 +1,20 @@
-export type RoleStatus = 'active' | 'inactive'
-export type RoleStatusFilter = RoleStatus | 'all'
+export interface RoleAdminResponse {
+  id?: number       // GET /roles/{id}
+  roleId?: number   // GET /roles?adminView=true
+  name: string
+  description?: string | null
+  usersAssociatedCount: number
+  dateCreated: string
+  dateUpdated?: string | null
+  createdByUsername?: string | null
+  lastUpdatedByUsername?: string | null
+}
 
 export interface Role {
   role_id: string
   name: string
-  description: string
+  description?: string | null
   usersCount: number
-  isActive: boolean
   updatedAt: string
 }
 

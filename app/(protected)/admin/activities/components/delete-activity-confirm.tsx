@@ -1,13 +1,15 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import type { Activity } from '../types'
+import type { ActivityAdminView } from '../types'
 
 type DeleteActivityConfirmProps = {
   open: boolean
-  activity?: Activity | null
+  activity?: ActivityAdminView | null
   onClose: () => void
   onConfirm: () => void
+  loading?: boolean
+  error?: string | null
 }
 
 export default function DeleteActivityConfirm({
@@ -15,6 +17,8 @@ export default function DeleteActivityConfirm({
   activity,
   onClose,
   onConfirm,
+  loading = false,
+  error = null,
 }: DeleteActivityConfirmProps) {
   if (!open || !activity) return null
 
@@ -32,15 +36,24 @@ export default function DeleteActivityConfirm({
         </div>
 
         <div className="flex flex-col-reverse gap-3 px-6 py-5 sm:flex-row sm:justify-end">
-          <Button type="button" variant="ghost" onClick={onClose}>
+          {error && (
+            <p
+              role="alert"
+              className="w-full rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2"
+            >
+              {error}
+            </p>
+          )}
+          <Button type="button" variant="ghost" disabled={loading} onClick={onClose}>
             Cancelar
           </Button>
           <Button
             type="button"
             className="bg-red-600 text-white hover:bg-red-700"
+            disabled={loading}
             onClick={onConfirm}
           >
-            Borrar actividad
+            {loading ? 'Borrando…' : 'Borrar actividad'}
           </Button>
         </div>
       </div>

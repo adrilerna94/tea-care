@@ -1,5 +1,7 @@
 'use client'
 
+import { useState } from 'react'
+import { Trash2, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAppForm } from '@/hooks/use-form'
 import {
@@ -8,10 +10,9 @@ import {
   formLabelClass as labelClass,
 } from '@/components/ui/form-field-classes'
 import {
-  createActivityFormSchema,
-  type CreateActivityFormValues,
+  activitySchema,
+  type ActivityFormValues,
 } from '../schemas/create-activity-schema'
-import { mockCategoryOptions } from '../data'
 import {
   FormSelect,
   FormSelectContent,
@@ -19,58 +20,122 @@ import {
   FormSelectTrigger,
   FormSelectValue,
 } from '@/components/ui/select'
+import { createActivity, updateActivity } from '../actions'
+import type { CategoryResponse } from '@/app/(protected)/admin/categories/data'
+import type { ActivityStep, UpdateActivityRequest } from '../types'
 
-export const emptyActivityFormValues: CreateActivityFormValues = {
+export const emptyActivityFormValues: ActivityFormValues = {
+  categoryId: 0,
   title: '',
-  objective: '',
-  category: '',
-  materials: '',
-  steps: '',
-  imageUrl: '',
+  objective: null,
+  fullDescription: null,
+  steps: null,
+  materials: null,
+  estimatedMinutes: null,
 }
 
 type CreateActivityFormProps = {
   id?: string
   mode?: 'create' | 'edit'
-  initialValues?: CreateActivityFormValues
+  initialValues?: ActivityFormValues
+  editingActivityId?: string
+  categoryOptions: CategoryResponse[]
   onSuccess?: () => void
   onCancel?: () => void
-  onSubmitActivity: (values: CreateActivityFormValues) => void
 }
 
 type FormBodyProps = {
   formId: string
-  defaultValues: CreateActivityFormValues
+  defaultValues: ActivityFormValues
   mode: 'create' | 'edit'
+  editingActivityId?: string
+  categoryOptions: CategoryResponse[]
   onSuccess?: () => void
   onCancel?: () => void
-  onSubmitActivity: (values: CreateActivityFormValues) => void
 }
 
 function ActivityAdminFormBody({
   formId,
   defaultValues,
   mode,
+  editingActivityId,
+  categoryOptions,
   onSuccess,
   onCancel,
-  onSubmitActivity,
 }: FormBodyProps) {
-  const { register, handleSubmit, watch, setValue, errors, isSubmitting, reset } =
-    useAppForm(createActivityFormSchema, defaultValues)
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    errors,
+    isSubmitting,
+    reset,
+    setFieldErrors,
+    setGlobalError,
+  } = useAppForm(activitySchema, defaultValues)
+
+  const [stepsArr, setStepsArr] = useState<string[]>(() => {
+    const raw = defaultValues.steps
+    if (!raw?.trim()) return ['']
+    const lines = raw.split('\n').filter(Boolean)
+    return lines.length > 0 ? lines : ['']
+  })
 
   const isEdit = mode === 'edit'
 
-  const onSubmit = handleSubmit(async (data) => {
-    onSubmitActivity({
-      title: data.title.trim(),
-      objective: data.objective?.trim() ?? '',
-      category: data.category.trim(),
-      materials: data.materials?.trim() ?? '',
-      steps: data.steps?.trim() ?? '',
-      imageUrl: data.imageUrl?.trim() ?? '',
-    })
+  const addStep = () => setStepsArr((prev) => [...prev, ''])
 
-    reset(mode === 'create' ? emptyActivityFormValues : defaultValues)
+  const removeStep = (idx: number) => {
+    if (stepsArr.length <= 1) return
+    setStepsArr((prev) => prev.filter((_, i) => i !== idx))
+  }
+
+  const updateStep = (idx: number, val: string) =>
+    setStepsArr((prev) => prev.map((s, i) => (i === idx ? val : s)))
+
+  const onSubmit = handleSubmit(async (data) => {
+    const steps: ActivityStep[] = stepsArr
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((description, i) => ({ step: i + 1, description }))
+    const parsedSteps = steps.length > 0 ? steps : null
+
+    if (isEdit) {
+      const body: UpdateActivityRequest = {}
+      if (data.categoryId > 0) body.categoryId = data.categoryId
+      if (data.title.trim()) body.title = data.title.trim()
+      if (data.objective?.trim()) body.objective = data.objective.trim()
+      if (data.fullDescription?.trim()) body.fullDescription = data.fullDescription.trim()
+      if (parsedSteps !== null) body.steps = parsedSteps
+      if (data.materials?.trim()) body.materials = data.materials.trim()
+      if (data.estimatedMinutes) body.estimatedMinutes = data.estimatedMinutes
+
+      const result = await updateActivity(editingActivityId!, body)
+      if (!result.success) {
+        if (result.fieldErrors?.length) setFieldErrors(result.fieldErrors)
+        else setGlobalError(result.globalError ?? 'No se pudo guardar la actividad')
+        return
+      }
+    } else {
+      const result = await createActivity({
+        categoryId: data.categoryId,
+        title: data.title.trim(),
+        objective: data.objective?.trim() || null,
+        fullDescription: data.fullDescription?.trim() || null,
+        steps: parsedSteps,
+        materials: data.materials?.trim() || null,
+        estimatedMinutes: data.estimatedMinutes ?? null,
+      })
+      if (!result.success) {
+        if (result.fieldErrors?.length) setFieldErrors(result.fieldErrors)
+        else setGlobalError(result.globalError ?? 'No se pudo crear la actividad')
+        return
+      }
+    }
+
+    reset(isEdit ? defaultValues : emptyActivityFormValues)
+    if (!isEdit) setStepsArr([''])
     onSuccess?.()
   })
 
@@ -102,6 +167,35 @@ function ActivityAdminFormBody({
           {errors.title && <p className={errorClass}>{errors.title.message}</p>}
         </div>
 
+        {/* Categoría */}
+        <div>
+          <label htmlFor={`${formId}-category`} className={labelClass}>
+            Categoría
+          </label>
+          <FormSelect
+            value={watch('categoryId') > 0 ? String(watch('categoryId')) : ''}
+            onValueChange={(val) =>
+              setValue('categoryId', Number(val), {
+                shouldValidate: true,
+                shouldDirty: true,
+                shouldTouch: true,
+              })
+            }
+          >
+            <FormSelectTrigger id={`${formId}-category`}>
+              <FormSelectValue placeholder="Selecciona categoría" />
+            </FormSelectTrigger>
+            <FormSelectContent>
+              {categoryOptions.map((cat) => (
+                <FormSelectItem key={cat.id} value={String(cat.id)}>
+                  {cat.name}
+                </FormSelectItem>
+              ))}
+            </FormSelectContent>
+          </FormSelect>
+          {errors.categoryId && <p className={errorClass}>{errors.categoryId.message}</p>}
+        </div>
+
         {/* Objetivo */}
         <div>
           <label htmlFor={`${formId}-objective`} className={labelClass}>
@@ -110,51 +204,24 @@ function ActivityAdminFormBody({
           <textarea
             id={`${formId}-objective`}
             className={inputClass}
-            placeholder="Objetivo"
+            placeholder="Objetivo de la actividad"
             rows={3}
             {...register('objective')}
           />
         </div>
 
-        {/* Categoría */}
+        {/* Descripción completa */}
         <div>
-          <label htmlFor={`${formId}-category`} className={labelClass}>
-            Categoría
+          <label htmlFor={`${formId}-fullDescription`} className={labelClass}>
+            Descripción completa
           </label>
-
-          <FormSelect
-            value={watch('category')}
-            onValueChange={(value) => {
-              setValue('category', value, {
-                shouldValidate: true,
-                shouldDirty: true,
-                shouldTouch: true,
-              })
-
-              const selected = mockCategoryOptions.find((c) => c.value === value)
-
-              if (selected?.imageUrl) {
-                setValue('imageUrl', selected.imageUrl, {
-                  shouldValidate: true,
-                  shouldDirty: true,
-                })
-              }
-            }}
-          >
-            <FormSelectTrigger id={`${formId}-category`}>
-              <FormSelectValue placeholder="Selecciona categoría" />
-            </FormSelectTrigger>
-
-            <FormSelectContent>
-              {mockCategoryOptions.map((category) => (
-                <FormSelectItem key={category.value} value={category.value}>
-                  {category.label}
-                </FormSelectItem>
-              ))}
-            </FormSelectContent>
-          </FormSelect>
-
-          {errors.category && <p className={errorClass}>{errors.category.message}</p>}
+          <textarea
+            id={`${formId}-fullDescription`}
+            className={`${inputClass} resize-y`}
+            placeholder="Descripción detallada de la actividad"
+            rows={8}
+            {...register('fullDescription')}
+          />
         </div>
 
         {/* Material */}
@@ -165,7 +232,7 @@ function ActivityAdminFormBody({
           <textarea
             id={`${formId}-materials`}
             className={inputClass}
-            placeholder="Material"
+            placeholder="Material necesario"
             rows={3}
             {...register('materials')}
           />
@@ -173,46 +240,65 @@ function ActivityAdminFormBody({
 
         {/* Pasos */}
         <div>
-          <label htmlFor={`${formId}-steps`} className={labelClass}>
-            Pasos
-          </label>
-          <textarea
-            id={`${formId}-steps`}
-            className={inputClass}
-            placeholder={`1. ...\n2. ...\n3. ...`}
-            rows={5}
-            {...register('steps')}
-          />
+          <span className={labelClass}>Pasos</span>
+          <div className="mt-1 space-y-3">
+            {stepsArr.map((step, idx) => (
+              <div key={idx} className="flex items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <label
+                    htmlFor={`${formId}-step-${idx}`}
+                    className="mb-1 block text-xs font-medium text-slate-500"
+                  >
+                    Paso {idx + 1}
+                  </label>
+                  <textarea
+                    id={`${formId}-step-${idx}`}
+                    className={inputClass}
+                    placeholder={`Descripción del paso ${idx + 1}`}
+                    rows={2}
+                    value={step}
+                    onChange={(e) => updateStep(idx, e.target.value)}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => removeStep(idx)}
+                  disabled={stepsArr.length <= 1}
+                  aria-label={`Eliminar paso ${idx + 1}`}
+                  className="mt-6 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-400 transition hover:border-red-200 hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              onClick={addStep}
+              className="flex items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm text-slate-500 transition hover:border-slate-400 hover:text-slate-700"
+            >
+              <Plus className="h-4 w-4" />
+              Añadir paso
+            </button>
+          </div>
         </div>
 
-        {/* Imagen */}
+        {/* Minutos estimados */}
         <div>
-          <label htmlFor={`${formId}-imageUrl`} className={labelClass}>
-            URL imagen
+          <label htmlFor={`${formId}-estimatedMinutes`} className={labelClass}>
+            Minutos estimados
           </label>
           <input
-            id={`${formId}-imageUrl`}
-            type="text"
+            id={`${formId}-estimatedMinutes`}
+            type="number"
+            min={1}
             className={inputClass}
-            placeholder="/pictures/higiene personal.webp"
-            {...register('imageUrl')}
+            placeholder="Ej. 30"
+            aria-invalid={Boolean(errors.estimatedMinutes)}
+            {...register('estimatedMinutes', { valueAsNumber: true })}
           />
-
-          {/* Preview */}
-          {watch('imageUrl') && (
-            <div className="mt-3">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Preview
-              </p>
-
-              <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
-                <img
-                  src={watch('imageUrl')}
-                  alt="Preview"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
+          {errors.estimatedMinutes && (
+            <p className={errorClass}>{errors.estimatedMinutes.message}</p>
           )}
         </div>
       </div>
@@ -246,9 +332,10 @@ export default function CreateActivityForm({
   id = 'create-activity-form',
   mode = 'create',
   initialValues,
+  editingActivityId,
+  categoryOptions,
   onSuccess,
   onCancel,
-  onSubmitActivity,
 }: CreateActivityFormProps) {
   const defaults = initialValues ?? emptyActivityFormValues
 
@@ -257,9 +344,10 @@ export default function CreateActivityForm({
       formId={id}
       defaultValues={mode === 'create' ? emptyActivityFormValues : defaults}
       mode={mode}
+      editingActivityId={editingActivityId}
+      categoryOptions={categoryOptions}
       onSuccess={onSuccess}
       onCancel={onCancel}
-      onSubmitActivity={onSubmitActivity}
     />
   )
 }

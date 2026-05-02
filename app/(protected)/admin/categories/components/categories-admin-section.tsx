@@ -1,13 +1,17 @@
 'use client'
 
 import { useDeferredValue, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { SearchX, Tag } from 'lucide-react'
 import type { Category } from '../types'
-import type { CreateCategoryFormValues } from '../schemas/create-category-schema'
+import { EmptyState } from '@/components/ui/empty-state'
+import { Button } from '@/components/ui/button'
 import CategoriesHeader from './categories-header'
 import CategoriesFilters from './categories-filters'
 import CategoriesTable from './categories-table'
 import CreateCategoryDialog from './create-category-dialog'
 import DeleteCategoryConfirm from './delete-category-confirm'
+import { deleteCategory } from '../actions'
 
 type CategoriesAdminSectionProps = {
   initialCategories: Category[]
@@ -16,7 +20,7 @@ type CategoriesAdminSectionProps = {
 export default function CategoriesAdminSection({
   initialCategories,
 }: CategoriesAdminSectionProps) {
-  const [categories, setCategories] = useState<Category[]>(initialCategories)
+  const router = useRouter()
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
 
@@ -25,15 +29,17 @@ export default function CategoriesAdminSection({
   const [editingCategory, setEditingCategory] = useState<Category | null>(null)
 
   const [deletingCategory, setDeletingCategory] = useState<Category | null>(null)
+  const [deleteLoading, setDeleteLoading] = useState(false)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
 
   const filteredCategories = useMemo(() => {
     const q = deferredSearch.trim().toLowerCase()
-    if (!q) return categories
+    if (!q) return initialCategories
 
-    return categories.filter((category) =>
+    return initialCategories.filter((category) =>
       `${category.name} ${category.urlImage ?? ''}`.toLowerCase().includes(q),
     )
-  }, [categories, deferredSearch])
+  }, [initialCategories, deferredSearch])
 
   const handleOpenCreate = () => {
     setDialogMode('create')
@@ -52,77 +58,85 @@ export default function CategoriesAdminSection({
     setEditingCategory(null)
   }
 
-  const handleSubmitCategory = (values: CreateCategoryFormValues) => {
-    if (dialogMode === 'create') {
-      const nextId =
-        categories.length > 0
-          ? Math.max(...categories.map((category) => category.id)) + 1
-          : 1
-
-      const newCategory: Category = {
-        id: nextId,
-        name: values.name,
-        urlImage: values.urlImage || null,
-      }
-
-      setCategories((prev) => [newCategory, ...prev])
-    } else if (editingCategory) {
-      setCategories((prev) =>
-        prev.map((category) =>
-          category.id === editingCategory.id
-            ? {
-                ...category,
-                name: values.name,
-                urlImage: values.urlImage || null,
-              }
-            : category,
-        ),
-      )
-    }
-
-    handleCloseDialog()
-  }
-
   const handleOpenDelete = (category: Category) => {
+    setDeleteError(null)
     setDeletingCategory(category)
   }
 
   const handleCloseDelete = () => {
+    if (deleteLoading) return
     setDeletingCategory(null)
+    setDeleteError(null)
   }
 
-  const handleConfirmDelete = () => {
+  const handleConfirmDelete = async () => {
     if (!deletingCategory) return
-
-    setCategories((prev) =>
-      prev.filter((category) => category.id !== deletingCategory.id),
-    )
+    setDeleteLoading(true)
+    setDeleteError(null)
+    const result = await deleteCategory(deletingCategory.id)
+    setDeleteLoading(false)
+    if (!result.success) {
+      setDeleteError(result.globalError ?? 'No se pudo borrar la categoría')
+      return
+    }
     setDeletingCategory(null)
+    setDeleteError(null)
+    router.refresh()
   }
 
-  return (
-    <div className="min-w-0 max-w-full">
-      <CategoriesHeader onCreateCategory={handleOpenCreate} />
-      <CategoriesFilters search={search} onSearchChange={setSearch} />
+  const hasFilters = search !== ''
+
+  const listContent =
+    filteredCategories.length === 0 && hasFilters ? (
+      <EmptyState
+        icon={<SearchX className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+        title="No se encontraron categorías"
+        description="No hay resultados con los filtros aplicados. Prueba a ajustar la búsqueda."
+        primaryAction={
+          <Button variant="ghost" onClick={() => setSearch('')}>
+            Resetear búsqueda
+          </Button>
+        }
+      />
+    ) : filteredCategories.length === 0 ? (
+      <EmptyState
+        icon={<Tag className="h-10 w-10 text-slate-400" strokeWidth={1.5} />}
+        title="No hay categorías disponibles"
+        description="Crea categorías para organizar las actividades de la plataforma."
+        primaryAction={<Button onClick={handleOpenCreate}>Crear categoría</Button>}
+      />
+    ) : (
       <CategoriesTable
         categories={filteredCategories}
         onEditCategory={handleOpenEdit}
         onDeleteCategory={handleOpenDelete}
       />
+    )
+
+  return (
+    <div className="min-w-0 max-w-full">
+      <CategoriesHeader onCreateCategory={handleOpenCreate} />
+      <CategoriesFilters search={search} onSearchChange={setSearch} />
+      {listContent}
 
       <CreateCategoryDialog
         open={dialogOpen}
         mode={dialogMode}
         category={editingCategory}
         onClose={handleCloseDialog}
-        onSubmit={handleSubmitCategory}
+        onSuccess={() => {
+          handleCloseDialog()
+          router.refresh()
+        }}
       />
 
       <DeleteCategoryConfirm
         open={Boolean(deletingCategory)}
         category={deletingCategory}
         onClose={handleCloseDelete}
-        onConfirm={handleConfirmDelete}
+        onConfirm={() => void handleConfirmDelete()}
+        loading={deleteLoading}
+        error={deleteError}
       />
     </div>
   )

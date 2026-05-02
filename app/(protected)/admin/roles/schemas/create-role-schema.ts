@@ -4,12 +4,11 @@ export const createRoleFormSchema = z.object({
   name: z
     .string()
     .min(1, 'El nombre del rol es obligatorio')
-    .max(100, 'El nombre no puede superar 100 caracteres'),
+    .max(50, 'El nombre del rol no puede superar 50 caracteres'),
   description: z
     .string()
-    .min(1, 'La descripción es obligatoria')
-    .max(500, 'La descripción no puede superar 500 caracteres'),
-  isActive: z.boolean(),
+    .min(1, 'La descripción del rol es obligatoria')
+    .min(20, 'La descripción debe tener al menos 20 caracteres'),
 })
 
 export type CreateRoleFormValues = z.infer<typeof createRoleFormSchema>

@@ -1,6 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { Pencil, Trash2, Image as ImageIcon } from 'lucide-react'
+import { toRelativeImagePath } from '../utils'
 import type { Category } from '../types'
 
 type CategoriesTableProps = {
@@ -25,12 +27,14 @@ export default function CategoriesTable({
             <div className="p-5 pb-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex-1">
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                  <div className="relative mb-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
                     {category.urlImage ? (
-                      <img
+                      <Image
                         src={category.urlImage}
                         alt={category.name}
-                        className="h-full w-full object-cover"
+                        fill
+                        sizes="64px"
+                        className="object-cover"
                       />
                     ) : (
                       <ImageIcon
@@ -56,7 +60,7 @@ export default function CategoriesTable({
                         URL imagen
                       </dt>
                       <dd className="mt-0.5 break-all text-sm text-slate-600">
-                        {category.urlImage || 'Sin imagen'}
+                        {toRelativeImagePath(category.urlImage) || 'Sin imagen'}
                       </dd>
                     </div>
                   </dl>
@@ -120,12 +124,14 @@ export default function CategoriesTable({
                     className="border-t border-slate-100 text-sm text-slate-700"
                   >
                     <td className="px-3 py-3.5 md:px-4 md:py-4 lg:px-6">
-                      <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                      <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
                         {category.urlImage ? (
-                          <img
+                          <Image
                             src={category.urlImage}
                             alt={category.name}
-                            className="h-full w-full object-cover"
+                            fill
+                            sizes="48px"
+                            className="object-cover"
                           />
                         ) : (
                           <ImageIcon
@@ -146,9 +152,9 @@ export default function CategoriesTable({
                     <td className="px-3 py-3.5 md:px-4 md:py-4 lg:px-6">
                       <span
                         className="block truncate"
-                        title={category.urlImage || 'Sin imagen'}
+                        title={toRelativeImagePath(category.urlImage) || 'Sin imagen'}
                       >
-                        {category.urlImage || 'Sin imagen'}
+                        {toRelativeImagePath(category.urlImage) || 'Sin imagen'}
                       </span>
                     </td>
 
