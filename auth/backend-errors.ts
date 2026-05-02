@@ -26,6 +26,11 @@ const ERROR_MESSAGES: Record<string, string> = {
   ACTIVITY_TITLE_TOO_LONG: 'El título no puede superar 50 caracteres',
   ACTIVITY_ESTIMATED_MINUTES_INVALID: 'La duración estimada debe ser un número positivo',
   ACTIVITY_ALREADY_EXISTS: 'Ya existe una actividad con este título',
+  ROLE_ALREADY_EXISTS: 'Ya existe un rol con este nombre',
+  ROLE_NAME_REQUIRED: 'El nombre del rol es obligatorio',
+  ROLE_NAME_TOO_LONG: 'El nombre del rol no puede superar 50 caracteres',
+  ROLE_DESCRIPTION_REQUIRED: 'La descripción del rol es obligatoria',
+  ROLE_DESCRIPTION_TOO_SHORT: 'La descripción debe tener al menos 20 caracteres',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -50,7 +55,12 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   CATEGORY_REQUIRED: 'categoryId',
   ACTIVITY_ESTIMATED_MINUTES_INVALID: 'estimatedMinutes',
   ACTIVITY_ALREADY_EXISTS: 'title',
-  // ACTIVITY_NOT_FOUND / ACTIVITY_REQUIRED → no form field; fall through to globalError
+  ROLE_ALREADY_EXISTS: 'name',
+  ROLE_NAME_REQUIRED: 'name',
+  ROLE_NAME_TOO_LONG: 'name',
+  ROLE_DESCRIPTION_REQUIRED: 'description',
+  ROLE_DESCRIPTION_TOO_SHORT: 'description',
+  // ACTIVITY_NOT_FOUND / ACTIVITY_REQUIRED / ROLE_NOT_FOUND / ROLE_REQUIRED → no form field; fall through to globalError
 }
 
 type BackendError = {
@@ -73,6 +83,11 @@ const ERROR_CODE_ALIASES: Record<string, string> = {
   ActivityAlreadyExists: 'ACTIVITY_ALREADY_EXISTS',
   ActivityNotFound: 'ACTIVITY_NOT_FOUND',
   ActivityRequired: 'ACTIVITY_REQUIRED',
+  RoleAlreadyExists: 'ROLE_ALREADY_EXISTS',
+  RoleNameRequired: 'ROLE_NAME_REQUIRED',
+  RoleNameTooLong: 'ROLE_NAME_TOO_LONG',
+  RoleDescriptionRequired: 'ROLE_DESCRIPTION_REQUIRED',
+  RoleDescriptionTooShort: 'ROLE_DESCRIPTION_TOO_SHORT',
 }
 
 function resolveErrorCode(raw: string): string {
