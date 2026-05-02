@@ -25,6 +25,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   ACTIVITY_TITLE_REQUIRED: 'El título de la actividad es obligatorio',
   ACTIVITY_TITLE_TOO_LONG: 'El título no puede superar 50 caracteres',
   ACTIVITY_ESTIMATED_MINUTES_INVALID: 'La duración estimada debe ser un número positivo',
+  ACTIVITY_ALREADY_EXISTS: 'Ya existe una actividad con este título',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -48,6 +49,8 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   ACTIVITY_TITLE_TOO_LONG: 'title',
   CATEGORY_REQUIRED: 'categoryId',
   ACTIVITY_ESTIMATED_MINUTES_INVALID: 'estimatedMinutes',
+  ACTIVITY_ALREADY_EXISTS: 'title',
+  // ACTIVITY_NOT_FOUND / ACTIVITY_REQUIRED → no form field; fall through to globalError
 }
 
 type BackendError = {
@@ -66,6 +69,10 @@ const ERROR_CODE_ALIASES: Record<string, string> = {
   ActivityTitleRequired: 'ACTIVITY_TITLE_REQUIRED',
   ActivityTitleTooLong: 'ACTIVITY_TITLE_TOO_LONG',
   CategoryRequired: 'CATEGORY_REQUIRED',
+  ActivityEstimatedMinutesInvalid: 'ACTIVITY_ESTIMATED_MINUTES_INVALID',
+  ActivityAlreadyExists: 'ACTIVITY_ALREADY_EXISTS',
+  ActivityNotFound: 'ACTIVITY_NOT_FOUND',
+  ActivityRequired: 'ACTIVITY_REQUIRED',
 }
 
 function resolveErrorCode(raw: string): string {
