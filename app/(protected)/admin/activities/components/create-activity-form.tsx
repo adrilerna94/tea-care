@@ -101,8 +101,6 @@ function ActivityAdminFormBody({
       .map((description, i) => ({ step: i + 1, description }))
     const parsedSteps = steps.length > 0 ? steps : null
 
-    let result
-
     if (isEdit) {
       const body: UpdateActivityRequest = {}
       if (data.categoryId > 0) body.categoryId = data.categoryId
@@ -113,9 +111,14 @@ function ActivityAdminFormBody({
       if (data.materials?.trim()) body.materials = data.materials.trim()
       if (data.estimatedMinutes) body.estimatedMinutes = data.estimatedMinutes
 
-      result = await updateActivity(editingActivityId!, body)
+      const result = await updateActivity(editingActivityId!, body)
+      if (!result.success) {
+        if (result.fieldErrors?.length) setFieldErrors(result.fieldErrors)
+        else setGlobalError(result.globalError ?? 'No se pudo guardar la actividad')
+        return
+      }
     } else {
-      result = await createActivity({
+      const result = await createActivity({
         categoryId: data.categoryId,
         title: data.title.trim(),
         objective: data.objective?.trim() || null,
@@ -124,12 +127,11 @@ function ActivityAdminFormBody({
         materials: data.materials?.trim() || null,
         estimatedMinutes: data.estimatedMinutes ?? null,
       })
-    }
-
-    if (!result.success) {
-      if (result.fieldErrors?.length) setFieldErrors(result.fieldErrors)
-      else setGlobalError(result.globalError ?? 'No se pudo guardar la actividad')
-      return
+      if (!result.success) {
+        if (result.fieldErrors?.length) setFieldErrors(result.fieldErrors)
+        else setGlobalError(result.globalError ?? 'No se pudo crear la actividad')
+        return
+      }
     }
 
     reset(isEdit ? defaultValues : emptyActivityFormValues)
