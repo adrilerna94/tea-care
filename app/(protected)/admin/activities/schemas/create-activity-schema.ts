@@ -1,20 +1,20 @@
 import { z } from 'zod'
 
-export const createActivityFormSchema = z.object({
+export const activitySchema = z.object({
+  categoryId: z.number().int().gt(0, { message: 'La categoría es obligatoria' }),
   title: z
     .string()
-    .min(1, 'El título es obligatorio')
-    .max(120, 'El título no puede superar 120 caracteres'),
-  objective: z.string().optional(),
-  category: z
-    .string()
-    .min(1, 'La categoría es obligatoria')
-    .max(100, 'La categoría no puede superar 100 caracteres'),
-  materials: z.string().optional(),
-  steps: z.string().optional(),
-  imageUrl: z.string().optional(),
+    .min(1, { message: 'El título de la actividad es obligatorio' })
+    .max(50, { message: 'El título no puede superar 50 caracteres' }),
+  objective: z.string().nullish(),
+  fullDescription: z.string().nullish(),
+  steps: z.string().nullish(),
+  materials: z.string().nullish(),
+  estimatedMinutes: z
+    .number()
+    .int()
+    .gt(0, { message: 'La duración estimada debe ser un número positivo' })
+    .nullish(),
 })
 
-export type CreateActivityFormValues = z.infer<typeof createActivityFormSchema>
-export const editActivityFormSchema = createActivityFormSchema
-export type EditActivityFormValues = CreateActivityFormValues
+export type ActivityFormValues = z.infer<typeof activitySchema>
