@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-
-type Phase = 'idle' | 'inhale' | 'hold' | 'exhale'
+import type { Phase } from '../types'
 
 export function useBreathing() {
   const [phase, setPhase] = useState<Phase>('idle')

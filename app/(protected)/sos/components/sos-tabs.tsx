@@ -2,13 +2,9 @@
 
 import { Button, cn } from '@/components/ui/button'
 import { Wind, Sparkles, Timer } from 'lucide-react'
+import type { SosTabsProps } from '../types'
 
-type Props = {
-  active: string
-  onChange: (tab: string) => void
-}
-
-export default function SosTabs({ active, onChange }: Props) {
+export default function SosTabs({ active, onChange }: SosTabsProps) {
   const tabs = [
     { id: 'breath', label: 'Respiración', icon: Wind },
     { id: 'relax', label: 'Relajación', icon: Sparkles },
