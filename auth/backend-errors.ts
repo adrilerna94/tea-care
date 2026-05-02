@@ -21,6 +21,10 @@ const ERROR_MESSAGES: Record<string, string> = {
   USER_NAME_TOO_LONG: 'El nombre de usuario no puede superar 50 caracteres',
   CATEGORY_ALREADY_EXISTS: 'Ya existe una categoría con este nombre',
   CATEGORY_NAME_TOO_LONG: 'El nombre de la categoría no puede superar 50 caracteres',
+  CATEGORY_REQUIRED: 'La categoría es obligatoria',
+  ACTIVITY_TITLE_REQUIRED: 'El título de la actividad es obligatorio',
+  ACTIVITY_TITLE_TOO_LONG: 'El título no puede superar 50 caracteres',
+  ACTIVITY_ESTIMATED_MINUTES_INVALID: 'La duración estimada debe ser un número positivo',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -40,6 +44,10 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   USER_NAME_TOO_LONG: 'userName',
   CATEGORY_ALREADY_EXISTS: 'name',
   CATEGORY_NAME_TOO_LONG: 'name',
+  ACTIVITY_TITLE_REQUIRED: 'title',
+  ACTIVITY_TITLE_TOO_LONG: 'title',
+  CATEGORY_REQUIRED: 'categoryId',
+  ACTIVITY_ESTIMATED_MINUTES_INVALID: 'estimatedMinutes',
 }
 
 type BackendError = {
@@ -55,6 +63,9 @@ const ERROR_CODE_ALIASES: Record<string, string> = {
   EmailAlreadyExists: 'EMAIL_ALREADY_EXISTS',
   CategoryAlreadyExists: 'CATEGORY_ALREADY_EXISTS',
   CategoryNameTooLong: 'CATEGORY_NAME_TOO_LONG',
+  ActivityTitleRequired: 'ACTIVITY_TITLE_REQUIRED',
+  ActivityTitleTooLong: 'ACTIVITY_TITLE_TOO_LONG',
+  CategoryRequired: 'CATEGORY_REQUIRED',
 }
 
 function resolveErrorCode(raw: string): string {
