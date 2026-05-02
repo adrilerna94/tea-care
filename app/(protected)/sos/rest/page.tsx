@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRest } from './hooks/useRest'
 import { cn } from '@/components/ui/button'
+import RestTipsCard from './components/rest-tips-card'
 
 export default function RestPage() {
   const { timeLeft, isRunning, start, pause, reset, setDuration } = useRest()
@@ -56,6 +57,8 @@ export default function RestPage() {
         <button onClick={reset} className="px-6 py-2 border rounded">
           Detener
         </button>
+
+        <RestTipsCard />
       </div>
     </div>
   )

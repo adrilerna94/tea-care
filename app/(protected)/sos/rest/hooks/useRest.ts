@@ -46,6 +46,7 @@ export function useRest(initialMinutes = 5) {
 
   return {
     timeLeft,
+    duration,
     isRunning,
     start,
     pause,
