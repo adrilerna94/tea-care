@@ -1,59 +1,28 @@
-import type { Activity } from './types'
+import 'server-only'
 
-export const mockActivities = [
-  {
-    id: 1,
-    title: 'Lavarse las manos',
-    category: 'Higiene personal',
-    createdBy: 'admin',
-    imageUrl: '/pictures/higiene personal.webp',
-    objective: 'Fomentar la higiene personal',
-  },
-  {
-    id: 2,
-    title: 'Cruzar la calle',
-    category: 'Calle',
-    createdBy: 'therapist1',
-    favoritesCount: 3,
-    imageUrl: '/pictures/calle.webp',
-  },
-  {
-    id: 3,
-    title: 'Pedir ayuda',
-    category: 'Comunicación',
-    createdBy: 'admin',
-    favoritesCount: 12,
-    imageUrl: '/pictures/comunicacion.webp',
-  },
-  {
-    id: 4,
-    title: 'Vestirse solo',
-    category: 'Vestirse',
-    createdBy: 'therapist2',
-    favoritesCount: 5,
-    imageUrl: '/pictures/vestir.webp',
-  },
-]
+import { apiFetch } from '@/server/bff/api-client'
+import type { ActivityResponse, ActivityAdminView } from './types'
 
-export const mockCategoryOptions = [
-  {
-    label: 'Higiene personal',
-    value: 'Higiene personal',
-    imageUrl: '/pictures/higiene personal.webp',
-  },
-  {
-    label: 'Calle',
-    value: 'Calle',
-    imageUrl: '/pictures/calle.webp',
-  },
-  {
-    label: 'Comunicación',
-    value: 'Comunicación',
-    imageUrl: '/pictures/comunicacion.webp',
-  },
-  {
-    label: 'Vestirse',
-    value: 'Vestirse',
-    imageUrl: '/pictures/vestir.webp',
-  },
-]
+export async function getActivities(): Promise<ActivityResponse[]> {
+  const res = await apiFetch('/activities', { method: 'GET', redirectOnForbidden: true })
+  if (!res.ok) return []
+  return res.json() as Promise<ActivityResponse[]>
+}
+
+export async function getAdminActivities(): Promise<ActivityAdminView[]> {
+  const res = await apiFetch('/activities?adminView=true', {
+    method: 'GET',
+    redirectOnForbidden: true,
+  })
+  if (!res.ok) return []
+  return res.json() as Promise<ActivityAdminView[]>
+}
+
+export async function getActivityById(id: string): Promise<ActivityResponse | null> {
+  const res = await apiFetch(`/activities/${encodeURIComponent(id)}`, {
+    method: 'GET',
+    redirectOnForbidden: true,
+  })
+  if (!res.ok) return null
+  return res.json() as Promise<ActivityResponse>
+}
