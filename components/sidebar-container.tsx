@@ -12,6 +12,7 @@ import {
   Shield,
   FileText,
   AlertCircle,
+  HeartHandshake,
 } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/button'
 import { isActive, getSidebarLinks } from '@/auth/utils'
@@ -28,6 +29,7 @@ const ICON_MAP: Record<NavLinkIcon, React.ElementType> = {
   Shield,
   FileText,
   AlertCircle,
+  HeartHandshake,
 }
 
 type SidebarPanelProps = {
