@@ -1,4 +1,5 @@
 import './globals.css'
+import { Toaster as SonnerToaster } from 'sonner'
 import { Toaster } from '@/components/ui/toaster'
 
 export const metadata = {
@@ -12,6 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-slate-50">
         {children}
         <Toaster />
+        <SonnerToaster richColors position="bottom-right" />
       </body>
     </html>
   )

@@ -47,41 +47,41 @@ export default function ActivitiesFilters({
           placeholder="Buscar actividades..."
         />
         <div className="grid min-w-0 grid-cols-2 gap-3">
-        <div className="relative min-w-0 max-w-full">
-          <FormSelect
-            value={toSelect(category)}
-            onValueChange={(v) => onCategoryChange(fromSelect(v))}
-          >
-            <FormSelectTrigger aria-label="Filtrar por categoría">
-              <FormSelectValue />
-            </FormSelectTrigger>
-            <FormSelectContent>
-              {categoryOptions.map(({ value, label }) => (
-                <FormSelectItem key={itemValue(value)} value={itemValue(value)}>
-                  {label}
-                </FormSelectItem>
-              ))}
-            </FormSelectContent>
-          </FormSelect>
-        </div>
+          <div className="relative min-w-0 max-w-full">
+            <FormSelect
+              value={toSelect(category)}
+              onValueChange={(v) => onCategoryChange(fromSelect(v))}
+            >
+              <FormSelectTrigger aria-label="Filtrar por categoría">
+                <FormSelectValue />
+              </FormSelectTrigger>
+              <FormSelectContent>
+                {categoryOptions.map(({ value, label }) => (
+                  <FormSelectItem key={itemValue(value)} value={itemValue(value)}>
+                    {label}
+                  </FormSelectItem>
+                ))}
+              </FormSelectContent>
+            </FormSelect>
+          </div>
 
-        <div className="relative min-w-0 max-w-full">
-          <FormSelect
-            value={toSelect(duration)}
-            onValueChange={(v) => onDurationChange(fromSelect(v))}
-          >
-            <FormSelectTrigger aria-label="Filtrar por duración">
-              <FormSelectValue />
-            </FormSelectTrigger>
-            <FormSelectContent>
-              {durationOptions.map(({ value, label }) => (
-                <FormSelectItem key={itemValue(value)} value={itemValue(value)}>
-                  {label}
-                </FormSelectItem>
-              ))}
-            </FormSelectContent>
-          </FormSelect>
-        </div>
+          <div className="relative min-w-0 max-w-full">
+            <FormSelect
+              value={toSelect(duration)}
+              onValueChange={(v) => onDurationChange(fromSelect(v))}
+            >
+              <FormSelectTrigger aria-label="Filtrar por duración">
+                <FormSelectValue />
+              </FormSelectTrigger>
+              <FormSelectContent>
+                {durationOptions.map(({ value, label }) => (
+                  <FormSelectItem key={itemValue(value)} value={itemValue(value)}>
+                    {label}
+                  </FormSelectItem>
+                ))}
+              </FormSelectContent>
+            </FormSelect>
+          </div>
         </div>
       </div>
     </div>

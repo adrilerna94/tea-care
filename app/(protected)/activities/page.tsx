@@ -1,4 +1,7 @@
-export default function ActivitiesPage() {
+import TherapistActivitiesView from './_views/therapist'
+import { getSession } from '@/server/auth/session'
+
+function CarerActivitiesPlaceholder() {
   return (
     <div className="pt-12 pl-12">
       <h1>
@@ -6,4 +9,14 @@ export default function ActivitiesPage() {
       </h1>
     </div>
   )
+}
+
+export default async function ActivitiesPage() {
+  const session = await getSession()
+
+  if (session?.role === 'therapist') {
+    return <TherapistActivitiesView />
+  }
+
+  return <CarerActivitiesPlaceholder />
 }

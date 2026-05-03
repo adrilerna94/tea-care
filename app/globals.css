@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --tea-surface: 255 255 255;
+  --tea-muted: 248 250 252;
+  --tea-ink: 15 23 42;
+  --tea-accent: 20 184 166;
+  --tea-focus: 148 163 184;
+  --radius: 0.5rem;
+}
+
 html,
 body {
   scrollbar-width: none;
