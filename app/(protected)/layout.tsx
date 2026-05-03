@@ -1,5 +1,5 @@
 import { requireAuth } from '@/server/auth/session'
-import { SidebarContainer } from '@/components/sidebar-container'
+import { SidebarContainer } from '@/components/ui/sidebar-container'
 
 export default async function ProtectedLayout({
   children,
