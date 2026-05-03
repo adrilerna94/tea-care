@@ -8,6 +8,11 @@ const nextConfig = {
         hostname: 'oifwabkgnjlvkyhqpndw.supabase.co',
         pathname: '/storage/v1/object/public/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'randomuser.me',
+        pathname: '/api/portraits/**',
+      },
     ],
   },
 

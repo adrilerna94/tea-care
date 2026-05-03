@@ -10,7 +10,7 @@ export type NavLinkIcon =
   | 'Shield'
   | 'FileText'
   | 'AlertCircle'
-
+  | 'HeartHandshake'
 export type NavLink = {
   id: string
   href: string

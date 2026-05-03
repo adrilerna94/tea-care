@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import SosTabs from './components/sos-tabs'
-import BreathTest from './breath/components/breath-test'
-import BreathingCard from './breath/components/breathing-card'
-import RelaxationCard from './relaxation/components/relaxation-card'
-import JacobsonStep from './relaxation/components/jacobson-step'
-import RestTimer from './rest/components/rest-timer'
+import BreathTest from './components/breath-test'
+import BreathingCard from './components/breathing-card'
+import RelaxationCard from './components/relaxation-card'
+import JacobsonStep from './components/jacobson-step'
+import RestTimer from './components/rest-timer'
 
 export default function SOSPage() {
   const [tab, setTab] = useState('breath')
