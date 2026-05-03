@@ -29,7 +29,9 @@
     "auth",
     "components",
     "hooks",
+    "lib",
     "server",
+    "types",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
