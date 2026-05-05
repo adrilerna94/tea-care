@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-app: #f3f5f7;
+  --bg-white: #ffffff;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --btn-primary-bg: #0f172a;
+  --btn-primary-fg: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-md: 0 4px 16px rgba(15,23,42,0.10);
+  --shadow-xl: 0 12px 40px rgba(15,23,42,0.14);
+}
+
+.dark {
+  --bg-app: #0f172a;
+  --bg-white: #1e293b;
+  --border: #334155;
+  --text-primary: #f1f5f9;
+}
+
 html,
 body {
   scrollbar-width: none;

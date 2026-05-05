@@ -127,12 +127,14 @@ export function SidebarContainer({ role, children }: SidebarContainerProps) {
         </Link>
       </header>
 
-      <div className="md:grid md:min-h-screen md:grid-cols-[250px_1fr]">
+      <div className="md:grid md:h-screen md:grid-cols-[250px_1fr]">
         <div className="hidden md:sticky md:top-0 md:block md:h-screen">
           <SidebarPanel links={links} />
         </div>
 
-        <main className="min-h-screen min-w-0 bg-[#f3f5f7]">{children}</main>
+        <main className="overflow-y-auto min-h-screen min-w-0 bg-[#f3f5f7]">
+          {children}
+        </main>
       </div>
 
       {open && (

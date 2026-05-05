@@ -34,7 +34,7 @@ export function CreateButton({
         aria-label={label}
         onClick={onClick}
         className={cn(
-          'fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))]',
+          'fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))]',
           'z-30 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border',
           'border-slate-800 bg-slate-900 text-white shadow-lg transition hover:bg-slate-800',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300',
