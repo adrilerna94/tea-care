@@ -1,6 +1,7 @@
 import { CarerActivitiesView } from './_views/carer'
 import { getSession } from '@/server/auth/session'
-import { getCarerActivities } from './data'
+import { getCarerActivities, getTherapistActivities } from './data'
+import { TherapistActivitiesView } from './_views/therapist'
 
 type UserRole = 'carer' | 'therapist'
 
@@ -16,14 +17,19 @@ export default async function ActivitiesPage() {
     return <CarerActivitiesView initialActivities={activities} />
   }
 
-  // if (role === 'therapist') {
-  //   const activities = await getTherapistActivities(userId)
-  //   return <TherapistActivitiesView initialActivities={activities} therapistId={userId} />
-  // }
+  if (role === 'therapist') {
+    const activities = await getTherapistActivities(MOCK_SESSION.userId)
+    return (
+      <TherapistActivitiesView
+        initialActivities={activities}
+        therapistId={MOCK_SESSION.userId}
+      />
+    )
+  }
 
-  return (
-    <div className="w-64 m-auto bg-blue-500 text-white p-4">
-      <h1>THERAPIST ACTIVITIES VIEW UNDER CONSTRUCTION</h1>
-    </div>
-  )
+  // return (
+  //   <div className="w-64 m-auto bg-blue-500 text-white p-4">
+  //     <h1>THERAPIST ACTIVITIES VIEW UNDER CONSTRUCTION</h1>
+  //   </div>
+  // )
 }
