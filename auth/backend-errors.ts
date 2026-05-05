@@ -31,6 +31,21 @@ const ERROR_MESSAGES: Record<string, string> = {
   ROLE_NAME_TOO_LONG: 'El nombre del rol no puede superar 50 caracteres',
   ROLE_DESCRIPTION_REQUIRED: 'La descripción del rol es obligatoria',
   ROLE_DESCRIPTION_TOO_SHORT: 'La descripción debe tener al menos 20 caracteres',
+  THERAPIST_NOT_CREATOR_OF_ACTIVITY:
+    'El terapeuta no es el creador de la actividad y no puede asignarla.',
+  THERAPIST_WITHOUT_ACTIVE_RELATIONSHIP:
+    'El terapeuta no tiene una relación activa con el cuidador especificado.',
+  UNAUTHORIZED_TO_ASSIGN_ACTIVITY:
+    'No tiene permisos para asignar esta actividad al usuario especificado.',
+  USER_ACTIVITY_ALREADY_ASSIGNED:
+    'La actividad ya está asignada al usuario especificado.',
+  USER_ACTIVITY_NOT_FOUND: 'No se ha encontrado la asignación de actividad especificada.',
+  RELATIONSHIP_ALREADY_EXISTS: 'La relación entre el terapeuta y el cuidador ya existe.',
+  RELATIONSHIP_NOT_FOUND: 'No se ha encontrado la relación especificada.',
+  CARER_NOT_FOUND: 'No se ha encontrado el cuidador especificado.',
+  CARER_ALREADY_EXISTS: 'Ya existe un cuidador con los mismos datos.',
+  CARER_INACTIVE: 'El cuidador está inactivo. Contacte con el administrador.',
+  CARER_INVALID_ROLE: 'El usuario especificado no tiene el rol de cuidador.',
 }
 
 const ERROR_FIELD_MAP: Record<string, string> = {
@@ -60,7 +75,11 @@ const ERROR_FIELD_MAP: Record<string, string> = {
   ROLE_NAME_TOO_LONG: 'name',
   ROLE_DESCRIPTION_REQUIRED: 'description',
   ROLE_DESCRIPTION_TOO_SHORT: 'description',
+  CARER_NOT_FOUND: 'email',
+  CARER_INACTIVE: 'email',
+  CARER_INVALID_ROLE: 'email',
   // ACTIVITY_NOT_FOUND / ACTIVITY_REQUIRED / ROLE_NOT_FOUND / ROLE_REQUIRED → no form field; fall through to globalError
+  // CARER_ALREADY_EXISTS → no form field; falls through to globalError
 }
 
 type BackendError = {
@@ -88,6 +107,17 @@ const ERROR_CODE_ALIASES: Record<string, string> = {
   RoleNameTooLong: 'ROLE_NAME_TOO_LONG',
   RoleDescriptionRequired: 'ROLE_DESCRIPTION_REQUIRED',
   RoleDescriptionTooShort: 'ROLE_DESCRIPTION_TOO_SHORT',
+  TherapistNotCreatorOfActivity: 'THERAPIST_NOT_CREATOR_OF_ACTIVITY',
+  TherapistWithoutActiveRelationship: 'THERAPIST_WITHOUT_ACTIVE_RELATIONSHIP',
+  UnauthorizedToAssignActivity: 'UNAUTHORIZED_TO_ASSIGN_ACTIVITY',
+  UserActivityAlreadyAssigned: 'USER_ACTIVITY_ALREADY_ASSIGNED',
+  UserActivityNotFound: 'USER_ACTIVITY_NOT_FOUND',
+  RelationshipAlreadyExists: 'RELATIONSHIP_ALREADY_EXISTS',
+  RelationshipNotFound: 'RELATIONSHIP_NOT_FOUND',
+  CarerNotFound: 'CARER_NOT_FOUND',
+  CarerAlreadyExists: 'CARER_ALREADY_EXISTS',
+  CarerInactive: 'CARER_INACTIVE',
+  CarerInvalidRole: 'CARER_INVALID_ROLE',
 }
 
 function resolveErrorCode(raw: string): string {
