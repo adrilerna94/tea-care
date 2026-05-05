@@ -1,3 +1,10 @@
+export interface ApiResponse<T> {
+  success: boolean
+  data: T | null
+  message: string | null
+  errors: string[] | null
+}
+
 export interface RandomUserResult {
   gender: string
   name: { title: string; first: string; last: string }
@@ -30,6 +37,18 @@ export interface Therapist {
   currency: 'EUR'
   availability: string[]
   acceptsNewPatients: boolean
+}
+
+export interface TherapistsDirectoryPayload {
+  therapists: Therapist[]
+  pagination: {
+    currentPage: number
+    pageSize: number
+    totalItems: number
+    totalPages: number
+    hasPrevious: boolean
+    hasNext: boolean
+  }
 }
 
 export interface TherapistsApiResponse {

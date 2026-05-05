@@ -9,9 +9,10 @@ export type TherapistGridProps = {
 }
 
 export function TherapistGrid({ favIds }: TherapistGridProps) {
-  const { filtered } = useTherapistFiltersContext()
+  const { filtered, totalBeforeClientFilter } = useTherapistFiltersContext()
 
-  if (filtered.length === 0) return <TherapistEmptyState />
+  if (totalBeforeClientFilter === 0) return <TherapistEmptyState variant="empty" />
+  if (filtered.length === 0) return <TherapistEmptyState variant="filtered" />
 
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
