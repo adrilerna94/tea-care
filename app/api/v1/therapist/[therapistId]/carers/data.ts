@@ -4,7 +4,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-001',
     therapistId: 'therapist-001',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-001',
     carerUserName: 'laurafer',
     carerEmail: 'laura.fernandez@teacare.es',
@@ -24,7 +24,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-002',
     therapistId: 'therapist-001',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-002',
     carerUserName: 'pedrorom',
     carerEmail: 'pedro.romero@teacare.es',
@@ -44,7 +44,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-003',
     therapistId: 'therapist-001',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-003',
     carerUserName: 'nuriasan',
     carerEmail: 'nuria.sanchez@teacare.es',
@@ -64,7 +64,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-004',
     therapistId: 'therapist-002',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-002',
     carerUserName: 'pedrorom',
     carerEmail: 'pedro.romero@teacare.es',
@@ -84,7 +84,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-005',
     therapistId: 'therapist-002',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-004',
     carerUserName: 'javierramos',
     carerEmail: 'javier.ramos@teacare.es',
@@ -104,7 +104,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-006',
     therapistId: 'therapist-003',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-003',
     carerUserName: 'nuriasan',
     carerEmail: 'nuria.sanchez@teacare.es',
@@ -124,7 +124,7 @@ export const therapistCarerView: TherapistCarerView[] = [
   {
     relationshipId: 'rel-008',
     therapistId: 'therapist-003',
-    therapist_name: 'Dr. Test',
+    therapistName: 'Dr. Test',
     carerId: 'carer-005',
     carerUserName: 'crisvidal',
     carerEmail: 'cristina.vidal@teacare.es',

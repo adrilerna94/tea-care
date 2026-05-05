@@ -9,7 +9,7 @@ if (process.env.NODE_ENV === 'development') {
     const msg =
       typeof warning === 'string' ? warning : ((warning as Error)?.message ?? '')
     if (msg.includes('NODE_TLS_REJECT_UNAUTHORIZED')) return
-    _emitWarning(warning, ...args)
+    ;(_emitWarning as (...a: unknown[]) => void)(warning, ...args)
   }
 }
 
