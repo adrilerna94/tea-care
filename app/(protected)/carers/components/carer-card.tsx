@@ -1,8 +1,9 @@
 'use client'
 
 import { memo } from 'react'
-import { Trash2, ClipboardList, CalendarDays } from 'lucide-react'
+import { ClipboardList, CalendarDays } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DeleteButton } from '@/components/ui/delete-button'
 import type { TherapistCarerView } from '@/types/api'
 import type { CarerChild } from '../types'
 import { deriveCarerStatus, formatShortDate } from '../utils'
@@ -45,17 +46,9 @@ export const CarerCard = memo(function CarerCard({
             )}
           </div>
         </div>
-        <Button
-          variant="ghost"
-          className="h-8 w-8 p-0 rounded-lg text-red-400 hover:text-red-600 hover:bg-red-50 border-0 shrink-0"
-          onClick={(e: React.MouseEvent) => {
-            e.stopPropagation()
-            onRemove(carer)
-          }}
-          aria-label="Eliminar relación"
-        >
-          <Trash2 className="h-4 w-4" aria-hidden />
-        </Button>
+        <div onClick={(e) => e.stopPropagation()}>
+          <DeleteButton onClick={() => onRemove(carer)} ariaLabel="Eliminar relación" size="sm" />
+        </div>
       </div>
 
       <div className="px-4 pb-3 border-t border-[--border] pt-3">
