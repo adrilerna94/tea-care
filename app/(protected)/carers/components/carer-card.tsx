@@ -2,7 +2,6 @@
 
 import { memo } from 'react'
 import { Trash2, ClipboardList, CalendarDays } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { TherapistCarerView } from '@/types/api'
 import type { CarerChild } from '../types'

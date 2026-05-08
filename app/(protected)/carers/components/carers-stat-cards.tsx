@@ -31,10 +31,38 @@ interface CarersStatCardsProps {
 
 export function CarersStatCards({ stats }: CarersStatCardsProps) {
   const cards: StatCardData[] = [
-    { id: 'total', iconBg: 'bg-slate-100', iconColor: 'text-slate-600', Icon: Users, value: stats.totalCarers, label: 'Total cuidadores' },
-    { id: 'active', iconBg: 'bg-green-100', iconColor: 'text-green-600', Icon: UserCheck, value: stats.activeCarers, label: 'Cuidadores activos' },
-    { id: 'activities', iconBg: 'bg-indigo-100', iconColor: 'text-indigo-600', Icon: ClipboardList, value: stats.totalAssignedActivities, label: 'Actividades asign.' },
-    { id: 'progress', iconBg: 'bg-amber-100', iconColor: 'text-amber-600', Icon: TrendingUp, value: `${stats.avgProgressPercentage}%`, label: 'Progreso medio' },
+    {
+      id: 'total',
+      iconBg: 'bg-slate-100',
+      iconColor: 'text-slate-600',
+      Icon: Users,
+      value: stats.totalCarers,
+      label: 'Total cuidadores',
+    },
+    {
+      id: 'active',
+      iconBg: 'bg-green-100',
+      iconColor: 'text-green-600',
+      Icon: UserCheck,
+      value: stats.activeCarers,
+      label: 'Cuidadores activos',
+    },
+    {
+      id: 'activities',
+      iconBg: 'bg-indigo-100',
+      iconColor: 'text-indigo-600',
+      Icon: ClipboardList,
+      value: stats.totalAssignedActivities,
+      label: 'Actividades asign.',
+    },
+    {
+      id: 'progress',
+      iconBg: 'bg-amber-100',
+      iconColor: 'text-amber-600',
+      Icon: TrendingUp,
+      value: `${stats.avgProgressPercentage}%`,
+      label: 'Progreso medio',
+    },
   ]
 
   return (

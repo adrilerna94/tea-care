@@ -23,7 +23,12 @@ export function CarerDetailChart({
   notCompletedActivities,
   inProgressActivities,
 }: CarerDetailChartProps) {
-  const values = { completedActivities, withHelpActivities, notCompletedActivities, inProgressActivities }
+  const values = {
+    completedActivities,
+    withHelpActivities,
+    notCompletedActivities,
+    inProgressActivities,
+  }
   const allZero = Object.values(values).every((v) => v === 0)
 
   if (allZero) {

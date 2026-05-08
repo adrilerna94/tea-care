@@ -8,7 +8,11 @@ interface ActivityProgressBarProps {
   className?: string
 }
 
-export function ActivityProgressBar({ value, status, className }: ActivityProgressBarProps) {
+export function ActivityProgressBar({
+  value,
+  status,
+  className,
+}: ActivityProgressBarProps) {
   const key = getStatusKey(status)
   return (
     <div className={cn('bg-slate-100 rounded-full h-2', className)}>
