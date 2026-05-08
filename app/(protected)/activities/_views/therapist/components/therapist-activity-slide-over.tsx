@@ -66,9 +66,8 @@ export function TherapistActivitySlideOver({
   if (!activity) return null
 
   const status = derivedStatus(activity)
-  const steps = activity.steps
-    ? activity.steps.split('\n').filter(Boolean)
-    : null
+  const steps =
+    typeof activity.steps === 'string' ? activity.steps.split('\n').filter(Boolean) : null
 
   return (
     <>
@@ -182,10 +181,7 @@ export function TherapistActivitySlideOver({
                   className="rounded-lg bg-slate-50 p-3 flex items-start justify-between gap-3"
                 >
                   <div className="flex items-start gap-2 min-w-0">
-                    <ActivityAvatar
-                      fullName={assignment.carerFullName}
-                      size="xs"
-                    />
+                    <ActivityAvatar fullName={assignment.carerFullName} size="xs" />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-[--text-primary] truncate">
                         {assignment.carerFullName}
@@ -205,7 +201,7 @@ export function TherapistActivitySlideOver({
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <ActivityStatusBadge status={assignment.currentStatus} />
+                    <ActivityStatusBadge status={assignment.currentStatus ?? null} />
                     <p className="text-xs font-medium text-[--text-secondary] mt-1">
                       {assignment.progressPercentage}%
                     </p>
@@ -258,14 +254,6 @@ export function TherapistActivitySlideOver({
               value={activity.estimatedMinutes ? `${activity.estimatedMinutes} min` : '—'}
             />
           </div>
-        </div>
-
-        {/* Sticky footer */}
-        <div className="sticky bottom-0 bg-[--bg-white] border-t border-[--border] p-4">
-          <p className="text-xs text-[--text-muted] text-center leading-relaxed">
-            Para asignar esta actividad a un cuidador, accede a su perfil desde{' '}
-            <span className="font-medium text-[--text-secondary]">Mis cuidadores</span>.
-          </p>
         </div>
       </div>
     </>

@@ -55,7 +55,13 @@ export function TherapistActivityStatCards({ stats }: TherapistActivityStatCards
   )
 }
 
-function StatCard({ label, value, icon: Icon, iconContainerClass, iconClass }: StatCardConfig) {
+function StatCard({
+  label,
+  value,
+  icon: Icon,
+  iconContainerClass,
+  iconClass,
+}: StatCardConfig) {
   return (
     <div className="rounded-xl border bg-[--bg-white] p-4 shadow-[--shadow-sm] flex items-center gap-3">
       <div

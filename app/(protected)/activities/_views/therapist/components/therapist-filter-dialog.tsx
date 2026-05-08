@@ -69,7 +69,10 @@ export function TherapistFilterDialog({
           <FormSelect
             value={localFilters.categoryId || '__all__'}
             onValueChange={(v) =>
-              setLocalFilters((prev) => ({ ...prev, categoryId: v === '__all__' ? '' : v }))
+              setLocalFilters((prev) => ({
+                ...prev,
+                categoryId: v === '__all__' ? '' : v,
+              }))
             }
           >
             <FormSelectTrigger>
@@ -94,7 +97,9 @@ export function TherapistFilterDialog({
             onValueChange={(v) =>
               setLocalFilters((prev) => ({
                 ...prev,
-                progressStatus: (v === '__all__' ? '' : v) as TherapistActivityFilters['progressStatus'],
+                progressStatus: (v === '__all__'
+                  ? ''
+                  : v) as TherapistActivityFilters['progressStatus'],
               }))
             }
           >

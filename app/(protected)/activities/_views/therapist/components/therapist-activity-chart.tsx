@@ -1,14 +1,7 @@
 'use client'
 
 import { BarChart2 } from 'lucide-react'
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts'
+import { BarChart, Bar, XAxis, Cell, ResponsiveContainer, Tooltip } from 'recharts'
 
 interface TherapistActivityChartProps {
   completedCount: number

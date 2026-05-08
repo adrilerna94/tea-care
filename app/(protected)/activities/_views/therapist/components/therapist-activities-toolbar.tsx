@@ -1,7 +1,7 @@
 'use client'
 
 import React, { memo } from 'react'
-import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { Search, SlidersHorizontal, X, UserPlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/components/ui/button'
@@ -13,6 +13,9 @@ interface TherapistActivitiesToolbarProps {
   onSearchChange: (v: string) => void
   activeFilterCount: number
   onOpenFilters: () => void
+  onOpenGlobalAssign: () => void
+  selectedCount?: number
+  isPending?: boolean
 }
 
 const TherapistSearchBar = memo(function TherapistSearchBar({
@@ -61,6 +64,9 @@ export function TherapistActivitiesToolbar({
   onSearchChange,
   activeFilterCount,
   onOpenFilters,
+  onOpenGlobalAssign,
+  selectedCount = 0,
+  isPending = false,
 }: TherapistActivitiesToolbarProps) {
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -70,12 +76,25 @@ export function TherapistActivitiesToolbar({
           {totalVisible} de {totalAll} actividades
         </p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-wrap">
         <TherapistSearchBar value={searchValue} onChange={onSearchChange} />
+        {selectedCount === 0 && (
+          <Button
+            variant="ghost"
+            onClick={onOpenGlobalAssign}
+            disabled={isPending}
+            className="rounded-lg gap-1.5 border border-[--border]"
+            aria-label="Asignar actividad"
+          >
+            <UserPlus className="w-4 h-4 text-purple-600" aria-hidden />
+            <span className="hidden sm:inline text-sm">Asignar actividad</span>
+          </Button>
+        )}
         <div className="relative">
           <Button
             variant="ghost"
             onClick={onOpenFilters}
+            disabled={isPending}
             className="rounded-lg gap-1.5"
             aria-label="Abrir filtros"
           >

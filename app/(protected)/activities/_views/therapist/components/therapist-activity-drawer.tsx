@@ -78,7 +78,8 @@ export function TherapistActivityDrawer({
   if (!activity) return null
 
   const status = derivedStatus(activity)
-  const steps = activity.steps ? activity.steps.split('\n').filter(Boolean) : null
+  const steps =
+    typeof activity.steps === 'string' ? activity.steps.split('\n').filter(Boolean) : null
 
   return (
     <>
@@ -222,7 +223,7 @@ export function TherapistActivityDrawer({
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <ActivityStatusBadge status={assignment.currentStatus} />
+                    <ActivityStatusBadge status={assignment.currentStatus ?? null} />
                     <p className="text-xs font-medium text-[--text-secondary] mt-1">
                       {assignment.progressPercentage}%
                     </p>
@@ -272,9 +273,7 @@ export function TherapistActivityDrawer({
             <InfoRow label="Materiales" value={activity.materials ?? '—'} />
             <InfoRow
               label="Duración"
-              value={
-                activity.estimatedMinutes ? `${activity.estimatedMinutes} min` : '—'
-              }
+              value={activity.estimatedMinutes ? `${activity.estimatedMinutes} min` : '—'}
             />
           </div>
         </div>
