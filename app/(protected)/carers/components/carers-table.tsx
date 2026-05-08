@@ -6,6 +6,7 @@ interface CarersTableProps {
   carers: TherapistCarerView[]
   childrenMap: Record<string, CarerChild[]>
   onSelect: (carer: TherapistCarerView) => void
+  onRemove: (carer: TherapistCarerView) => void
 }
 
 const COLUMNS = [
@@ -16,9 +17,10 @@ const COLUMNS = [
   'Progreso',
   'Estado',
   'Asignado',
+  'Acciones',
 ]
 
-export function CarersTable({ carers, childrenMap, onSelect }: CarersTableProps) {
+export function CarersTable({ carers, childrenMap, onSelect, onRemove }: CarersTableProps) {
   return (
     <div className="rounded-xl border border-[--border] overflow-hidden bg-[--bg-white]">
       <table className="w-full text-sm">
@@ -41,6 +43,7 @@ export function CarersTable({ carers, childrenMap, onSelect }: CarersTableProps)
               carer={carer}
               children={childrenMap[carer.carerId] ?? []}
               onSelect={onSelect}
+              onRemove={onRemove}
             />
           ))}
         </tbody>
