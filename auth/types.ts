@@ -70,3 +70,6 @@ export type ActionFailure = {
   fieldErrors?: FieldError[]
 }
 export type ActionResult = ActionSuccess | ActionFailure
+
+export type ActionDataSuccess<T> = { success: true; data: T }
+export type ActionDataResult<T> = ActionDataSuccess<T> | ActionFailure

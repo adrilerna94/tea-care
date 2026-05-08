@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from 'react'
 
-export type ToastVariant = 'success' | 'error' | 'info'
+export type ToastVariant = 'success' | 'error' | 'info' | 'warning'
+
+export type StatChip = {
+  value: number
+  label: string
+  color: 'green' | 'amber' | 'neutral'
+}
 
 export type Toast = {
   id: string
@@ -10,6 +16,8 @@ export type Toast = {
   description?: string
   variant: ToastVariant
   duration: number
+  action?: { label: string; onClick: () => void }
+  statsData?: StatChip[]
 }
 
 export type ToastInput = {
@@ -17,6 +25,8 @@ export type ToastInput = {
   description?: string
   variant?: ToastVariant
   duration?: number
+  action?: { label: string; onClick: () => void }
+  statsData?: StatChip[]
 }
 
 type Listener = (toasts: Toast[]) => void
@@ -28,7 +38,7 @@ function emit() {
   for (const l of listeners) l(memoryState)
 }
 
-function addToast(input: ToastInput): string {
+export function toast(input: ToastInput): string {
   const id =
     typeof crypto !== 'undefined' && 'randomUUID' in crypto
       ? crypto.randomUUID()
@@ -40,6 +50,8 @@ function addToast(input: ToastInput): string {
     description: input.description,
     variant: input.variant ?? 'info',
     duration: input.duration ?? 4000,
+    action: input.action,
+    statsData: input.statsData,
   }
   memoryState = [...memoryState, next]
   emit()
@@ -64,7 +76,7 @@ export function useToast() {
 
   return {
     toasts,
-    toast: addToast,
+    toast,
     dismiss: dismissToast,
   }
 }

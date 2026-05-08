@@ -15,6 +15,7 @@ export type TherapistCarerRelationship = {
 export type TherapistCarerView = {
   relationshipId: string
   therapistId: string
+  therapistName: string
   carerId: string
   carerUserName: string
   carerEmail: string
@@ -30,6 +31,9 @@ export type TherapistCarerView = {
   withHelpActivities: number
   progressPercentage: number
   isRelationshipActive: boolean
+  carerCity?: string | null
+  carerProvince?: string | null
+  carerPhone?: string | null
 }
 
 export type ActivityStatus = 'completed' | 'with_help' | 'not_completed'

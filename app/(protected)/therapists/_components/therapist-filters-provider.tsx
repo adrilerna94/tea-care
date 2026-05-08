@@ -29,7 +29,7 @@ export function TherapistFiltersProvider({
   const [favsOnly, setFavsOnly] = useState(false)
 
   const filtered = useMemo(() => {
-    return therapists.filter((t) => {
+    return (therapists ?? []).filter((t) => {
       if (favsOnly && !favIds.includes(t.id)) return false
       if (query.trim()) {
         const q = query.trim().toLowerCase()
@@ -47,7 +47,7 @@ export function TherapistFiltersProvider({
       favsOnly,
       setFavsOnly,
       filtered,
-      totalBeforeClientFilter: therapists.length,
+      totalBeforeClientFilter: (therapists ?? []).length,
     }),
     [query, favsOnly, filtered, therapists.length],
   )

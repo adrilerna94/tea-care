@@ -50,5 +50,5 @@ export function getSidebarLinks(role: ApiRole): NavLink[] {
   }
 
   // therapist: base links only
-  return base
+  return [...base, { id: 'carer', href: '/carers', label: 'Cuidadores', icon: 'Users' }]
 }

@@ -4,12 +4,11 @@ import {
   DEFAULT_PAGE_SIZE,
   MAP_PAGE_SIZE,
   MODALITIES,
-  THERAPISTS_REVALIDATE_SECONDS,
 } from '@/app/(protected)/therapists/_lib/constants'
 import { getFilteredTherapists } from '@/app/(protected)/therapists/_lib/repository'
 import type { TherapistModality } from '@/app/(protected)/therapists/types'
 
-export const revalidate = THERAPISTS_REVALIDATE_SECONDS
+export const revalidate = 86400 // THERAPISTS_REVALIDATE_SECONDS — kept as backup
 
 const isValidCity = (value: string): boolean =>
   (CITIES as readonly string[]).includes(value)

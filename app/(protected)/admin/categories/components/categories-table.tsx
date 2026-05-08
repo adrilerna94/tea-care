@@ -111,9 +111,6 @@ export default function CategoriesTable({
                   <th className="px-3 py-3.5 font-medium md:px-4 md:py-4 lg:px-6">
                     URL imagen
                   </th>
-                  <th className="px-2 py-3.5 text-center font-medium md:py-4 lg:px-3">
-                    Acciones
-                  </th>
                 </tr>
               </thead>
 

@@ -22,6 +22,12 @@ export async function getSession(): Promise<Session | null> {
   return readBffSessionPayload()
 }
 
+// devuelve el userId a través de la bff-session
+export async function getUserId(): Promise<number | null> {
+  const session = await getSession()
+  return session?.sub ?? null
+}
+
 export async function requireAuth(): Promise<Session> {
   const s = await getSession()
   if (!s) {
