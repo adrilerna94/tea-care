@@ -1,16 +1,17 @@
 'use client'
 
-import { Search, SlidersHorizontal } from 'lucide-react'
+import { Plus, Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { CreateButton } from '@/components/ui/create-button'
 
 interface CarersToolbarProps {
   searchValue: string
   onSearchChange: (v: string) => void
   activeFilterCount: number
   onOpenFilters: () => void
+  onOpenFiltersMobile: () => void
   onAssignCarer: () => void
+  onCreateCarer: () => void
 }
 
 export function CarersToolbar({
@@ -18,7 +19,9 @@ export function CarersToolbar({
   onSearchChange,
   activeFilterCount,
   onOpenFilters,
+  onOpenFiltersMobile,
   onAssignCarer,
+  onCreateCarer,
 }: CarersToolbarProps) {
   return (
     <div className="flex items-center gap-2">
@@ -40,7 +43,7 @@ export function CarersToolbar({
         />
         <button
           type="button"
-          onClick={onOpenFilters}
+          onClick={onOpenFiltersMobile}
           className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-800 md:hidden"
           aria-label="Abrir filtros"
         >
@@ -68,8 +71,25 @@ export function CarersToolbar({
         )}
       </Button>
 
-      {/* Assign: desktop primary button (md+) + mobile FAB (fixed bottom-right) */}
-      <CreateButton onClick={onAssignCarer} label="Asignar cuidador" />
+      {/* Assign — desktop primary button */}
+      <Button
+        variant="primary"
+        onClick={onAssignCarer}
+        className="hidden shrink-0 md:inline-flex"
+      >
+        <Plus className="mr-2 h-4 w-4" strokeWidth={2.2} aria-hidden />
+        Asignar cuidador
+      </Button>
+
+      {/* Assign — mobile FAB */}
+      <button
+        type="button"
+        aria-label="Asignar cuidador"
+        onClick={onCreateCarer}
+        className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-30 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-slate-800 bg-slate-900 text-white shadow-lg transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 md:hidden"
+      >
+        <Plus className="h-7 w-7" strokeWidth={2.2} aria-hidden />
+      </button>
     </div>
   )
 }
