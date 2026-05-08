@@ -6,14 +6,14 @@ Este documento describe la arquitectura de autenticación del frontend Next.js c
 
 ## 1. Objetivos del diseño
 
-| Objetivo | Cómo se cumple |
-|----------|----------------|
-| El navegador **no** llama directamente al API .NET para flujos sensibles | Login, registro, logout y datos protegidos pasan por **Server Actions** o **Server Components** que ejecutan `fetch` en Node. |
-| Cookies de sesión en el **origen del front** (Next) | El API devuelve `Set-Cookie`; Next **replica** esas cookies en su propio dominio (`forwardSetCookiesFromResponse`), usando `getSetCookie()` cuando hay varias cabeceras. |
-| Sin JWT en `localStorage` / cliente | El token puede ir en cookie **HttpOnly** en el dominio de Next; el cliente no lee el JWT. El campo `token` del JSON de login/register **no** se usa para construir la sesión BFF en cliente. |
-| SSR y layouts **server-side** | `getSession()` / `requireAuth()` / `requireRole()` leen la cookie firmada en servidor; listados admin p. ej. `await getUsers()` en RSC. |
-| CSRF compatible con ASP.NET | En `POST`/`PUT`/`PATCH`/`DELETE` vía `apiFetch`, si existe cookie `XSRF-TOKEN`, se envía cabecera `X-XSRF-TOKEN`. Tras login/register se hace `GET /auth/csrf-token` para fijar el par cookie/token. |
-| Antiforgery coherente tras re-login | Antes de cada `POST` login o register se llama `clearStaleAntiforgeryBeforeAuth()` para borrar CSRF/antiforgery antiguos y evitar pares desincronizados (p. ej. logout → login rápido). |
+| Objetivo                                                                 | Cómo se cumple                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El navegador **no** llama directamente al API .NET para flujos sensibles | Login, registro, logout y datos protegidos pasan por **Server Actions** o **Server Components** que ejecutan `fetch` en Node.                                                                        |
+| Cookies de sesión en el **origen del front** (Next)                      | El API devuelve `Set-Cookie`; Next **replica** esas cookies en su propio dominio (`forwardSetCookiesFromResponse`), usando `getSetCookie()` cuando hay varias cabeceras.                             |
+| Sin JWT en `localStorage` / cliente                                      | El token puede ir en cookie **HttpOnly** en el dominio de Next; el cliente no lee el JWT. El campo `token` del JSON de login/register **no** se usa para construir la sesión BFF en cliente.         |
+| SSR y layouts **server-side**                                            | `getSession()` / `requireAuth()` / `requireRole()` leen la cookie firmada en servidor; listados admin p. ej. `await getUsers()` en RSC.                                                              |
+| CSRF compatible con ASP.NET                                              | En `POST`/`PUT`/`PATCH`/`DELETE` vía `apiFetch`, si existe cookie `XSRF-TOKEN`, se envía cabecera `X-XSRF-TOKEN`. Tras login/register se hace `GET /auth/csrf-token` para fijar el par cookie/token. |
+| Antiforgery coherente tras re-login                                      | Antes de cada `POST` login o register se llama `clearStaleAntiforgeryBeforeAuth()` para borrar CSRF/antiforgery antiguos y evitar pares desincronizados (p. ej. logout → login rápido).              |
 
 ---
 
@@ -234,12 +234,12 @@ flowchart TD
   K -->|sesión presente| M["redirect /dashboard"]
 ```
 
-| Función | Ubicación | Uso |
-|---------|-----------|-----|
-| `getSession()` | `server/auth/session.ts` | Sesión o `null` sin redirigir (páginas de login/register). |
-| `requireAuth()` | igual | Redirige a `/login` si no hay sesión BFF válida. |
-| `requireRole(allowed)` | igual | Tras `requireAuth`, redirige a `/access-denied` si el rol no está en `allowed`. |
-| `AUTH_ROUTES` | exportado desde `session.ts` | Constantes de rutas (`login`, `dashboard`, `accessDenied`) para reutilizar. |
+| Función                | Ubicación                    | Uso                                                                             |
+| ---------------------- | ---------------------------- | ------------------------------------------------------------------------------- |
+| `getSession()`         | `server/auth/session.ts`     | Sesión o `null` sin redirigir (páginas de login/register).                      |
+| `requireAuth()`        | igual                        | Redirige a `/login` si no hay sesión BFF válida.                                |
+| `requireRole(allowed)` | igual                        | Tras `requireAuth`, redirige a `/access-denied` si el rol no está en `allowed`. |
+| `AUTH_ROUTES`          | exportado desde `session.ts` | Constantes de rutas (`login`, `dashboard`, `accessDenied`) para reutilizar.     |
 
 La página **`/access-denied`** (`app/(protected)/access-denied/page.tsx`) es estática en mensaje; enlaza de vuelta al panel.
 
@@ -247,14 +247,14 @@ La página **`/access-denied`** (`app/(protected)/access-denied/page.tsx`) es es
 
 ## 9. Cliente HTTP del BFF (`server/bff/api-client.ts`)
 
-- **`apiFetch(path, options)`**  
-  - Añade `Cookie` con `buildUpstreamCookieHeader()` (todo el jar de la petición actual a Next).  
-  - En `POST`/`PUT`/`PATCH`/`DELETE`, si hay valor en `XSRF-TOKEN`, envía `X-XSRF-TOKEN`.  
-  - Si `body` es string y no hay `Content-Type`, fija `application/json`.  
-  - **401** y `!skipAuthRedirect`: intenta `clearAuthCookies()` y `clearBffSessionCookie()`, luego `redirect('/login')`. En contextos donde Next **no** permite mutar cookies (p. ej. algunos RSC), el `try/catch` vacío evita romper; el redirect igual ocurre.  
+- **`apiFetch(path, options)`**
+  - Añade `Cookie` con `buildUpstreamCookieHeader()` (todo el jar de la petición actual a Next).
+  - En `POST`/`PUT`/`PATCH`/`DELETE`, si hay valor en `XSRF-TOKEN`, envía `X-XSRF-TOKEN`.
+  - Si `body` es string y no hay `Content-Type`, fija `application/json`.
+  - **401** y `!skipAuthRedirect`: intenta `clearAuthCookies()` y `clearBffSessionCookie()`, luego `redirect('/login')`. En contextos donde Next **no** permite mutar cookies (p. ej. algunos RSC), el `try/catch` vacío evita romper; el redirect igual ocurre.
   - **403** y `redirectOnForbidden`: `redirect('/access-denied')`.
 
-- **`apiGetJson<T>(path)`**  
+- **`apiGetJson<T>(path)`**
   - Atajo `GET` + JSON; pasa `redirectOnForbidden: true`. Si `!res.ok` tras los redirects, lanza `Error`.
 
 **Base URL:** `API_URL` o, si no existe, `NEXT_PUBLIC_API_URL` (`server/bff/config.ts`). En desarrollo se desactiva la verificación estricta de certificados TLS (`NODE_TLS_REJECT_UNAUTHORIZED`) para APIs locales con HTTPS autofirmado.
@@ -312,11 +312,11 @@ auth.md                    # este documento
 
 ## 12. Variables de entorno
 
-| Variable | Uso |
-|----------|-----|
-| `NEXT_PUBLIC_API_URL` o `API_URL` | Base del API .NET. El servidor prefiere `API_URL` si está definida. |
-| `BFF_SESSION_SECRET` | Secreto HMAC para `tea_bff_session`. **Obligatoria en producción.** En desarrollo hay fallback débil. |
-| `BFF_ACCESS_TOKEN_COOKIE_NAME` | Opcional. Debe coincidir con el nombre de cookie JWT en .NET (por defecto `access_token`). Usada al limpiar cookies en logout/401. |
+| Variable                          | Uso                                                                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL` o `API_URL` | Base del API .NET. El servidor prefiere `API_URL` si está definida.                                                                |
+| `BFF_SESSION_SECRET`              | Secreto HMAC para `tea_bff_session`. **Obligatoria en producción.** En desarrollo hay fallback débil.                              |
+| `BFF_ACCESS_TOKEN_COOKIE_NAME`    | Opcional. Debe coincidir con el nombre de cookie JWT en .NET (por defecto `access_token`). Usada al limpiar cookies en logout/401. |
 
 ---
 

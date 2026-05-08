@@ -24,7 +24,7 @@
 # │   │   ├── types/
 # │   │   │   └── index.ts
 # │   │   ├── components/
-# │  
+# │
 # │   │   ├── new/
 # │   │   │   └── page.tsx
 # │   │   ├── [id]/
@@ -55,7 +55,7 @@
 # │       │   ├── types/
 # │       │   │   └── index.ts
 # │       │   └── components/
-# │       │       
+# │       │
 # │       ├── roles/
 # │       │   ├── page.tsx
 # │       │   ├── data.ts
