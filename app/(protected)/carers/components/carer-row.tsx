@@ -4,6 +4,7 @@ import { memo } from 'react'
 import type { TherapistCarerView } from '@/types/api'
 import type { CarerChild } from '../types'
 import { deriveCarerStatus, formatShortDate } from '../utils'
+import { DeleteButton } from '@/components/ui/delete-button'
 import { ActivityAvatar } from './activity-avatar'
 import { ActivityStatusBadge } from './activity-status-badge'
 import { ActivityProgressBar } from './activity-progress-bar'
@@ -13,12 +14,14 @@ interface CarerRowProps {
   carer: TherapistCarerView
   children: CarerChild[]
   onSelect: (carer: TherapistCarerView) => void
+  onRemove: (carer: TherapistCarerView) => void
 }
 
 export const CarerRow = memo(function CarerRow({
   carer,
   children,
   onSelect,
+  onRemove,
 }: CarerRowProps) {
   const status = deriveCarerStatus(carer)
   const fullName = carer.carerFullName ?? `${carer.carerFirstName} ${carer.carerLastName}`
@@ -64,32 +67,15 @@ export const CarerRow = memo(function CarerRow({
       <td className="px-4 py-3 text-sm text-[--text-secondary]">
         {formatShortDate(carer.assignedAt)}
       </td>
-      {/* <td className="px-4 py-3">
-        <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            className="h-8 w-8 p-0 rounded-lg"
-            onClick={(e: React.MouseEvent) => {
-              e.stopPropagation()
-              onSelect(carer)
-            }}
-            aria-label="Ver detalle"
-          >
-            <Eye className="h-4 w-4" aria-hidden />
-          </Button>
-          <Button
-            variant="ghost"
-            className="h-8 w-8 p-0 rounded-lg text-red-500 hover:text-red-700 hover:bg-red-50 border-0"
-            onClick={(e: React.MouseEvent) => {
-              e.stopPropagation()
-              onRemove(carer)
-            }}
-            aria-label="Eliminar relación"
-          >
-            <Trash2 className="h-4 w-4" aria-hidden />
-          </Button>
+      <td className="px-4 py-3">
+        <div onClick={(e) => e.stopPropagation()}>
+          <DeleteButton
+            onClick={() => onRemove(carer)}
+            ariaLabel="Eliminar relación"
+            size="sm"
+          />
         </div>
-      </td> */}
+      </td>
     </tr>
   )
 })
