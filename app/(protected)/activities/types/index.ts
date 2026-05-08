@@ -123,35 +123,67 @@ export interface RegisterLogFormData {
   date: string
 }
 
+// ── Bulk assignment types ─────────────────────────────────────────────────────
+export interface CarerWithChildren {
+  carerId: string
+  carerFullName: string
+  carerEmail: string
+  isRelationshipActive: boolean
+  children: ChildOption[]
+}
+
+export interface ChildOption {
+  childId: string
+  childFullName: string
+  firstName: string
+  lastName: string
+  birthDate?: string | null
+}
+
+// { [activityId]: { [carerId]: Set<childId> } }
+export type BulkAssignmentMap = Record<string, Record<string, Set<string>>>
+
+export type BulkAssignStep = 1 | 2 | 3
+
+export interface BulkAssignmentResult {
+  activityId: string
+  carerId: string
+  childId: string
+  isNew: boolean
+}
+
 // ── Therapist view types ──────────────────────────────────────────────────────
 export interface CarerAssignment {
   carerId: string
   carerFullName: string
   carerEmail: string
   userActivityId: string
-  currentStatus: ActivityStatus
+  childId?: string | null
+  childFullName?: string | null
+  currentStatus?: ActivityStatus
   progressPercentage: number
-  lastLogDate: string | null
-  lastNotes: string | null
+  lastLogDate?: string | null
+  lastNotes?: string | null
   totalLogs: number
   completedCount: number
   withHelpCount: number
   notCompletedCount: number
-  childFullName: string | null
 }
+export type CarerAssignmentDto = CarerAssignment
 export interface TherapistActivityView {
   activityId: string
+  therapistId: string
   title: string
-  objective: string | null
-  fullDescription: string | null
-  steps: string | null
-  materials: string | null
-  estimatedMinutes: number | null
+  objective?: string | null
+  fullDescription?: string | null
+  steps?: unknown
+  materials?: string | null
+  estimatedMinutes?: number | null
   categoryId: number
   categoryName: string
-  categoryImageUrl: string | null
+  categoryImageUrl?: string | null
   activityCreatedAt: string
-  activityUpdatedAt: string | null
+  activityUpdatedAt?: string | null
   carerAssignments: CarerAssignment[]
   totalAssigned: number
   avgProgress: number
@@ -160,6 +192,9 @@ export interface TherapistActivityView {
   notCompletedCount: number
   notStartedCount: number
 }
+export type TherapistActivityViewDto = TherapistActivityView
+export type TherapistCarerWithChildrenDto = CarerWithChildren
+export type ChildOptionDto = ChildOption
 export interface TherapistActivityFilters {
   search: string
   categoryId: string
@@ -172,7 +207,38 @@ export interface TherapistActivityStats {
   fullyCompleted: number
 }
 
+// ── Assignment types ──────────────────────────────────────────────────────────
+export type Guid = string
+
+export interface CarerOption {
+  carerId: Guid
+  carerFullName: string
+  carerEmail: string
+  initials: string
+}
+
+export interface CreateUserActivityDto {
+  userId: Guid
+  activityId: Guid
+  childId?: Guid | null
+}
+
+export interface UserActivityResponseDto {
+  id: Guid
+  userId: Guid
+  activityId: Guid
+  childId?: Guid | null
+  createdAt: string
+  updatedAt?: string | null
+}
+
 // ── API envelopes ─────────────────────────────────────────────────────────────
+export interface ApiResponse<T> {
+  success: boolean
+  data: T | null
+  message: string
+  errors: string[]
+}
 export type ListResponse<T> = {
   data: T[]
   total: number
@@ -180,3 +246,54 @@ export type ListResponse<T> = {
   limit: number
 }
 export type SingleResponse<T> = { data: T }
+
+// ── Bulk assignment DTOs ──────────────────────────────────────────────────────
+export interface BulkAssignmentItemDto {
+  activityId: string
+  userId: string
+  childId?: string | null
+}
+export interface BulkAssignActivityDto {
+  assignments: BulkAssignmentItemDto[]
+}
+export interface BulkAssignmentResultDto {
+  activityId: string
+  userId: string
+  childId?: string | null
+  userActivityId?: string | null
+  status: 'created' | 'already_exists' | 'failed'
+  errorCode?: string | null
+  errorMessage?: string | null
+}
+export interface BulkAssignActivityResponseDto {
+  created: number
+  alreadyExists: number
+  failed: number
+  results: BulkAssignmentResultDto[]
+}
+
+// ── Bulk update types (PUT /useractivities/bulk) ──────────────────────────────
+export interface BulkUpdateActivityRequest {
+  createdBy: string
+  assignments: BulkAssignmentItemDto[]
+}
+
+export type BulkUpdateStatus = 'created' | 'deactivated' | 'unchanged' | 'failed'
+
+export interface BulkUpdateResultItem {
+  activityId: string
+  userId: string
+  childId: string | null
+  userActivityId: string | null
+  status: BulkUpdateStatus
+  errorCode: string | null
+  errorMessage: string | null
+}
+
+export interface BulkUpdateActivityResponse {
+  created: number
+  deactivated: number
+  unchanged: number
+  failed: number
+  results: BulkUpdateResultItem[]
+}
