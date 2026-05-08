@@ -1,4 +1,4 @@
-import type { CarerActivity, ListResponse, TherapistActivityView } from './types'
+import type { CarerActivity, ListResponse } from './types'
 
 export async function getCarerActivities(carerId: string): Promise<CarerActivity[]> {
   try {
@@ -11,13 +11,4 @@ export async function getCarerActivities(carerId: string): Promise<CarerActivity
     const { MOCK_CARER_ACTIVITIES } = await import('./_views/carer/constants')
     return MOCK_CARER_ACTIVITIES as CarerActivity[]
   }
-}
-
-// TODO: replace mock import with native fetch when endpoint exists:
-// GET ${baseUrl}/therapist/${therapistId}/activities
-export async function getTherapistActivities(
-  _therapistId: string,
-): Promise<TherapistActivityView[]> {
-  const { MOCK_THERAPIST_ACTIVITIES } = await import('./_views/therapist/constants')
-  return MOCK_THERAPIST_ACTIVITIES
 }

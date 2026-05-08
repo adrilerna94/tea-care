@@ -1,35 +1,31 @@
 import { CarerActivitiesView } from './_views/carer'
 import { getSession } from '@/server/auth/session'
-import { getCarerActivities, getTherapistActivities } from './data'
+// import { getCarerActivities } from './data'
 import { TherapistActivitiesView } from './_views/therapist'
-
-type UserRole = 'carer' | 'therapist'
-
-// TODO: replace MOCK_SESSION with real auth session:
-
-const MOCK_SESSION = { userId: 'therapist-001', role: 'therapist' as UserRole }
+import {
+  getTherapistActivities,
+  getTherapistCarersWithChildren,
+} from './_views/therapist/data'
 
 export default async function ActivitiesPage() {
-  const role = (await getSession())?.role
+  const session = await getSession()
+  const role = session?.role
 
   if (role === 'carer') {
-    const activities = await getCarerActivities(MOCK_SESSION.userId)
-    return <CarerActivitiesView initialActivities={activities} />
+    // const activities = await getCarerActivities(String(session!.sub))
+    return <CarerActivitiesView />
   }
 
   if (role === 'therapist') {
-    const activities = await getTherapistActivities(MOCK_SESSION.userId)
+    const [activities, carersWithChildren] = await Promise.all([
+      getTherapistActivities(),
+      getTherapistCarersWithChildren(),
+    ])
     return (
       <TherapistActivitiesView
         initialActivities={activities}
-        therapistId={MOCK_SESSION.userId}
+        carersWithChildren={carersWithChildren}
       />
     )
   }
-
-  // return (
-  //   <div className="w-64 m-auto bg-blue-500 text-white p-4">
-  //     <h1>THERAPIST ACTIVITIES VIEW UNDER CONSTRUCTION</h1>
-  //   </div>
-  // )
 }
