@@ -19,6 +19,7 @@ import { CarerFilterDrawer } from './carer-filter-drawer'
 import { CarerAssignDialog } from './carer-assign-dialog'
 import { CarerAssignDrawer } from './carer-assign-drawer'
 import { CarerRemoveDialog } from './carer-remove-dialog'
+import { CarerRemoveDrawer } from './carer-remove-drawer'
 
 interface CarersPageClientProps {
   initialCarers: TherapistCarerView[]
@@ -33,9 +34,14 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
   const { filters, filtered, setSearch, applyFilters, clearFilters, activeFilterCount } =
     useCarerFilters(optimisticCarers)
 
-  const [selectedCarer, setSelectedCarer] = useState<TherapistCarerView | null>(null)
-  const [isFilterOpen, setIsFilterOpen] = useState(false)
-  const [isAssignOpen, setIsAssignOpen] = useState(false)
+  const [selectedCarerDesktop, setSelectedCarerDesktop] = useState<TherapistCarerView | null>(null)
+  const [selectedCarerMobile, setSelectedCarerMobile] = useState<TherapistCarerView | null>(null)
+  const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false)
+  const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
+  const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false)
+  const [isAssignDrawerOpen, setIsAssignDrawerOpen] = useState(false)
+  const [isRemoveDialogOpen, setIsRemoveDialogOpen] = useState(false)
+  const [isRemoveDrawerOpen, setIsRemoveDrawerOpen] = useState(false)
   const [removeTarget, setRemoveTarget] = useState<TherapistCarerView | null>(null)
   const [childrenMap, setChildrenMap] = useState<Record<string, CarerChild[]>>({})
   const [isChildrenLoading, setIsChildrenLoading] = useState(false)
@@ -62,21 +68,37 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
     })
   }, [carerIdsKey])
 
-  const handleSelect = useCallback((carer: TherapistCarerView) => {
-    startPanelTransition(() => setSelectedCarer(carer))
+  const handleSelectDesktop = useCallback((carer: TherapistCarerView) => {
+    startPanelTransition(() => setSelectedCarerDesktop(carer))
   }, [])
 
-  const handleClosePanel = useCallback(() => setSelectedCarer(null), [])
+  const handleSelectMobile = useCallback((carer: TherapistCarerView) => {
+    startPanelTransition(() => setSelectedCarerMobile(carer))
+  }, [])
 
-  const handleRemoveOpen = useCallback((carer: TherapistCarerView) => {
-    setSelectedCarer(null)
+  const handleClosePanelDesktop = useCallback(() => setSelectedCarerDesktop(null), [])
+  const handleClosePanelMobile = useCallback(() => setSelectedCarerMobile(null), [])
+
+  const handleRemoveOpenDesktop = useCallback((carer: TherapistCarerView) => {
+    setSelectedCarerDesktop(null)
+    setSelectedCarerMobile(null)
     setRemoveTarget(carer)
+    setIsRemoveDialogOpen(true)
+  }, [])
+
+  const handleRemoveOpenMobile = useCallback((carer: TherapistCarerView) => {
+    setSelectedCarerDesktop(null)
+    setSelectedCarerMobile(null)
+    setRemoveTarget(carer)
+    setIsRemoveDrawerOpen(true)
   }, [])
 
   const handleRemoveConfirm = useCallback(
     (relationshipId: string) => {
       removeRelationship(relationshipId)
       setRemoveTarget(null)
+      setIsRemoveDialogOpen(false)
+      setIsRemoveDrawerOpen(false)
     },
     [removeRelationship],
   )
@@ -84,20 +106,30 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
   const handleAssignSuccess = useCallback(
     (carerId: string, carerFullName: string) => {
       assignCarer(carerId, carerFullName)
-      setIsAssignOpen(false)
+      setIsAssignDialogOpen(false)
+      setIsAssignDrawerOpen(false)
     },
     [assignCarer],
   )
 
-  const handleOpenFilters = useCallback(() => setIsFilterOpen(true), [])
-  const handleCloseFilters = useCallback(() => setIsFilterOpen(false), [])
-  const handleOpenAssign = useCallback(() => setIsAssignOpen(true), [])
-  const handleCloseAssign = useCallback(() => setIsAssignOpen(false), [])
-  const handleCloseRemove = useCallback(() => setRemoveTarget(null), [])
+  const handleOpenFilterDialog = useCallback(() => setIsFilterDialogOpen(true), [])
+  const handleCloseFilterDialog = useCallback(() => setIsFilterDialogOpen(false), [])
+  const handleOpenFilterDrawer = useCallback(() => setIsFilterDrawerOpen(true), [])
+  const handleCloseFilterDrawer = useCallback(() => setIsFilterDrawerOpen(false), [])
+  const handleOpenAssignDialog = useCallback(() => setIsAssignDialogOpen(true), [])
+  const handleCloseAssignDialog = useCallback(() => setIsAssignDialogOpen(false), [])
+  const handleOpenAssignDrawer = useCallback(() => setIsAssignDrawerOpen(true), [])
+  const handleCloseAssignDrawer = useCallback(() => setIsAssignDrawerOpen(false), [])
+  const handleCloseRemove = useCallback(() => {
+    setRemoveTarget(null)
+    setIsRemoveDialogOpen(false)
+    setIsRemoveDrawerOpen(false)
+  }, [])
 
+  const activeDetailCarer = selectedCarerDesktop ?? selectedCarerMobile
   const selectedChildren = useMemo(
-    () => (selectedCarer ? (childrenMap[selectedCarer.carerId] ?? []) : []),
-    [selectedCarer, childrenMap],
+    () => (activeDetailCarer ? (childrenMap[activeDetailCarer.carerId] ?? []) : []),
+    [activeDetailCarer, childrenMap],
   )
 
   return (
@@ -111,8 +143,10 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
           searchValue={filters.search}
           onSearchChange={setSearch}
           activeFilterCount={activeFilterCount}
-          onOpenFilters={handleOpenFilters}
-          onAssignCarer={handleOpenAssign}
+          onOpenFilters={handleOpenFilterDialog}
+          onOpenFiltersMobile={handleOpenFilterDrawer}
+          onAssignCarer={handleOpenAssignDialog}
+          onCreateCarer={handleOpenAssignDrawer}
         />
 
         {/* Desktop table */}
@@ -120,7 +154,8 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
           <CarersTable
             carers={filtered}
             childrenMap={childrenMap}
-            onSelect={handleSelect}
+            onSelect={handleSelectDesktop}
+            onRemove={handleRemoveOpenDesktop}
           />
         </div>
 
@@ -129,63 +164,55 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
           <CarersGrid
             carers={filtered}
             childrenMap={childrenMap}
-            onSelect={handleSelect}
-            onRemove={handleRemoveOpen}
+            onSelect={handleSelectMobile}
+            onRemove={handleRemoveOpenMobile}
           />
         </div>
       </div>
 
       {/* Desktop slide-over */}
-      <div className="hidden md:block">
-        <CarerSlideOver
-          carer={selectedCarer}
-          children={selectedChildren}
-          isChildrenLoading={isChildrenLoading}
-          isOpen={selectedCarer !== null}
-          onClose={handleClosePanel}
-          onRemove={handleRemoveOpen}
-        />
-      </div>
+      <CarerSlideOver
+        carer={selectedCarerDesktop}
+        children={selectedChildren}
+        isChildrenLoading={isChildrenLoading}
+        isOpen={selectedCarerDesktop !== null}
+        onClose={handleClosePanelDesktop}
+        onRemove={handleRemoveOpenDesktop}
+      />
 
       {/* Mobile bottom drawer */}
-      <div className="block md:hidden">
-        <CarerBottomDrawer
-          carer={selectedCarer}
-          children={selectedChildren}
-          isChildrenLoading={isChildrenLoading}
-          isOpen={selectedCarer !== null}
-          onClose={handleClosePanel}
-          onRemove={handleRemoveOpen}
-        />
-      </div>
+      <CarerBottomDrawer
+        carer={selectedCarerMobile}
+        children={selectedChildren}
+        isChildrenLoading={isChildrenLoading}
+        isOpen={selectedCarerMobile !== null}
+        onClose={handleClosePanelMobile}
+        onRemove={handleRemoveOpenMobile}
+      />
 
       {/* Filter — desktop dialog */}
-      <div className="hidden md:block">
-        <CarerFilterDialog
-          isOpen={isFilterOpen}
-          onClose={handleCloseFilters}
-          filters={filters}
-          onApply={applyFilters}
-          onClear={clearFilters}
-        />
-      </div>
+      <CarerFilterDialog
+        isOpen={isFilterDialogOpen}
+        onClose={handleCloseFilterDialog}
+        filters={filters}
+        onApply={applyFilters}
+        onClear={clearFilters}
+      />
 
       {/* Filter — mobile drawer */}
-      <div className="block md:hidden">
-        <CarerFilterDrawer
-          isOpen={isFilterOpen}
-          onClose={handleCloseFilters}
-          filters={filters}
-          onApply={applyFilters}
-          onClear={clearFilters}
-        />
-      </div>
+      <CarerFilterDrawer
+        isOpen={isFilterDrawerOpen}
+        onClose={handleCloseFilterDrawer}
+        filters={filters}
+        onApply={applyFilters}
+        onClear={clearFilters}
+      />
 
       {/* Assign — desktop dialog */}
       <div className="hidden md:block">
         <CarerAssignDialog
-          isOpen={isAssignOpen}
-          onClose={handleCloseAssign}
+          isOpen={isAssignDialogOpen}
+          onClose={handleCloseAssignDialog}
           therapistId={therapistId}
           therapistCarers={optimisticCarers}
           onSuccess={handleAssignSuccess}
@@ -195,17 +222,26 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
       {/* Assign — mobile drawer */}
       <div className="block md:hidden">
         <CarerAssignDrawer
-          isOpen={isAssignOpen}
-          onClose={handleCloseAssign}
+          isOpen={isAssignDrawerOpen}
+          onClose={handleCloseAssignDrawer}
           therapistId={therapistId}
           therapistCarers={optimisticCarers}
           onSuccess={handleAssignSuccess}
         />
       </div>
 
+      {/* Remove — desktop dialog */}
       <CarerRemoveDialog
         carer={removeTarget}
-        isOpen={removeTarget !== null}
+        isOpen={isRemoveDialogOpen}
+        onClose={handleCloseRemove}
+        onConfirm={handleRemoveConfirm}
+      />
+
+      {/* Remove — mobile drawer */}
+      <CarerRemoveDrawer
+        carer={removeTarget}
+        isOpen={isRemoveDrawerOpen}
         onClose={handleCloseRemove}
         onConfirm={handleRemoveConfirm}
       />
