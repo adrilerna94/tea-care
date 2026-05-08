@@ -1,6 +1,6 @@
 export interface RoleAdminResponse {
-  id?: number       // GET /roles/{id}
-  roleId?: number   // GET /roles?adminView=true
+  id?: number // GET /roles/{id}
+  roleId?: number // GET /roles?adminView=true
   name: string
   description?: string | null
   usersAssociatedCount: number
