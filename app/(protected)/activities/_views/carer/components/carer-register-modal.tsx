@@ -53,7 +53,6 @@ export function CarerRegisterModal({
     isSubmitting,
     setValue,
     watch,
-    setFieldErrors,
     setGlobalError,
     reset,
   } = useAppForm<RegisterLogSchema>(registerLogSchema, {
@@ -80,11 +79,10 @@ export function CarerRegisterModal({
         onClose()
         return
       }
-      if (result.fieldErrors) setFieldErrors(result.fieldErrors)
-      if (result.globalError) setGlobalError(result.globalError)
+      if (result.error) setGlobalError(result.error)
       toast({
         title: 'No se pudo guardar el registro',
-        description: result.globalError,
+        description: result.error,
         variant: 'error',
       })
     })
