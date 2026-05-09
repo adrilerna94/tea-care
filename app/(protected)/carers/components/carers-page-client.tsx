@@ -34,8 +34,10 @@ export function CarersPageClient({ initialCarers, therapistId }: CarersPageClien
   const { filters, filtered, setSearch, applyFilters, clearFilters, activeFilterCount } =
     useCarerFilters(optimisticCarers)
 
-  const [selectedCarerDesktop, setSelectedCarerDesktop] = useState<TherapistCarerView | null>(null)
-  const [selectedCarerMobile, setSelectedCarerMobile] = useState<TherapistCarerView | null>(null)
+  const [selectedCarerDesktop, setSelectedCarerDesktop] =
+    useState<TherapistCarerView | null>(null)
+  const [selectedCarerMobile, setSelectedCarerMobile] =
+    useState<TherapistCarerView | null>(null)
   const [isFilterDialogOpen, setIsFilterDialogOpen] = useState(false)
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
   const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false)

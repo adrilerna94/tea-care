@@ -81,7 +81,9 @@ function ToastItem({
 
       {/* Body row */}
       <div className="flex items-start gap-3 p-3">
-        <div className={`shrink-0 grid place-items-center rounded-lg ${iconBg} size-8 sm:size-7`}>
+        <div
+          className={`shrink-0 grid place-items-center rounded-lg ${iconBg} size-8 sm:size-7`}
+        >
           <Icon className={`size-4 ${titleColor}`} aria-hidden />
         </div>
 

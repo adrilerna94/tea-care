@@ -34,7 +34,12 @@ export function CarerRemoveDrawer({
     : ''
 
   return (
-    <DrawerForm open={isOpen} onClose={onClose} title="¿Eliminar relación?" variant="delete">
+    <DrawerForm
+      open={isOpen}
+      onClose={onClose}
+      title="¿Eliminar relación?"
+      variant="delete"
+    >
       <div className="flex flex-col items-center gap-4 pt-4 pb-2">
         <div className="rounded-full bg-red-50 p-4">
           <Trash2 className="h-8 w-8 text-red-500" aria-hidden />

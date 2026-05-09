@@ -47,7 +47,11 @@ export const CarerCard = memo(function CarerCard({
           </div>
         </div>
         <div onClick={(e) => e.stopPropagation()}>
-          <DeleteButton onClick={() => onRemove(carer)} ariaLabel="Eliminar relación" size="sm" />
+          <DeleteButton
+            onClick={() => onRemove(carer)}
+            ariaLabel="Eliminar relación"
+            size="sm"
+          />
         </div>
       </div>
 
