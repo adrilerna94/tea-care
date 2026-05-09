@@ -37,7 +37,7 @@ export function useFavoriteToggle(activities: CarerActivity[]) {
         } else {
           toast({
             title: 'No se pudo actualizar el favorito',
-            description: result.globalError,
+            description: result.error,
             variant: 'error',
           })
         }
