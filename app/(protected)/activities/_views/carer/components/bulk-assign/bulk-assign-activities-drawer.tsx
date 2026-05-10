@@ -5,8 +5,13 @@ import { useRouter } from 'next/navigation'
 import { X } from 'lucide-react'
 import type { Child } from '@/types/api'
 import type { CarerActivity } from '../../../../_shared/types'
-import { toastSuccess, toastError } from '@/lib/toast-adapters'
-import { getCarerChildrenAction, bulkAssignChildrenAction, getCarerActivitiesAction } from '../../actions'
+import { toastSuccess, toastError, toastWarning } from '@/lib/toast-adapters'
+import {
+  getCarerChildrenAction,
+  getCarerActivitiesAction,
+  bulkCreateAndAssignChildrenAction,
+  bulkAssignActivitiesToChildrenAction,
+} from '../../actions'
 import type { BulkAssignActivitiesStep, NewChildDraft, AssignedChild } from './types'
 import { BulkAssignStepperMobile } from './bulk-assign-stepper-mobile'
 import { BulkAssignStepChildren } from './bulk-assign-step-children'
@@ -122,39 +127,63 @@ export function BulkAssignActivitiesDrawer({
     setCurrentStep(prev)
   }
 
-  function buildDto() {
-    const validNewChildren = newChildren.filter((d) => d.firstName && d.lastName)
-    const newIndexMap = new Map(validNewChildren.map((d, i) => [d.id, `new-${i}`]))
-
-    const activityAssignments = allChildren
-      .map((child) => {
-        const activityIds = assignmentMap[child.id] ?? []
-        const childRef = child.isNew ? (newIndexMap.get(child.id) ?? child.id) : child.id
-        return { childId: childRef, activityIds }
-      })
-      .filter((a) => a.activityIds.length > 0)
-
-    return {
-      newChildren: validNewChildren.map((d) => ({
-        firstName: d.firstName,
-        lastName: d.lastName,
-        ...(d.birthDate ? { birthDate: d.birthDate } : {}),
-        ...(d.notes ? { notes: d.notes } : {}),
-      })),
-      existingChildIds: [...selectedExistingIds],
-      activityAssignments,
-    }
-  }
-
   function handleConfirm() {
+    const validNewChildren = newChildren.filter((d) => d.firstName && d.lastName)
+
     startTransition(async () => {
       try {
-        const result = await bulkAssignChildrenAction(carerId, buildDto())
-        const nNew = result.createdChildren.length
+        // Llamada 1: crear children + asociar existentes (transaccional)
+        const childrenResult = await bulkCreateAndAssignChildrenAction({
+          newChildren: validNewChildren.map((d) => ({
+            firstName: d.firstName,
+            lastName: d.lastName,
+            ...(d.birthDate ? { birthDate: d.birthDate } : {}),
+            ...(d.notes.trim() ? { notes: d.notes.trim() } : {}),
+          })),
+          existingChildIds: [...selectedExistingIds],
+        })
+
+        if (childrenResult.failed.length > 0) {
+          toastWarning(
+            'Algunos children no se pudieron crear',
+            `${childrenResult.failed.length} elemento(s) con errores`,
+          )
+        }
+
+        // Mapear IDs temporales → IDs reales del backend (mismo orden que newChildren)
+        const idMap = new Map(
+          validNewChildren.map((d, i) => [
+            d.id,
+            childrenResult.createdChildren[i]?.id ?? d.id,
+          ]),
+        )
+
+        // Llamada 2: asignar actividades (solo si hay asignaciones)
+        const assignments = allChildren.flatMap((child) => {
+          const realChildId = child.isNew ? (idMap.get(child.id) ?? child.id) : child.id
+          return (assignmentMap[child.id] ?? []).map((activityId) => ({
+            activityId,
+            childId: realChildId,
+          }))
+        })
+
+        if (assignments.length > 0) {
+          const activitiesResult = await bulkAssignActivitiesToChildrenAction({ assignments })
+          const failedResults = activitiesResult.results.filter((r) => r.status === 'failed')
+          failedResults.forEach((r) => {
+            if (r.errorCode === 'USER_ACTIVITY_ALREADY_ASSIGNED_BY_OTHER') {
+              toastWarning('Actividad ya asignada', 'Una actividad ya fue asignada por terapeuta/admin.')
+            } else if (r.errorCode === 'CARER_CHILD_RELATIONSHIP_NOT_FOUND') {
+              toastWarning('Relación no encontrada', 'Crea primero la relación con este child.')
+            }
+          })
+        }
+
+        const nNew = childrenResult.createdChildren.length
         const nEx = selectedExistingIds.size
-        const nActs = result.assignedActivities.length
+        const nActs = assignments.length
         toastSuccess(
-          'Children y actividades asignados',
+          'Children asignados',
           `${nNew + nEx} child${nNew + nEx !== 1 ? 'ren' : ''} · ${nActs} actividad${nActs !== 1 ? 'es' : ''}`,
         )
         router.refresh()
