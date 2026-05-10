@@ -26,9 +26,11 @@ export function useFavoriteToggle(activities: CarerActivity[]) {
   const toggleFavorite = useCallback(
     (userActivityId: string, currentValue: boolean) => {
       const next = !currentValue
+      const activity = activities.find((a) => a.userActivityId === userActivityId)
+      if (!activity) return
       startTransition(async () => {
         setOptimistic({ id: userActivityId, isFavorite: next })
-        const result = await toggleFavoriteAction(userActivityId, next)
+        const result = await toggleFavoriteAction(activity.activityId)
         if (result.success) {
           toast({
             title: next ? 'Añadido a favoritos' : 'Eliminado de favoritos',
@@ -43,7 +45,7 @@ export function useFavoriteToggle(activities: CarerActivity[]) {
         }
       })
     },
-    [setOptimistic, toast],
+    [activities, setOptimistic, toast],
   )
 
   return { optimisticActivities, toggleFavorite, isPending }
