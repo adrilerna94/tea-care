@@ -1,24 +1,28 @@
 'use client'
 
-import { memo } from 'react'
-import { ClipboardList, Star } from 'lucide-react'
+import { memo, useState } from 'react'
+import { Eye, Star } from 'lucide-react'
 import { cn } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import type { CarerActivity } from '../../../_shared/types'
+import type { GroupedCarerActivity } from '../../../_shared/types'
 import { ActivityAvatar } from '../../../_shared/components/activity-avatar'
 import { ActivityCategoryIcon } from '../../../_shared/components/activity-category-icon'
 import { ActivityProgressBar } from '../../../_shared/components/activity-progress-bar'
 import { ActivityStatusBadge } from '../../../_shared/components/activity-status-badge'
+import { ChildrenAvatarStack } from '../../../_shared/components/children-avatar-stack'
+import { ChildrenListModal } from '../../../_shared/components/children-list-modal'
 import { formatDate } from '../../../_shared/utils'
 
 export interface CarerRowProps {
-  activity: CarerActivity
-  onSelect: (a: CarerActivity) => void
-  onRegister: (a: CarerActivity) => void
+  activity: GroupedCarerActivity
+  onSelect: (a: GroupedCarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
   onToggleFav: (id: string, current: boolean) => void
 }
 
 function CarerRowBase({ activity, onSelect, onRegister, onToggleFav }: CarerRowProps) {
+  const [childrenModalOpen, setChildrenModalOpen] = useState(false)
+
   return (
     <tr
       className="cursor-pointer border-t border-slate-100 text-sm text-slate-700 transition hover:bg-slate-50"
@@ -48,6 +52,20 @@ function CarerRowBase({ activity, onSelect, onRegister, onToggleFav }: CarerRowP
         <ActivityStatusBadge status={activity.currentStatus} />
       </td>
       <td className="px-3 py-3.5 md:px-4 md:py-4 lg:px-6">
+        <ChildrenAvatarStack
+          children={activity.children}
+          max={2}
+          size="sm"
+          onViewAll={() => setChildrenModalOpen(true)}
+        />
+        <ChildrenListModal
+          isOpen={childrenModalOpen}
+          onClose={() => setChildrenModalOpen(false)}
+          activityTitle={activity.title}
+          children={activity.children}
+        />
+      </td>
+      <td className="px-3 py-3.5 md:px-4 md:py-4 lg:px-6">
         <div className="flex flex-col gap-1">
           <ActivityProgressBar
             percentage={activity.progressPercentage}
@@ -68,7 +86,7 @@ function CarerRowBase({ activity, onSelect, onRegister, onToggleFav }: CarerRowP
           aria-pressed={activity.isFavorite}
           onClick={(e) => {
             e.stopPropagation()
-            onToggleFav(activity.userActivityId, activity.isFavorite)
+            onToggleFav(activity.representativeRow.userActivityId, activity.isFavorite)
           }}
           className="grid h-9 w-9 place-items-center rounded-full text-amber-500 transition hover:bg-amber-50"
         >
@@ -87,7 +105,7 @@ function CarerRowBase({ activity, onSelect, onRegister, onToggleFav }: CarerRowP
           }}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100"
         >
-          <ClipboardList className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+          <Eye className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
           Registrar
         </button>
       </td>
