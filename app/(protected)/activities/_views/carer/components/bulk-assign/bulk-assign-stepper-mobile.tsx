@@ -23,8 +23,8 @@ export function BulkAssignStepperMobile({ currentStep }: BulkAssignStepperMobile
         const circleStyle: React.CSSProperties = isDone
           ? { background: '#7c3aed', borderColor: '#7c3aed', color: '#fff' }
           : isActive
-          ? { background: '#12172B', borderColor: '#12172B', color: '#fff' }
-          : { background: '#fff', borderColor: '#e2e8f0', color: '#94a3b8' }
+            ? { background: '#12172B', borderColor: '#12172B', color: '#fff' }
+            : { background: '#fff', borderColor: '#e2e8f0', color: '#94a3b8' }
 
         const lineStyle: React.CSSProperties = {
           background: isDone ? '#7c3aed' : '#e2e8f0',
@@ -50,9 +50,7 @@ export function BulkAssignStepperMobile({ currentStep }: BulkAssignStepperMobile
                 {step.label}
               </span>
             </div>
-            {!isLast && (
-              <div className="flex-1 h-px mx-1.5 mb-3.5" style={lineStyle} />
-            )}
+            {!isLast && <div className="flex-1 h-px mx-1.5 mb-3.5" style={lineStyle} />}
           </div>
         )
       })}

@@ -3,38 +3,38 @@ export type Specialty = {
   name: string
 }
 
-// export type TherapistCarerRelationship = {
-//   relationshipId: string
-//   therapistId: string
-//   carerId: string
-//   assignedBy: string | null
-//   createdAt: string
-//   isActive: boolean
-// }
+export type TherapistCarerRelationship = {
+  relationshipId: string
+  therapistId: string
+  carerId: string
+  assignedBy: string | null
+  createdAt: string
+  isActive: boolean
+}
 
-// export type TherapistCarerView = {
-//   relationshipId: string
-//   therapistId: string
-//   therapistName: string
-//   carerId: string
-//   carerUserName: string
-//   carerEmail: string
-//   carerFirstName: string
-//   carerLastName: string
-//   carerFullName: string | null
-//   assignedAt: string
-//   assignedBy: string | null
-//   totalAssignedActivities: number
-//   completedActivities: number
-//   inProgressActivities: number
-//   notCompletedActivities: number
-//   withHelpActivities: number
-//   progressPercentage: number
-//   isRelationshipActive: boolean
-//   carerCity?: string | null
-//   carerProvince?: string | null
-//   carerPhone?: string | null
-// }
+export type TherapistCarerView = {
+  relationshipId: string
+  therapistId: string
+  therapistName: string
+  carerId: string
+  carerUserName: string
+  carerEmail: string
+  carerFirstName: string
+  carerLastName: string
+  carerFullName: string | null
+  assignedAt: string
+  assignedBy: string | null
+  totalAssignedActivities: number
+  completedActivities: number
+  inProgressActivities: number
+  notCompletedActivities: number
+  withHelpActivities: number
+  progressPercentage: number
+  isRelationshipActive: boolean
+  carerCity?: string | null
+  carerProvince?: string | null
+  carerPhone?: string | null
+}
 
 export type ActivityStatus = 'completed' | 'with_help' | 'not_completed'
 

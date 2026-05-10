@@ -21,7 +21,9 @@ export async function getCarerChildrenAction(carerId: string): Promise<Child[]> 
   return result.data
 }
 
-export async function getCarerActivitiesAction(carerId: string): Promise<CarerActivity[]> {
+export async function getCarerActivitiesAction(
+  carerId: string,
+): Promise<CarerActivity[]> {
   const result = await apiFetch<ApiResponse<CarerActivity[]>>(
     `/careractivitiesview/${encodeURIComponent(carerId)}/activities`,
     { cache: 'no-store' },
@@ -39,7 +41,7 @@ export async function bulkCreateAndAssignChildrenAction(
   })
   // 200 = all OK, 207 = partial success — both are valid
   if (res.status !== 200 && res.status !== 207) {
-    const body = await res.json().catch(() => ({})) as ApiResponse<unknown>
+    const body = (await res.json().catch(() => ({}))) as ApiResponse<unknown>
     throw new Error(body.message ?? `API error ${res.status}`)
   }
   const result = (await res.json()) as BulkAssignChildrenResponseDto
@@ -56,7 +58,7 @@ export async function bulkAssignActivitiesToChildrenAction(
   })
   // 200 = all OK, 207 = partial success — both are valid
   if (res.status !== 200 && res.status !== 207) {
-    const body = await res.json().catch(() => ({})) as ApiResponse<unknown>
+    const body = (await res.json().catch(() => ({}))) as ApiResponse<unknown>
     throw new Error(body.message ?? `API error ${res.status}`)
   }
   const result = (await res.json()) as CarerBulkAssignActivityResponseDto
@@ -72,7 +74,9 @@ export async function deleteActivityAssignmentAction(
     { method: 'DELETE' },
   )
   if (!result.success) {
-    const err = new Error(result.message ?? 'Error al eliminar la asignación') as Error & {
+    const err = new Error(
+      result.message ?? 'Error al eliminar la asignación',
+    ) as Error & {
       code?: string
     }
     err.code = result.errors?.[0] ?? 'DELETE_FAILED'

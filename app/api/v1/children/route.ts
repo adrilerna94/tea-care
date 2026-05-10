@@ -21,7 +21,11 @@ export async function POST(request: NextRequest) {
   if (!firstName || !lastName) return err('firstName and lastName are required', 400)
 
   const birthDateRaw = body.birthDate
-  if (!birthDateRaw || typeof birthDateRaw !== 'string' || !DATE_PATTERN.test(birthDateRaw.slice(0, 10))) {
+  if (
+    !birthDateRaw ||
+    typeof birthDateRaw !== 'string' ||
+    !DATE_PATTERN.test(birthDateRaw.slice(0, 10))
+  ) {
     return err('birthDate must be a valid date (YYYY-MM-DD)', 400)
   }
   const birthDate = birthDateRaw.slice(0, 10)

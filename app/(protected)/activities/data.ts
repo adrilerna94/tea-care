@@ -13,4 +13,3 @@ export async function getCarerActivities(carerId: string): Promise<CarerActivity
   if (!res.ok || !body.success) throw new Error(body.message ?? `API error ${res.status}`)
   return body.data ?? []
 }
-

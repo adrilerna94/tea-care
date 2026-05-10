@@ -75,9 +75,7 @@ export async function createChild(
 
   if (!res.ok || !json?.success || !json.data) {
     const message =
-      json?.message ??
-      json?.errors?.[0] ??
-      `Error ${res.status} al crear el niño.`
+      json?.message ?? json?.errors?.[0] ?? `Error ${res.status} al crear el niño.`
     throw new ApiError(res.status, json, message)
   }
 

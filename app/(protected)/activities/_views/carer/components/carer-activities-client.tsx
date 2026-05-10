@@ -98,7 +98,10 @@ export function CarerActivitiesClient({
       } catch (err) {
         const code = (err as Error & { code?: string }).code
         if (code === 'UNAUTHORIZED_TO_DELETE_USER_ACTIVITY') {
-          toastError('Sin permiso', 'Solo puedes eliminar asignaciones que tú mismo creaste.')
+          toastError(
+            'Sin permiso',
+            'Solo puedes eliminar asignaciones que tú mismo creaste.',
+          )
         } else {
           toastError('Error al eliminar', 'No se pudo eliminar la asignación.')
         }

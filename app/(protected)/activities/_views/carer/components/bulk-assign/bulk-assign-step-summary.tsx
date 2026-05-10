@@ -50,10 +50,15 @@ export function BulkAssignStepSummary({
     <div className="flex flex-col gap-4">
       {allChildren.map((child) => {
         const assignedIds = assignmentMap[child.id] ?? []
-        const assignedActs = assignedIds.map((id) => activities.find((a) => a.activityId === id)).filter(Boolean) as CarerActivity[]
+        const assignedActs = assignedIds
+          .map((id) => activities.find((a) => a.activityId === id))
+          .filter(Boolean) as CarerActivity[]
 
         return (
-          <div key={child.id} className="rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden">
+          <div
+            key={child.id}
+            className="rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden"
+          >
             {/* Card header */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-50">
               <div
@@ -79,7 +84,9 @@ export function BulkAssignStepSummary({
 
             {/* Activity rows */}
             {assignedActs.length === 0 ? (
-              <p className="px-4 py-3 text-xs text-slate-400">Sin actividades asignadas</p>
+              <p className="px-4 py-3 text-xs text-slate-400">
+                Sin actividades asignadas
+              </p>
             ) : (
               <div className="flex flex-col divide-y divide-slate-50">
                 {assignedActs.map((act) => {
@@ -95,7 +102,9 @@ export function BulkAssignStepSummary({
                           style={{ background: colors.color }}
                           aria-hidden
                         />
-                        <span className="text-sm text-slate-700 truncate">{act.title}</span>
+                        <span className="text-sm text-slate-700 truncate">
+                          {act.title}
+                        </span>
                       </div>
                       {!isMobile && (
                         <span

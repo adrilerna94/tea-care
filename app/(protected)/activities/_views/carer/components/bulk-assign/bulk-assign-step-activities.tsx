@@ -79,7 +79,9 @@ function ChildActivityCard({
           {getInitials(child.displayName)}
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-800 truncate">{child.displayName}</p>
+          <p className="text-sm font-semibold text-slate-800 truncate">
+            {child.displayName}
+          </p>
           <p className="text-xs text-slate-400">
             {assigned.length} actividad{assigned.length !== 1 ? 'es' : ''} asignada
             {assigned.length !== 1 ? 's' : ''}
