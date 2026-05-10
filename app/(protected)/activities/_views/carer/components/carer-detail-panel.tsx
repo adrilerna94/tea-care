@@ -20,6 +20,7 @@ export interface CarerDetailPanelProps {
   onClose: () => void
   onRegister: (a: GroupedCarerActivity) => void
   onDeleteActivityAssignment?: (userActivityId: string) => void
+  currentUserName?: string
 }
 
 const DESCRIPTION_PREVIEW_LIMIT = 150
@@ -30,6 +31,7 @@ export function CarerDetailPanel({
   onClose,
   onRegister,
   onDeleteActivityAssignment,
+  currentUserName,
 }: CarerDetailPanelProps) {
   const isDesktop = useMediaQuery('(min-width: 768px)')
 
@@ -44,6 +46,7 @@ export function CarerDetailPanel({
           onRegister={onRegister}
           showCloseButton
           onDeleteActivityAssignment={onDeleteActivityAssignment}
+          currentUserName={currentUserName}
         />
       </DesktopSlideOver>
     )
@@ -58,6 +61,7 @@ export function CarerDetailPanel({
         showCloseButton={false}
         skipHeader
         onDeleteActivityAssignment={onDeleteActivityAssignment}
+        currentUserName={currentUserName}
       />
     </DrawerForm>
   )
@@ -119,6 +123,7 @@ interface DetailContentProps {
   showCloseButton: boolean
   skipHeader?: boolean
   onDeleteActivityAssignment?: (userActivityId: string) => void
+  currentUserName?: string
 }
 
 function DetailContent({
@@ -128,6 +133,7 @@ function DetailContent({
   showCloseButton,
   skipHeader,
   onDeleteActivityAssignment,
+  currentUserName,
 }: DetailContentProps) {
   const [descriptionExpanded, setDescriptionExpanded] = useState(false)
   const description = activity.fullDescription ?? ''
@@ -227,7 +233,9 @@ function DetailContent({
                       </div>
                     </div>
                   </div>
-                  {onDeleteActivityAssignment && (
+                  {onDeleteActivityAssignment &&
+                    currentUserName &&
+                    child.createdByUsername === currentUserName && (
                     <button
                       type="button"
                       onClick={() => {
