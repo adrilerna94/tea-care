@@ -125,28 +125,89 @@ export type Relationship = {
   createdAt: string
 }
 
-export type BulkAssignChildrenRequest = {
-  newChildren: {
-    firstName: string
-    lastName: string
-    birthDate?: string
-    notes?: string
-  }[]
-  existingChildIds: string[]
-  activityAssignments: {
-    childId: string
-    activityIds: string[]
-  }[]
+export type ApiResponse<T> = {
+  success: boolean
+  data: T | null
+  message: string
+  errors: string[]
 }
 
-export type BulkAssignChildrenResult = {
-  createdChildren: Child[]
-  assignedRelationships: Relationship[]
-  assignedActivities: UserActivity[]
-  failed: {
-    childRef: string
-    reason: string
-  }[]
+export type NewChildItemDto = {
+  firstName: string
+  lastName: string
+  birthDate?: string
+  notes?: string
+}
+
+export type BulkAssignChildrenDto = {
+  newChildren: NewChildItemDto[]
+  existingChildIds: string[]
+}
+
+export type ChildDto = {
+  id: string
+  carerId: string
+  firstName: string
+  lastName: string
+  birthDate: string
+  notes: string | null
+}
+
+export type RelationshipResponseDto = {
+  relationshipId: string
+  carerId: string
+  childId: string
+  isActive: boolean
+}
+
+export type BulkChildFailureDto = {
+  ref: string
+  errorCode: string
+  reason: string
+}
+
+export type BulkAssignChildrenResponseDto = {
+  createdChildren: ChildDto[]
+  assignedRelationships: RelationshipResponseDto[]
+  failed: BulkChildFailureDto[]
+}
+
+export type CreateCarerChildRelationshipDto = {
+  carerId: string
+  childId: string
+}
+
+export type CarerActivityAssignmentItemDto = {
+  activityId: string
+  childId: string
+}
+
+export type CarerBulkAssignActivityDto = {
+  assignments: CarerActivityAssignmentItemDto[]
+}
+
+export type CarerBulkAssignmentResultDto = {
+  activityId: string
+  childId: string
+  userActivityId: string | null
+  status: 'created' | 'already_exists' | 'failed'
+  errorCode?: string
+  errorMessage?: string
+}
+
+export type CarerBulkAssignActivityResponseDto = {
+  created: number
+  alreadyExists: number
+  failed: number
+  results: CarerBulkAssignmentResultDto[]
+}
+
+export type UserActivityLogDto = {
+  id: string
+  userActivityId: string
+  status: string
+  notes: string | null
+  createdAt: string
 }
 
 export type ListResponse<T> = {
