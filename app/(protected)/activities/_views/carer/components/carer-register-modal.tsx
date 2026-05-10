@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useTransition } from 'react'
-import { Button } from '@/components/ui/button'
+import { useState, useTransition } from 'react'
+import { Baby } from 'lucide-react'
+import { Button, cn } from '@/components/ui/button'
 import {
   FormSelect,
   FormSelectContent,
@@ -10,7 +11,6 @@ import {
   FormSelectValue,
 } from '@/components/ui/select'
 import {
-  formErrorClass,
   formFieldControlClass,
   formLabelClass,
 } from '@/components/ui/form-field-classes'
@@ -25,10 +25,11 @@ import {
   type RegisterLogSchema,
 } from '../../../_shared/schemas/activity-schemas'
 import { STATUS_OPTIONS } from '../../../_shared/utils'
-import type { CarerActivity } from '../../../_shared/types'
+import { ActivityStatusBadge } from '../../../_shared/components/activity-status-badge'
+import type { GroupedCarerActivity, GroupedChild } from '../../../_shared/types'
 
 export interface CarerRegisterModalProps {
-  activity: CarerActivity | null
+  activity: GroupedCarerActivity | null
   isOpen: boolean
   onClose: () => void
 }
@@ -43,129 +44,22 @@ export function CarerRegisterModal({
   onClose,
 }: CarerRegisterModalProps) {
   const isDesktop = useMediaQuery('(min-width: 768px)')
-  const [isPending, startTransition] = useTransition()
-  const { toast } = useToast()
-
-  const {
-    register,
-    handleSubmit,
-    errors,
-    isSubmitting,
-    setValue,
-    watch,
-    setGlobalError,
-    reset,
-  } = useAppForm<RegisterLogSchema>(registerLogSchema, {
-    status: 'completed',
-    notes: '',
-    date: todayIso(),
-  })
-
-  const statusValue = watch('status')
-
-  useEffect(() => {
-    if (isOpen) {
-      reset({ status: 'completed', notes: '', date: todayIso() })
-    }
-  }, [isOpen, reset])
-
-  const onValid = (data: RegisterLogSchema) => {
-    if (!activity) return
-    startTransition(async () => {
-      const result = await registerActivityLogAction(activity.userActivityId, data)
-      if (result.success) {
-        toast({ title: 'Registro guardado correctamente', variant: 'success' })
-        reset()
-        onClose()
-        return
-      }
-      if (result.error) setGlobalError(result.error)
-      toast({
-        title: 'No se pudo guardar el registro',
-        description: result.error,
-        variant: 'error',
-      })
-    })
-  }
-
-  const submitting = isSubmitting || isPending
 
   const body = (
-    <form className="flex flex-col gap-4" onSubmit={handleSubmit(onValid)} noValidate>
-      {activity && (
-        <p className="text-sm text-slate-600">
-          Registrando avance de{' '}
-          <span className="font-semibold text-slate-900">{activity.title}</span>
-        </p>
-      )}
-
-      <div className="flex flex-col">
-        <label className={formLabelClass} htmlFor="register-status">
-          Estado
-        </label>
-        <FormSelect
-          value={statusValue}
-          onValueChange={(v) =>
-            setValue('status', v as RegisterLogSchema['status'], {
-              shouldValidate: true,
-              shouldDirty: true,
-            })
-          }
-        >
-          <FormSelectTrigger id="register-status" aria-invalid={!!errors.status}>
-            <FormSelectValue placeholder="Selecciona un estado" />
-          </FormSelectTrigger>
-          <FormSelectContent>
-            {STATUS_OPTIONS.map(({ value, label }) => (
-              <FormSelectItem key={value} value={value}>
-                {label}
-              </FormSelectItem>
-            ))}
-          </FormSelectContent>
-        </FormSelect>
-        {errors.status && <p className={formErrorClass}>{errors.status.message}</p>}
-      </div>
-
-      <div className="flex flex-col">
-        <label className={formLabelClass} htmlFor="register-date">
-          Fecha
-        </label>
-        <input
-          id="register-date"
-          type="date"
-          aria-invalid={!!errors.date}
-          {...register('date')}
-          className={formFieldControlClass}
+    <div className="flex flex-col gap-6">
+      {activity?.children.map((child, idx) => (
+        <ChildRegisterForm
+          key={child.userActivityId}
+          child={child}
+          index={idx}
+          total={activity.children.length}
+          onSuccess={() => {}}
         />
-        {errors.date && <p className={formErrorClass}>{errors.date.message}</p>}
+      ))}
+      <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <Button type="button" variant="ghost" onClick={onClose}>Cerrar</Button>
       </div>
-
-      <div className="flex flex-col">
-        <label className={formLabelClass} htmlFor="register-notes">
-          Notas (opcional)
-        </label>
-        <textarea
-          id="register-notes"
-          rows={4}
-          aria-invalid={!!errors.notes}
-          {...register('notes')}
-          className={`${formFieldControlClass} h-auto py-3`}
-          placeholder="Observaciones del registro…"
-        />
-        {errors.notes && <p className={formErrorClass}>{errors.notes.message}</p>}
-      </div>
-
-      {errors.root && <p className={formErrorClass}>{errors.root.message}</p>}
-
-      <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-end">
-        <Button type="button" variant="ghost" onClick={onClose} disabled={submitting}>
-          Cancelar
-        </Button>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? 'Guardando…' : 'Guardar registro'}
-        </Button>
-      </div>
-    </form>
+    </div>
   )
 
   if (isDesktop) {
@@ -173,8 +67,8 @@ export function CarerRegisterModal({
       <DialogForm
         open={isOpen}
         onClose={onClose}
-        title="Registrar actividad"
-        description="Anota el progreso de la sesión"
+        title={activity?.title ?? 'Registrar actividad'}
+        description="Registra el progreso de la sesión para cada child"
         variant="create"
       >
         {body}
@@ -186,11 +80,144 @@ export function CarerRegisterModal({
     <DrawerForm
       open={isOpen}
       onClose={onClose}
-      title="Registrar actividad"
-      description="Anota el progreso de la sesión"
+      title={activity?.title ?? 'Registrar actividad'}
+      description="Registra el progreso de la sesión para cada child"
       variant="create"
     >
       {body}
     </DrawerForm>
+  )
+}
+
+function ChildRegisterForm({
+  child,
+  index,
+  total,
+  onSuccess,
+}: {
+  child: GroupedChild
+  index: number
+  total: number
+  onSuccess: () => void
+}) {
+  const [isPending, startTransition] = useTransition()
+  const [saved, setSaved] = useState(false)
+  const { toast } = useToast()
+  const { register, handleSubmit, setValue, watch, reset } =
+    useAppForm<RegisterLogSchema>(registerLogSchema, {
+      status: 'completed',
+      notes: '',
+      date: todayIso(),
+    })
+  const statusValue = watch('status')
+
+  const onValid = (data: RegisterLogSchema) => {
+    startTransition(async () => {
+      const result = await registerActivityLogAction(child.userActivityId, data)
+      if (result.success) {
+        setSaved(true)
+        reset()
+        onSuccess()
+        return
+      }
+      toast({
+        title: `Error al guardar registro de ${child.childFullName}`,
+        variant: 'error',
+      })
+    })
+  }
+
+  return (
+    <div
+      className={cn(
+        'rounded-xl border p-4 flex flex-col gap-3 transition-colors',
+        saved ? 'border-emerald-200 bg-emerald-50' : 'border-slate-200',
+      )}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Baby className="h-4 w-4 text-slate-400" strokeWidth={2} aria-hidden />
+          <span className="text-sm font-semibold text-slate-900">
+            {child.childFullName ?? '—'}
+          </span>
+          {total > 1 && (
+            <span className="text-xs text-slate-400">{index + 1}/{total}</span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          {child.lastLogDate && !saved && (
+            <>
+              <ActivityStatusBadge status={child.currentStatus} />
+              <span className="text-xs text-slate-400">
+                último: {child.lastLogDate}
+              </span>
+            </>
+          )}
+          {saved && (
+            <span className="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+              Guardado ✓
+            </span>
+          )}
+        </div>
+      </div>
+
+      {!saved && (
+        <form className="flex flex-col gap-3" onSubmit={handleSubmit(onValid)} noValidate>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex flex-col">
+              <label className={formLabelClass} htmlFor={`status-${child.userActivityId}`}>
+                Estado
+              </label>
+              <FormSelect
+                value={statusValue}
+                onValueChange={(v) =>
+                  setValue('status', v as RegisterLogSchema['status'], {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  })
+                }
+              >
+                <FormSelectTrigger id={`status-${child.userActivityId}`}>
+                  <FormSelectValue placeholder="Estado" />
+                </FormSelectTrigger>
+                <FormSelectContent>
+                  {STATUS_OPTIONS.map(({ value, label }) => (
+                    <FormSelectItem key={value} value={value}>{label}</FormSelectItem>
+                  ))}
+                </FormSelectContent>
+              </FormSelect>
+            </div>
+            <div className="flex flex-col">
+              <label className={formLabelClass} htmlFor={`date-${child.userActivityId}`}>
+                Fecha
+              </label>
+              <input
+                id={`date-${child.userActivityId}`}
+                type="date"
+                {...register('date')}
+                className={formFieldControlClass}
+              />
+            </div>
+          </div>
+          <div className="flex flex-col">
+            <label className={formLabelClass} htmlFor={`notes-${child.userActivityId}`}>
+              Notas (opcional)
+            </label>
+            <textarea
+              id={`notes-${child.userActivityId}`}
+              rows={2}
+              {...register('notes')}
+              className={`${formFieldControlClass} h-auto py-2`}
+              placeholder="Observaciones…"
+            />
+          </div>
+          <div className="flex justify-end">
+            <Button type="submit" disabled={isPending}>
+              {isPending ? 'Guardando…' : 'Guardar registro'}
+            </Button>
+          </div>
+        </form>
+      )}
+    </div>
   )
 }
