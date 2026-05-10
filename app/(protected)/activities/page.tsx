@@ -16,8 +16,6 @@ export default async function ActivitiesPage() {
 
   if (role === 'carer') {
     const carerId = await getUserId()
-    console.log(carerId)
-    console.log(String(carerId))
     if (carerId === null) redirect('/access-denied')
     const activities = await getCarerActivities(String(carerId))
     return (
