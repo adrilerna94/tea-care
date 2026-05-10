@@ -3,6 +3,7 @@
 import { ClipboardList, SlidersHorizontal, Star } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CarerSearchBar } from './carer-search-bar'
+import { CarerAssignButton } from './carer-assign-button'
 
 export interface CarerToolbarProps {
   searchValue: string
@@ -12,6 +13,7 @@ export interface CarerToolbarProps {
   activeFilterCount: number
   onOpenFilters: () => void
   onRegister: () => void
+  onOpenAssign: () => void
 }
 
 export function CarerToolbar({
@@ -22,6 +24,7 @@ export function CarerToolbar({
   activeFilterCount,
   onOpenFilters,
   onRegister,
+  onOpenAssign,
 }: CarerToolbarProps) {
   return (
     <header className="flex flex-col gap-4">
@@ -79,6 +82,8 @@ export function CarerToolbar({
             <ClipboardList className="h-4 w-4" strokeWidth={2} aria-hidden />
             Registrar actividad
           </Button>
+
+          <CarerAssignButton onClick={onOpenAssign} />
         </div>
       </div>
     </header>
