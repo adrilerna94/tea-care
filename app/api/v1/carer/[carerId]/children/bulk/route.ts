@@ -1,9 +1,8 @@
 import type { NextRequest } from 'next/server'
-import type { Child, Relationship, UserActivity, BulkAssignChildrenRequest, BulkAssignChildrenResult } from '@/types/api'
+import type { Child, Relationship, BulkAssignChildrenDto, BulkAssignChildrenResponseDto } from '@/types/api'
 import { err, ok } from '@/lib/api-helpers'
 import { children } from '../data'
 import { relationships } from '../../relationships/data'
-import { userActivities } from '@/app/api/v1/user-activities/data'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -13,15 +12,15 @@ export async function POST(
 ) {
   const { carerId } = await params
 
-  let body: BulkAssignChildrenRequest
+  let body: BulkAssignChildrenDto
   try {
-    body = (await request.json()) as BulkAssignChildrenRequest
+    body = (await request.json()) as BulkAssignChildrenDto
   } catch {
     return err('Invalid JSON body', 400)
   }
 
   const createdChildren: Child[] = []
-  const failed: BulkAssignChildrenResult['failed'] = []
+  const failed: BulkAssignChildrenResponseDto['failed'] = []
 
   // Create new children
   for (let i = 0; i < body.newChildren.length; i++) {
@@ -30,14 +29,14 @@ export async function POST(
     const lastName = typeof draft.lastName === 'string' ? draft.lastName.trim() : ''
 
     if (!firstName || !lastName) {
-      failed.push({ childRef: `new-${i}`, reason: 'firstName and lastName are required' })
+      failed.push({ ref: `new[${i}]`, errorCode: 'INVALID_INPUT', reason: 'firstName and lastName are required' })
       continue
     }
 
     let birthDate: string | null = null
     if (draft.birthDate != null) {
       if (!DATE_PATTERN.test(draft.birthDate)) {
-        failed.push({ childRef: `new-${i}`, reason: 'birthDate must be in YYYY-MM-DD format' })
+        failed.push({ ref: `new[${i}]`, errorCode: 'INVALID_BIRTH_DATE', reason: 'birthDate must be in YYYY-MM-DD format' })
         continue
       }
       birthDate = draft.birthDate
@@ -62,12 +61,6 @@ export async function POST(
     createdChildren.push(created)
   }
 
-  // Build index map: 'new-{i}' → actual childId
-  const childIndexMap = new Map<string, string>()
-  for (let i = 0; i < createdChildren.length; i++) {
-    childIndexMap.set(`new-${i}`, createdChildren[i].childId)
-  }
-
   // Assign all children (new + existing) to carer via relationships
   const allChildIds = [
     ...createdChildren.map((c) => c.childId),
@@ -85,29 +78,21 @@ export async function POST(
     return rel
   })
 
-  // Create UserActivity records from activityAssignments
-  const assignedActivities: UserActivity[] = []
-  for (const assignment of body.activityAssignments) {
-    const resolvedChildId = childIndexMap.get(assignment.childId) ?? assignment.childId
-
-    for (const activityId of assignment.activityIds) {
-      const ua: UserActivity = {
-        userActivityId: crypto.randomUUID(),
-        userId: carerId,
-        activityId,
-        childId: resolvedChildId,
-        createdAt: new Date().toISOString(),
-        isDeleted: false,
-      }
-      userActivities.push(ua)
-      assignedActivities.push(ua)
-    }
-  }
-
-  const result: BulkAssignChildrenResult = {
-    createdChildren,
-    assignedRelationships,
-    assignedActivities,
+  const result: BulkAssignChildrenResponseDto = {
+    createdChildren: createdChildren.map((c) => ({
+      id: c.childId,
+      carerId: c.carerId,
+      firstName: c.firstName,
+      lastName: c.lastName,
+      birthDate: c.birthDate ?? new Date().toISOString().slice(0, 10),
+      notes: c.notes,
+    })),
+    assignedRelationships: assignedRelationships.map((r) => ({
+      relationshipId: r.relationshipId,
+      carerId: r.carerId,
+      childId: r.childId,
+      isActive: true,
+    })),
     failed,
   }
 
