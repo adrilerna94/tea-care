@@ -94,9 +94,7 @@ function ChildRow({
       {/* Name + age */}
       <div className="min-w-0">
         <p className="text-sm font-medium text-slate-800 truncate">{child.fullName}</p>
-        {age !== null && (
-          <p className="text-xs text-slate-400">{age} años</p>
-        )}
+        {age !== null && <p className="text-xs text-slate-400">{age} años</p>}
       </div>
 
       {/* Badge column — always renders to prevent width shift */}
@@ -205,7 +203,9 @@ export function BulkAssignStepChildren({
                   </button>
                 </div>
 
-                <div className={isMobile ? 'flex flex-col gap-2' : 'grid grid-cols-2 gap-2'}>
+                <div
+                  className={isMobile ? 'flex flex-col gap-2' : 'grid grid-cols-2 gap-2'}
+                >
                   <div className="flex flex-col gap-1">
                     <label className="text-[11px] font-medium text-slate-500">
                       Nombre <span className="text-red-400">*</span>
@@ -242,7 +242,9 @@ export function BulkAssignStepChildren({
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-[11px] font-medium text-slate-500">Notas</label>
+                    <label className="text-[11px] font-medium text-slate-500">
+                      Notas
+                    </label>
                     <input
                       type="text"
                       value={draft.notes}

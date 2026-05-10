@@ -27,7 +27,13 @@ interface BulkAssignActivitiesDrawerProps {
 }
 
 function freshDraft(): NewChildDraft {
-  return { id: crypto.randomUUID(), firstName: '', lastName: '', birthDate: '', notes: '' }
+  return {
+    id: crypto.randomUUID(),
+    firstName: '',
+    lastName: '',
+    birthDate: '',
+    notes: '',
+  }
 }
 
 function buildAllChildren(
@@ -70,9 +76,11 @@ export function BulkAssignActivitiesDrawer({
 
   useEffect(() => {
     if (!open) return
-    getCarerChildrenAction(carerId).then(setExistingChildren).catch(() => {
-      setExistingChildren([])
-    })
+    getCarerChildrenAction(carerId)
+      .then(setExistingChildren)
+      .catch(() => {
+        setExistingChildren([])
+      })
     getCarerActivitiesAction(carerId)
       .then((existing) => {
         const map: Record<string, string[]> = {}
@@ -168,13 +176,23 @@ export function BulkAssignActivitiesDrawer({
         })
 
         if (assignments.length > 0) {
-          const activitiesResult = await bulkAssignActivitiesToChildrenAction({ assignments })
-          const failedResults = activitiesResult.results.filter((r) => r.status === 'failed')
+          const activitiesResult = await bulkAssignActivitiesToChildrenAction({
+            assignments,
+          })
+          const failedResults = activitiesResult.results.filter(
+            (r) => r.status === 'failed',
+          )
           failedResults.forEach((r) => {
             if (r.errorCode === 'USER_ACTIVITY_ALREADY_ASSIGNED_BY_OTHER') {
-              toastWarning('Actividad ya asignada', 'Una actividad ya fue asignada por terapeuta/admin.')
+              toastWarning(
+                'Actividad ya asignada',
+                'Una actividad ya fue asignada por terapeuta/admin.',
+              )
             } else if (r.errorCode === 'CARER_CHILD_RELATIONSHIP_NOT_FOUND') {
-              toastWarning('Relación no encontrada', 'Crea primero la relación con este child.')
+              toastWarning(
+                'Relación no encontrada',
+                'Crea primero la relación con este child.',
+              )
             }
           })
         }
@@ -237,8 +255,8 @@ export function BulkAssignActivitiesDrawer({
         ? 'Guardando...'
         : 'Confirmar y guardar'
       : currentStep === 2
-      ? 'Ver resumen'
-      : 'Continuar'
+        ? 'Ver resumen'
+        : 'Continuar'
 
   const stepContent: Record<BulkAssignActivitiesStep, React.ReactNode> = {
     1: (
@@ -368,7 +386,10 @@ export function BulkAssignActivitiesDrawer({
               </button>
               <button
                 type="button"
-                style={{ background: currentStep === 3 ? '#7c3aed' : '#12172B', color: '#fff' }}
+                style={{
+                  background: currentStep === 3 ? '#7c3aed' : '#12172B',
+                  color: '#fff',
+                }}
                 className="rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-35"
                 disabled={!canContinue() || isPending}
                 onClick={handleNext}

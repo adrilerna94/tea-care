@@ -1,5 +1,7 @@
 import type { TherapistCarerRelationship } from '@/types/api'
 
+// mock api AND DATA
+
 const ADMIN_UUID = 'admin-001'
 const THERAPIST_UUID_001 = 'therapist-001'
 const THERAPIST_UUID_003 = 'therapist-003'
