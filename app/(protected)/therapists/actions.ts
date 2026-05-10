@@ -16,8 +16,8 @@ export async function toggleFavoriteAction(therapistId: string): Promise<void> {
   const store = await cookies()
   store.set(FAVORITES_COOKIE_KEY, JSON.stringify(next), {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    secure: process.env.VERCEL_ENV === 'production',
+    sameSite: 'none',
     path: '/',
     maxAge: FAVORITES_COOKIE_MAX_AGE,
   })

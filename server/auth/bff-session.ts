@@ -21,7 +21,7 @@ const MAX_AGE_SEC = 60 * 60 * 24 // 24h, alineado con sesión típica
 function getSecret(): string {
   const s = process.env.BFF_SESSION_SECRET
   if (s) return s
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.VERCEL_ENV === 'development') {
     return '__dev_only_bff_session_change_me__'
   }
   throw new Error('BFF_SESSION_SECRET is required in production')
@@ -71,7 +71,7 @@ export async function setBffSessionCookie(
   const value = encodeBffSession(payload)
   store.set(BFF_SESSION_COOKIE, value, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: process.env.VERCEL_ENV === 'production',
     sameSite: 'none',
     path: '/',
     maxAge: MAX_AGE_SEC,
