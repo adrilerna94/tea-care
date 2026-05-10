@@ -100,6 +100,16 @@ export interface CarerActivity {
   assignedAt: string
   activityCreatedAt: string
   activityUpdatedAt: string | null
+
+  childId: string | null
+  childFirstName: string | null
+  childLastName: string | null
+  childFullName: string | null
+
+  createdBy: string | null
+  createdByUsername: string | null
+  createdByRole: 'therapist' | 'carer' | 'admin' | null
+  createdByFullName: string | null
 }
 export interface ActivityFilters {
   search: string
