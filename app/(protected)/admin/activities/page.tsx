@@ -1,8 +1,20 @@
-export default function AdminActivitiesPage() {
+import { getActivities, getAdminActivities } from './data'
+import { getCategories } from '@/app/(protected)/admin/categories/data'
+import AdminActivitiesView from './components/admin-activities-view'
+
+export default async function ActivitiesPage() {
+  const [adminActivities, activities, categories] = await Promise.all([
+    getAdminActivities(),
+    getActivities(),
+    getCategories(),
+  ])
   return (
-    <div className="px-6 py-10">
-      <h1 className="text-2xl font-bold">Actividades (Admin)</h1>
-      <p className="mt-2 text-slate-600">Ruta protegida admin.</p>
-    </div>
+    <section className="p-6">
+      <AdminActivitiesView
+        adminActivities={adminActivities}
+        activities={activities}
+        categoryOptions={categories}
+      />
+    </section>
   )
 }

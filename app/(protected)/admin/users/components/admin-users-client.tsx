@@ -2,10 +2,8 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/components/ui/button'
-import type { User } from '../types'
+import type { User, RoleFilterOption } from '../types'
 import { useMediaQuery } from '@/hooks/use-media-query'
 import UsersHeader from './users-header'
 import UsersAdminSection from './users-admin-section'
@@ -21,9 +19,13 @@ type Sheet = 'closed' | 'create' | 'edit'
 
 type AdminUsersClientProps = {
   initialUsers: User[]
+  roleOptions: RoleFilterOption[]
 }
 
-export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps) {
+export default function AdminUsersClient({
+  initialUsers,
+  roleOptions,
+}: AdminUsersClientProps) {
   const router = useRouter()
   const [sheet, setSheet] = useState<Sheet>('closed')
   const [editUser, setEditUser] = useState<User | null>(null)
@@ -133,12 +135,14 @@ export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps
 
   return (
     <>
-      <UsersHeader onCreateUser={openCreate} />
+      <UsersHeader onCreateUser={openCreate} overlayOpen={overlayOpen} />
       <div className="mt-6 min-w-0 max-w-full">
         <UsersAdminSection
           initialUsers={initialUsers}
+          roleOptions={roleOptions}
           onEditUser={handleEditUser}
           onDeleteUser={handleDeleteRequest}
+          onCreateUser={openCreate}
         />
       </div>
 
@@ -174,18 +178,6 @@ export default function AdminUsersClient({ initialUsers }: AdminUsersClientProps
         loading={deleteLoading}
         error={deleteError}
       />
-
-      <button
-        type="button"
-        aria-label="Crear usuario"
-        onClick={openCreate}
-        className={cn(
-          'fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-30 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-slate-800 bg-slate-900 text-white shadow-lg transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300 focus-visible:ring-offset-2 md:hidden',
-          overlayOpen && 'pointer-events-none scale-90 opacity-0',
-        )}
-      >
-        <Plus className="h-7 w-7" strokeWidth={2.2} aria-hidden />
-      </button>
     </>
   )
 }

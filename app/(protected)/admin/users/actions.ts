@@ -20,7 +20,6 @@ function trimOpt(s: string | undefined) {
   return t ? t : undefined
 }
 
-/** Cuerpo JSON camelCase para `POST /user/createUser`. */
 function toCreateUserBody(data: CreateUserFormValues) {
   const body: Record<string, unknown> = {
     email: data.email.trim(),
@@ -29,6 +28,7 @@ function toCreateUserBody(data: CreateUserFormValues) {
     role: FORM_ROLE_TO_API_NAME[data.role],
     firstName: data.firstName.trim(),
     lastName: data.lastName.trim(),
+    isActive: data.isActive ?? true,
   }
 
   const phone = trimOpt(data.phone)
@@ -47,6 +47,12 @@ function toCreateUserBody(data: CreateUserFormValues) {
   return body
 }
 
+function toUpdateUserBody(data: CreateUserFormValues) {
+  const body = toCreateUserBody(data)
+  if (!data.password) delete body.password
+  return body
+}
+
 /** Detalle para edición (usa `getUserById` en servidor; no expone `data.ts` al cliente). */
 export async function loadUserForEdit(id: string): Promise<User | null> {
   return getUserById(id)
@@ -59,7 +65,7 @@ export async function loadUserForEdit(id: string): Promise<User | null> {
 export async function createUser(data: CreateUserFormValues): Promise<ActionResult> {
   let res: Response
   try {
-    res = await apiFetch('/user/createUser', {
+    res = await apiFetch('/user', {
       method: 'POST',
       body: JSON.stringify(toCreateUserBody(data)),
       redirectOnForbidden: true,
@@ -77,24 +83,16 @@ export async function createUser(data: CreateUserFormValues): Promise<ActionResu
   return { success: false, ...mapBackendError(body) }
 }
 
-/**
- * `PUT /user/updateUser?id={id}` — alineado con `UpdateUser(Guid id, UpdateUserRequest)`.
- * Cuerpo: mismo shape que alta (`toCreateUserBody`); el API exige contraseña no vacía.
- *
- * Si tu controlador usa `updateUser/{id}` en lugar de query, cambia `UPDATE_USER_PATH`.
- */
-const UPDATE_USER_PATH = '/user/updateUser'
-
 export async function updateUser(
   userId: string,
   data: CreateUserFormValues,
 ): Promise<ActionResult> {
-  const path = `${UPDATE_USER_PATH}?id=${encodeURIComponent(userId)}`
+  const path = `/user/updateUser?id=${encodeURIComponent(userId)}`
   let res: Response
   try {
     res = await apiFetch(path, {
       method: 'PUT',
-      body: JSON.stringify(toCreateUserBody(data)),
+      body: JSON.stringify(toUpdateUserBody(data)),
       redirectOnForbidden: true,
     })
   } catch {

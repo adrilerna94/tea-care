@@ -18,6 +18,7 @@ export function getSidebarLinks(role: ApiRole): NavLink[] {
 
   if (role === 'admin') {
     return [
+      base[0],
       { id: 'admin-users', href: '/admin/users', label: 'Usuarios', icon: 'Users' },
       {
         id: 'admin-categories',
@@ -36,9 +37,18 @@ export function getSidebarLinks(role: ApiRole): NavLink[] {
   }
 
   if (role === 'carer') {
-    return [...base, { id: 'sos', href: '/sos', label: 'SOS', icon: 'AlertCircle' }]
+    return [
+      ...base,
+      { id: 'sos', href: '/sos', label: 'SOS', icon: 'AlertCircle' },
+      {
+        id: 'therapists',
+        href: '/therapists',
+        label: 'Terapeutas',
+        icon: 'HeartHandshake',
+      },
+    ]
   }
 
   // therapist: base links only
-  return base
+  return [...base, { id: 'carer', href: '/carers', label: 'Cuidadores', icon: 'Users' }]
 }

@@ -11,6 +11,7 @@ export function userToFormValues(user: User): CreateUserFormValues {
     email: user.email,
     userName: user.userName,
     password: '',
+    isActive: user.isActive,
     role: apiRoleNameToFormRole(user.role),
     firstName: ext?.firstName ?? '',
     lastName: ext?.lastName ?? '',

@@ -1,6 +1,6 @@
 'use client'
 
-import { formFieldControlClass } from '@/components/ui/form-field-classes'
+import { SearchBar } from '@/components/ui/search-bar'
 import {
   FormSelect,
   FormSelectContent,
@@ -8,14 +8,15 @@ import {
   FormSelectTrigger,
   FormSelectValue,
 } from '@/components/ui/select'
-import type { UserRoleFilter, UserStatusFilter } from '../types'
+import type { RoleFilterOption, UserStatusFilter } from '../types'
 
 type UsersFiltersProps = {
   search: string
-  role: UserRoleFilter
+  role: string
   status: UserStatusFilter
+  roleOptions: RoleFilterOption[]
   onSearchChange: (value: string) => void
-  onRoleChange: (value: UserRoleFilter) => void
+  onRoleChange: (value: string) => void
   onStatusChange: (value: UserStatusFilter) => void
 }
 
@@ -23,6 +24,7 @@ export default function UsersFilters({
   search,
   role,
   status,
+  roleOptions,
   onSearchChange,
   onRoleChange,
   onStatusChange,
@@ -30,28 +32,24 @@ export default function UsersFilters({
   return (
     <div className="mb-6 min-w-0 max-w-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex min-w-0 flex-col gap-3">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+        <SearchBar
+          searchQuery={search}
+          onSearchChange={onSearchChange}
           placeholder="Buscar usuarios..."
-          className={formFieldControlClass}
         />
 
         <div className="grid min-w-0 grid-cols-2 gap-3">
           <div className="relative min-w-0 max-w-full">
-            <FormSelect
-              value={role}
-              onValueChange={(v) => onRoleChange(v as UserRoleFilter)}
-            >
+            <FormSelect value={role} onValueChange={onRoleChange}>
               <FormSelectTrigger aria-label="Filtrar por rol">
                 <FormSelectValue />
               </FormSelectTrigger>
               <FormSelectContent>
-                <FormSelectItem value="all">Todos los roles</FormSelectItem>
-                <FormSelectItem value="admin">Admin</FormSelectItem>
-                <FormSelectItem value="therapist">Terapeuta</FormSelectItem>
-                <FormSelectItem value="caregiver">Cuidador</FormSelectItem>
+                {roleOptions.map(({ value, label }) => (
+                  <FormSelectItem key={value} value={value}>
+                    {label}
+                  </FormSelectItem>
+                ))}
               </FormSelectContent>
             </FormSelect>
           </div>

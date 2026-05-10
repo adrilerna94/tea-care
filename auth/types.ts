@@ -10,7 +10,7 @@ export type NavLinkIcon =
   | 'Shield'
   | 'FileText'
   | 'AlertCircle'
-
+  | 'HeartHandshake'
 export type NavLink = {
   id: string
   href: string
@@ -70,3 +70,6 @@ export type ActionFailure = {
   fieldErrors?: FieldError[]
 }
 export type ActionResult = ActionSuccess | ActionFailure
+
+export type ActionDataSuccess<T> = { success: true; data: T }
+export type ActionDataResult<T> = ActionDataSuccess<T> | ActionFailure

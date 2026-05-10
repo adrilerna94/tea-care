@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import type { ZodType } from 'zod'
 import { useAppForm } from '@/hooks/use-form'
 import { Button } from '@/components/ui/button'
@@ -21,6 +22,7 @@ import {
   type CreateUserFormValues,
 } from '../schemas/create-user-schema'
 import { checkCreateUserEmailAvailable, createUser, updateUser } from '../actions'
+import { ToggleSwitch } from '@/components/ui/toggle-switch'
 
 const EMAIL_SYNTAX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const EMAIL_CHECK_DEBOUNCE_MS = 400
@@ -29,6 +31,7 @@ export const emptyUserFormValues: CreateUserFormValues = {
   email: '',
   userName: '',
   password: '',
+  isActive: true,
   role: 'caregiver',
   firstName: '',
   lastName: '',
@@ -83,6 +86,9 @@ function UserAdminFormBody({
   } = useAppForm(schema, defaultValues)
 
   const roleValue = watch('role')
+  const isActiveValue = watch('isActive')
+  const [showCurrentPwd, setShowCurrentPwd] = useState(false)
+  const [showNewPwd, setShowNewPwd] = useState(false)
 
   const emailValue = watch('email')
   const [emailTakenMessage, setEmailTakenMessage] = useState<string | null>(null)
@@ -112,6 +118,11 @@ function UserAdminFormBody({
   const emailField = register('email')
 
   const onSubmit = handleSubmit(async (data) => {
+    if (mode === 'create' && !data.password) {
+      setError('password', { message: 'La contraseña es obligatoria' })
+      return
+    }
+
     if (emailTakenMessage) {
       setError('email', { message: emailTakenMessage })
       return
@@ -169,6 +180,15 @@ function UserAdminFormBody({
         >
           {errors.root.message}
         </div>
+      )}
+
+      {isEdit && (
+        <ToggleSwitch
+          id={`${formId}-isActive`}
+          label={(isActiveValue ?? true) ? 'Usuario activo' : 'Usuario inactivo'}
+          checked={isActiveValue ?? true}
+          onChange={(val) => setValue('isActive', val, { shouldDirty: true })}
+        />
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -234,21 +254,54 @@ function UserAdminFormBody({
           />
           {errors.userName && <p className={errorClass}>{errors.userName.message}</p>}
         </div>
+        {isEdit && (
+          <div>
+            <label htmlFor={`${formId}-currentPassword`} className={labelClass}>
+              Contraseña actual
+            </label>
+            <div className="relative">
+              <input
+                id={`${formId}-currentPassword`}
+                type={showCurrentPwd ? 'text' : 'password'}
+                defaultValue="••••••••"
+                readOnly
+                className={inputClass}
+                aria-label="Contraseña actual (solo lectura)"
+              />
+              <button
+                type="button"
+                tabIndex={-1}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
+                onClick={() => setShowCurrentPwd((v) => !v)}
+                aria-label={showCurrentPwd ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              ></button>
+            </div>
+          </div>
+        )}
         <div>
           <label htmlFor={`${formId}-password`} className={labelClass}>
             {isEdit ? 'Nueva contraseña' : 'Contraseña'}
           </label>
-          <input
-            id={`${formId}-password`}
-            type="password"
-            autoComplete="new-password"
-            placeholder={
-              isEdit ? 'Mínimo 8 caracteres; el servidor la actualizará' : undefined
-            }
-            className={inputClass}
-            aria-invalid={Boolean(errors.password)}
-            {...register('password')}
-          />
+          <div className="relative">
+            <input
+              id={`${formId}-password`}
+              type={showNewPwd ? 'text' : 'password'}
+              autoComplete="new-password"
+              placeholder={isEdit ? 'Mínimo 8 caracteres' : undefined}
+              className={inputClass}
+              aria-invalid={Boolean(errors.password)}
+              {...register('password')}
+            />
+            <button
+              type="button"
+              tabIndex={-1}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500"
+              onClick={() => setShowNewPwd((v) => !v)}
+              aria-label={showNewPwd ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            >
+              {showNewPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
           {errors.password && <p className={errorClass}>{errors.password.message}</p>}
         </div>
 

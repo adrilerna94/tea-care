@@ -47,11 +47,13 @@ This project uses:
 Lint configuration lives in:
 
 eslint.config.mjs
+
 # Prettier and ESLint Configuration Guide
 
 ## Prettier Configuration
 
 Prettier settings are stored in:
+
 - `.prettierrc`
 
 ## After Cloning the Project
@@ -66,20 +68,22 @@ This will install ESLint, Prettier, and all required dependencies.
 
 ## Available Scripts
 
-| Script | What it does |
-|---------|--------------|
-| `npm run lint` | Runs ESLint. Fails on any error or warning (`--max-warnings=0`). |
-| `npm run lint:fix` | Auto-fixes all fixable lint issues. |
-| `npm run format` | Formats the entire project with Prettier. |
-| `npm run format:check` | Checks formatting without writing files (CI-friendly). |
+| Script                 | What it does                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| `npm run lint`         | Runs ESLint. Fails on any error or warning (`--max-warnings=0`). |
+| `npm run lint:fix`     | Auto-fixes all fixable lint issues.                              |
+| `npm run format`       | Formats the entire project with Prettier.                        |
+| `npm run format:check` | Checks formatting without writing files (CI-friendly).           |
 
 ## Editor Setup (Cursor / VSCode)
 
 To enable real-time linting and auto-format on save, install these extensions:
+
 - **ESLint** — [dbaeumer.vscode-eslint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 - **Prettier - Code formatter** — [esbenp.prettier-vscode](https://marketplace.visualstudio.com/items?itemName=esbenp.prettierode)
 
 This repository includes workspace settings in `.vscode/settings.json`, which enable:
+
 - Format on save
 - ESLint auto-fix on save
 - Live lint errors while typing
