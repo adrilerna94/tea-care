@@ -1,10 +1,13 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
-import type { CarerActivity } from '../../../_shared/types'
-import { computeActivityStats } from '../../../_shared/utils'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import type { CarerActivity, GroupedCarerActivity } from '../../../_shared/types'
+import { computeActivityStats, groupCarerActivities } from '../../../_shared/utils'
 import { useActivityFilters } from '../hooks/use-activity-filters'
 import { useFavoriteToggle } from '../hooks/use-favorite-toggle'
+import { deleteActivityAssignmentAction } from '../actions'
+import { toastSuccess, toastError } from '@/lib/toast-adapters'
 import { CarerToolbar } from './carer-toolbar'
 import { CarerStatCards } from './carer-stat-cards'
 import { CarerTable } from './carer-table'
@@ -12,12 +15,20 @@ import { CarerGrid } from './carer-grid'
 import { CarerDetailPanel } from './carer-detail-panel'
 import { CarerFilterModal } from './carer-filter-modal'
 import { CarerRegisterModal } from './carer-register-modal'
+import { BulkAssignActivitiesDialog } from './bulk-assign/bulk-assign-activities-dialog'
+import { BulkAssignActivitiesDrawer } from './bulk-assign/bulk-assign-activities-drawer'
+import { CarerAssignFabButton } from './carer-assign-fab-button'
 
 export interface CarerActivitiesClientProps {
   initialActivities: CarerActivity[]
+  carerId: string
 }
 
-export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClientProps) {
+export function CarerActivitiesClient({
+  initialActivities,
+  carerId,
+}: CarerActivitiesClientProps) {
+  const router = useRouter()
   const { optimisticActivities, toggleFavorite } = useFavoriteToggle(initialActivities)
   const {
     filters,
@@ -30,30 +41,67 @@ export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClie
   } = useActivityFilters(optimisticActivities)
 
   const stats = useMemo(() => computeActivityStats(filtered), [filtered])
+  const grouped = useMemo(() => {
+    const result = groupCarerActivities(filtered)
+    console.log('grouped[0]', JSON.stringify(result[0]?.children, null, 2))
+    return result
+  }, [filtered])
 
-  const [selectedActivity, setSelectedActivity] = useState<CarerActivity | null>(null)
-  const [registerTarget, setRegisterTarget] = useState<CarerActivity | null>(null)
+  const [selectedActivity, setSelectedActivity] = useState<GroupedCarerActivity | null>(
+    null,
+  )
+  const [registerTarget, setRegisterTarget] = useState<GroupedCarerActivity | null>(null)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
+  const [assignOpen, setAssignOpen] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(false)
 
-  const handleSelect = useCallback((a: CarerActivity) => setSelectedActivity(a), [])
-  const handleCloseDetail = useCallback(() => setSelectedActivity(null), [])
-  const handleRegisterFromList = useCallback(
-    (a: CarerActivity) => setRegisterTarget(a),
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    setIsDesktop(mq.matches)
+    const h = (e: MediaQueryListEvent) => setIsDesktop(e.matches)
+    mq.addEventListener('change', h)
+    return () => mq.removeEventListener('change', h)
+  }, [])
+
+  const handleSelect = useCallback(
+    (a: GroupedCarerActivity) => setSelectedActivity(a),
     [],
   )
-  const handleRegisterFromDetail = useCallback((a: CarerActivity) => {
+  const handleCloseDetail = useCallback(() => setSelectedActivity(null), [])
+  const handleRegisterFromList = useCallback(
+    (a: GroupedCarerActivity) => setRegisterTarget(a),
+    [],
+  )
+  const handleRegisterFromDetail = useCallback((a: GroupedCarerActivity) => {
     setSelectedActivity(null)
     setRegisterTarget(a)
   }, [])
   const handleRegisterFromToolbar = useCallback(() => {
-    if (filtered.length > 0) setRegisterTarget(filtered[0])
-  }, [filtered])
+    if (grouped.length > 0) setRegisterTarget(grouped[0])
+  }, [grouped])
   const handleCloseRegister = useCallback(() => setRegisterTarget(null), [])
   const handleOpenFilters = useCallback(() => setIsFilterOpen(true), [])
   const handleCloseFilters = useCallback(() => setIsFilterOpen(false), [])
   const handleToggleFav = useCallback(
     (id: string, current: boolean) => toggleFavorite(id, current),
     [toggleFavorite],
+  )
+
+  const handleDeleteActivityAssignment = useCallback(
+    async (userActivityId: string) => {
+      try {
+        await deleteActivityAssignmentAction(carerId, userActivityId)
+        toastSuccess(
+          'Asignación eliminada',
+          'La actividad ha sido desasignada del child.',
+        )
+        router.refresh()
+        setSelectedActivity(null)
+      } catch {
+        toastError('Error al eliminar', 'No se pudo eliminar la asignación.')
+      }
+    },
+    [carerId, router],
   )
 
   return (
@@ -66,12 +114,13 @@ export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClie
         activeFilterCount={activeFilterCount}
         onOpenFilters={handleOpenFilters}
         onRegister={handleRegisterFromToolbar}
+        onOpenAssign={() => setAssignOpen(true)}
       />
 
       <CarerStatCards stats={stats} />
 
       <CarerTable
-        activities={filtered}
+        activities={grouped}
         onSelect={handleSelect}
         onRegister={handleRegisterFromList}
         onToggleFav={handleToggleFav}
@@ -79,7 +128,7 @@ export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClie
       />
 
       <CarerGrid
-        activities={filtered}
+        activities={grouped}
         onSelect={handleSelect}
         onRegister={handleRegisterFromList}
         onToggleFav={handleToggleFav}
@@ -91,6 +140,7 @@ export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClie
         isOpen={selectedActivity !== null}
         onClose={handleCloseDetail}
         onRegister={handleRegisterFromDetail}
+        onDeleteActivityAssignment={handleDeleteActivityAssignment}
       />
 
       <CarerFilterModal
@@ -106,6 +156,28 @@ export function CarerActivitiesClient({ initialActivities }: CarerActivitiesClie
         isOpen={registerTarget !== null}
         onClose={handleCloseRegister}
       />
+
+      <div className="hidden md:block">
+        <BulkAssignActivitiesDialog
+          open={assignOpen && isDesktop}
+          onClose={() => setAssignOpen(false)}
+          carerId={carerId}
+          activities={optimisticActivities}
+          onSuccess={() => setAssignOpen(false)}
+        />
+      </div>
+
+      <div className="block md:hidden">
+        <BulkAssignActivitiesDrawer
+          open={assignOpen && !isDesktop}
+          onClose={() => setAssignOpen(false)}
+          carerId={carerId}
+          activities={optimisticActivities}
+          onSuccess={() => setAssignOpen(false)}
+        />
+      </div>
+
+      <CarerAssignFabButton onOpenDrawer={() => setAssignOpen(true)} />
     </div>
   )
 }
