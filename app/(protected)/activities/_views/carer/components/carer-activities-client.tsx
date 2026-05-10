@@ -22,11 +22,13 @@ import { CarerAssignFabButton } from './carer-assign-fab-button'
 export interface CarerActivitiesClientProps {
   initialActivities: CarerActivity[]
   carerId: string
+  currentUserName: string
 }
 
 export function CarerActivitiesClient({
   initialActivities,
   carerId,
+  currentUserName,
 }: CarerActivitiesClientProps) {
   const router = useRouter()
   const { optimisticActivities, toggleFavorite } = useFavoriteToggle(initialActivities)
@@ -41,11 +43,7 @@ export function CarerActivitiesClient({
   } = useActivityFilters(optimisticActivities)
 
   const stats = useMemo(() => computeActivityStats(filtered), [filtered])
-  const grouped = useMemo(() => {
-    const result = groupCarerActivities(filtered)
-    console.log('grouped[0]', JSON.stringify(result[0]?.children, null, 2))
-    return result
-  }, [filtered])
+  const grouped = useMemo(() => groupCarerActivities(filtered), [filtered])
 
   const [selectedActivity, setSelectedActivity] = useState<GroupedCarerActivity | null>(
     null,
@@ -90,18 +88,23 @@ export function CarerActivitiesClient({
   const handleDeleteActivityAssignment = useCallback(
     async (userActivityId: string) => {
       try {
-        await deleteActivityAssignmentAction(carerId, userActivityId)
+        await deleteActivityAssignmentAction(userActivityId)
         toastSuccess(
           'Asignación eliminada',
           'La actividad ha sido desasignada del child.',
         )
         router.refresh()
         setSelectedActivity(null)
-      } catch {
-        toastError('Error al eliminar', 'No se pudo eliminar la asignación.')
+      } catch (err) {
+        const code = (err as Error & { code?: string }).code
+        if (code === 'UNAUTHORIZED_TO_DELETE_USER_ACTIVITY') {
+          toastError('Sin permiso', 'Solo puedes eliminar asignaciones que tú mismo creaste.')
+        } else {
+          toastError('Error al eliminar', 'No se pudo eliminar la asignación.')
+        }
       }
     },
-    [carerId, router],
+    [router],
   )
 
   return (
@@ -141,6 +144,7 @@ export function CarerActivitiesClient({
         onClose={handleCloseDetail}
         onRegister={handleRegisterFromDetail}
         onDeleteActivityAssignment={handleDeleteActivityAssignment}
+        currentUserName={currentUserName}
       />
 
       <CarerFilterModal
