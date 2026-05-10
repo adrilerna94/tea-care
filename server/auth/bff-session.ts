@@ -72,7 +72,7 @@ export async function setBffSessionCookie(
   store.set(BFF_SESSION_COOKIE, value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
+    sameSite: 'none',
     path: '/',
     maxAge: MAX_AGE_SEC,
   })
