@@ -6,6 +6,7 @@ import {
   getTherapistCarersWithChildren,
 } from './_views/therapist/data'
 import { getCarerActivities } from './data'
+import { redirect } from 'next/navigation'
 
 const MOCK_SESSION = {
   userActivityId: 'ua-001',
@@ -17,9 +18,16 @@ export default async function ActivitiesPage() {
   const session = await getSession()
   const role = session?.role
 
+  if (!session) redirect('/access-denied')
+
   if (role === 'carer') {
     const activities = await getCarerActivities(MOCK_SESSION.carerId)
-    return <CarerActivitiesClient initialActivities={activities} />
+    return (
+      <CarerActivitiesClient
+        initialActivities={activities}
+        carerId={MOCK_SESSION.carerId}
+      />
+    )
   }
 
   if (role === 'therapist') {
