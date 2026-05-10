@@ -184,6 +184,7 @@ export function groupCarerActivities(
       lastLogDate:        act.lastLogDate,
       lastNotes:          act.lastNotes,
       isFavorite:         act.isFavorite,
+      createdByUsername:  act.createdByUsername ?? null,
     }
 
     if (!existing) {
