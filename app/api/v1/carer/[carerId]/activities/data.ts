@@ -1,1 +1,1 @@
-export { carerActivitiesView } from '@/app/api/v1/user-activities/data'
+export { carerActivitiesView, getCarerActivitiesView } from '@/app/api/v1/user-activities/data'
