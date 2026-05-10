@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation'
 import type { LoginFormValues, RegisterFormValues } from '@/schema'
 import type { FieldError } from '@/hooks/use-form'
-import type { AuthLoginResponse } from '@/auth/types'
+import type { AuthLoginResponse, AuthRole } from '@/auth/types'
 import { mapBackendError } from '@/auth/backend-errors'
 import { forwardSetCookiesFromResponse } from '@/server/bff/forward-set-cookie'
 import { BFF_API } from '@/server/bff/api-paths'
@@ -34,12 +34,20 @@ async function fetchAndForwardCsrf(): Promise<void> {
   }
 }
 
+function redirectByRole(role: AuthRole | undefined): never {
+  if (role === 'carer') redirect('/sos')
+  if (role === 'therapist') redirect('/carers')
+  if (role === 'admin') redirect('/admin/users')
+  redirect('/access-denied')
+}
+
 /**
- * Tras 200 de login/register: reenvía cookies del API, sesión BFF, GET csrf-token (204 + Set-Cookie)
- * y redirige. Centraliza el flujo para que register y login se comporten igual.
- * `redirect()` interrumpe la ejecución (throw interno).
+ * Tras 200 de login/register: reenvía cookies del API, sesión BFF, GET csrf-token (204 + Set-Cookie).
+ * Devuelve los datos de auth para que el llamador decida la redirección por rol.
  */
-async function completeSignInAfterUpstreamAuth(authRes: Response): Promise<void> {
+async function completeSignInAfterUpstreamAuth(
+  authRes: Response,
+): Promise<AuthLoginResponse> {
   await forwardSetCookiesFromResponse(authRes)
 
   const authData: AuthLoginResponse = await authRes.json().catch(() => ({}))
@@ -49,7 +57,7 @@ async function completeSignInAfterUpstreamAuth(authRes: Response): Promise<void>
 
   await fetchAndForwardCsrf()
 
-  redirect('/dashboard')
+  return authData
 }
 
 export async function loginAction(data: LoginFormValues): Promise<ActionResult> {
@@ -71,8 +79,8 @@ export async function loginAction(data: LoginFormValues): Promise<ActionResult> 
     return { success: false, ...mapBackendError(body, true) }
   }
 
-  await completeSignInAfterUpstreamAuth(authRes)
-  return { success: true }
+  const authData = await completeSignInAfterUpstreamAuth(authRes)
+  redirectByRole(authData?.role)
 }
 
 function toRegisterDto(data: RegisterFormValues) {
@@ -111,8 +119,8 @@ export async function registerAction(data: RegisterFormValues): Promise<ActionRe
     return { success: false, ...mapBackendError(body) }
   }
 
-  await completeSignInAfterUpstreamAuth(authRes)
-  return { success: true }
+  const authData = await completeSignInAfterUpstreamAuth(authRes)
+  redirectByRole(authData?.role)
 }
 
 export async function logoutAction(): Promise<void> {

@@ -5,8 +5,16 @@ import LoginForm from './components/login-form'
 
 export default async function LoginPage() {
   const session = await getSession()
-  if (session) {
-    redirect('/dashboard')
+  const role = session?.role
+  if (role === 'carer') {
+    redirect('/sos')
+  }
+  if (role === 'therapist') {
+    redirect('/carers')
+  }
+
+  if (role === 'admin') {
+    redirect('/admin/users')
   }
 
   return (
