@@ -102,8 +102,9 @@ export function TherapistActivitiesClient({
   const bulkSelection = useBulkActivitySelection()
   const [bulkAssignOpen, setBulkAssignOpen] = useState(false)
   const [bulkAssignInitialStep, setBulkAssignInitialStep] = useState<1 | 2>(1)
-  const [bulkAssignPreselected, setBulkAssignPreselected] =
-    useState<Set<string>>(new Set())
+  const [bulkAssignPreselected, setBulkAssignPreselected] = useState<Set<string>>(
+    new Set(),
+  )
 
   const isAllSelected =
     bulkSelection.selectedCount > 0 && bulkSelection.selectedCount === filtered.length

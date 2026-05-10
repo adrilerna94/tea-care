@@ -20,7 +20,12 @@ const COLUMNS = [
   'Acciones',
 ]
 
-export function CarersTable({ carers, childrenMap, onSelect, onRemove }: CarersTableProps) {
+export function CarersTable({
+  carers,
+  childrenMap,
+  onSelect,
+  onRemove,
+}: CarersTableProps) {
   return (
     <div className="rounded-xl border border-[--border] overflow-hidden bg-[--bg-white]">
       <table className="w-full text-sm">

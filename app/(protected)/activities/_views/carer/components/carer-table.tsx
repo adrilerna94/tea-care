@@ -1,13 +1,13 @@
 'use client'
 
 import { cn } from '@/components/ui/button'
-import type { CarerActivity } from '../../../_shared/types'
+import type { GroupedCarerActivity } from '../../../_shared/types'
 import { CarerRow } from './carer-row'
 
 export interface CarerTableProps {
-  activities: CarerActivity[]
-  onSelect: (a: CarerActivity) => void
-  onRegister: (a: CarerActivity) => void
+  activities: GroupedCarerActivity[]
+  onSelect: (a: GroupedCarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
   onToggleFav: (id: string, current: boolean) => void
   className?: string
 }
@@ -18,7 +18,8 @@ const COLUMNS: { key: string; label: string; width?: string }[] = [
   { key: 'therapist', label: 'Terapeuta', width: '14%' },
   { key: 'specialty', label: 'Especialidad', width: '12%' },
   { key: 'status', label: 'Estado', width: '10%' },
-  { key: 'progress', label: 'Progreso', width: '12%' },
+  { key: 'child', label: 'Children', width: '10%' },
+  { key: 'progress', label: 'Progreso', width: '10%' },
   { key: 'lastLog', label: 'Último registro', width: '10%' },
   { key: 'fav', label: '★', width: '5%' },
   { key: 'actions', label: 'Acciones', width: '5%' },
@@ -73,7 +74,7 @@ export function CarerTable({
             ) : (
               activities.map((activity) => (
                 <CarerRow
-                  key={activity.userActivityId}
+                  key={activity.activityId}
                   activity={activity}
                   onSelect={onSelect}
                   onRegister={onRegister}

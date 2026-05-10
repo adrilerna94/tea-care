@@ -3,6 +3,8 @@ import type {
   ActivityStats,
   ActivityStatus,
   CarerActivity,
+  GroupedCarerActivity,
+  GroupedChild,
 } from './types'
 
 type StatusKey = Exclude<ActivityStatus, null> | 'null'
@@ -161,3 +163,77 @@ export const SPECIALTY_OPTIONS = [
   'Terapia Ocupacional',
   'Psicología',
 ] as const
+
+export function groupCarerActivities(
+  activities: CarerActivity[],
+): GroupedCarerActivity[] {
+  const map = new Map<string, GroupedCarerActivity>()
+
+  for (const act of activities) {
+    const existing = map.get(act.activityId)
+
+    const child: GroupedChild = {
+      userActivityId:     act.userActivityId,
+      childId:            act.childId ?? '',
+      childFirstName:     act.childFirstName ?? null,
+      childLastName:      act.childLastName  ?? null,
+      childFullName:      act.childFullName  ?? null,
+      currentStatus:      act.currentStatus,
+      progressPercentage: act.progressPercentage,
+      totalLogs:          act.totalLogs,
+      lastLogDate:        act.lastLogDate,
+      lastNotes:          act.lastNotes,
+      isFavorite:         act.isFavorite,
+      createdByUsername:  act.createdByUsername ?? null,
+    }
+
+    if (!existing) {
+      map.set(act.activityId, {
+        activityId:         act.activityId,
+        title:              act.title,
+        categoryId:         act.categoryId,
+        categoryName:       act.categoryName,
+        categoryImageUrl:   act.categoryImageUrl,
+        objective:          act.objective,
+        fullDescription:    act.fullDescription,
+        steps:              act.steps,
+        materials:          act.materials,
+        estimatedMinutes:   act.estimatedMinutes,
+        therapistId:        act.therapistId,
+        therapistFullName:  act.therapistFullName,
+        therapistEmail:     act.therapistEmail,
+        specialtyName:      act.specialtyName,
+        activityCreatedAt:  act.activityCreatedAt,
+        activityUpdatedAt:  act.activityUpdatedAt,
+        representativeRow:  act,
+        children:           act.childId ? [child] : [],
+        isFavorite:         act.isFavorite,
+        totalLogs:          act.totalLogs,
+        completedCount:     act.completedCount,
+        withHelpCount:      act.withHelpCount,
+        notCompletedCount:  act.notCompletedCount,
+        progressPercentage: act.progressPercentage,
+        currentStatus:      act.currentStatus,
+        lastLogDate:        act.lastLogDate,
+        lastNotes:          act.lastNotes,
+      })
+    } else {
+      if (act.childId) existing.children.push(child)
+      existing.totalLogs         += act.totalLogs
+      existing.completedCount    += act.completedCount
+      existing.withHelpCount     += act.withHelpCount
+      existing.notCompletedCount += act.notCompletedCount
+      existing.isFavorite = existing.isFavorite || act.isFavorite
+      existing.progressPercentage = existing.totalLogs === 0
+        ? 0
+        : Math.round((existing.completedCount * 100) / existing.totalLogs)
+      if (act.lastLogDate && (!existing.lastLogDate || act.lastLogDate > existing.lastLogDate)) {
+        existing.lastLogDate   = act.lastLogDate
+        existing.currentStatus = act.currentStatus
+        existing.lastNotes     = act.lastNotes
+      }
+    }
+  }
+
+  return Array.from(map.values())
+}

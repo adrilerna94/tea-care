@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
-import { ClipboardList, Clock, Mail, X } from 'lucide-react'
+import { Baby, Clock, Eye, Mail, Trash2, X } from 'lucide-react'
 import { cn } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { DrawerForm } from '@/components/ui/drawer-form'
 import { useMediaQuery } from '@/hooks/use-media-query'
-import type { CarerActivity } from '../../../_shared/types'
+import type { GroupedCarerActivity } from '../../../_shared/types'
+import { AssignedByBadge } from '../../../_shared/components/assigned-by-badge'
 import { ActivityAvatar } from '../../../_shared/components/activity-avatar'
 import { ActivityCategoryIcon } from '../../../_shared/components/activity-category-icon'
 import { ActivityStatusBadge } from '../../../_shared/components/activity-status-badge'
@@ -14,10 +15,12 @@ import { formatDate } from '../../../_shared/utils'
 import { CarerActivitiesChart } from './carer-activities-chart'
 
 export interface CarerDetailPanelProps {
-  activity: CarerActivity | null
+  activity: GroupedCarerActivity | null
   isOpen: boolean
   onClose: () => void
-  onRegister: (a: CarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
+  onDeleteActivityAssignment?: (userActivityId: string) => void
+  currentUserName?: string
 }
 
 const DESCRIPTION_PREVIEW_LIMIT = 150
@@ -27,6 +30,8 @@ export function CarerDetailPanel({
   isOpen,
   onClose,
   onRegister,
+  onDeleteActivityAssignment,
+  currentUserName,
 }: CarerDetailPanelProps) {
   const isDesktop = useMediaQuery('(min-width: 768px)')
 
@@ -40,6 +45,8 @@ export function CarerDetailPanel({
           onClose={onClose}
           onRegister={onRegister}
           showCloseButton
+          onDeleteActivityAssignment={onDeleteActivityAssignment}
+          currentUserName={currentUserName}
         />
       </DesktopSlideOver>
     )
@@ -53,6 +60,8 @@ export function CarerDetailPanel({
         onRegister={onRegister}
         showCloseButton={false}
         skipHeader
+        onDeleteActivityAssignment={onDeleteActivityAssignment}
+        currentUserName={currentUserName}
       />
     </DrawerForm>
   )
@@ -108,11 +117,13 @@ function DesktopSlideOver({
 }
 
 interface DetailContentProps {
-  activity: CarerActivity
+  activity: GroupedCarerActivity
   onClose: () => void
-  onRegister: (a: CarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
   showCloseButton: boolean
   skipHeader?: boolean
+  onDeleteActivityAssignment?: (userActivityId: string) => void
+  currentUserName?: string
 }
 
 function DetailContent({
@@ -121,6 +132,8 @@ function DetailContent({
   onRegister,
   showCloseButton,
   skipHeader,
+  onDeleteActivityAssignment,
+  currentUserName,
 }: DetailContentProps) {
   const [descriptionExpanded, setDescriptionExpanded] = useState(false)
   const description = activity.fullDescription ?? ''
@@ -129,6 +142,8 @@ function DetailContent({
     needsTruncate && !descriptionExpanded
       ? `${description.slice(0, DESCRIPTION_PREVIEW_LIMIT)}…`
       : description
+
+  const rep = activity.representativeRow
 
   return (
     <div className="flex h-full flex-col">
@@ -161,7 +176,7 @@ function DetailContent({
         )}
 
         <div className="flex flex-col gap-6 px-6 py-5">
-          <Section title="Progreso de Alejandro" subtitle="Registros realizados por ti">
+          <Section title="Progreso" subtitle="Registros realizados por ti">
             <div className="grid grid-cols-2 gap-3">
               <Stat label="Progreso" value={`${activity.progressPercentage}%`} />
               <Stat label="Total registros" value={activity.totalLogs} />
@@ -187,6 +202,74 @@ function DetailContent({
                 />
               </div>
             )}
+          </Section>
+
+          <Divider />
+
+          <Section
+            title="Children asociados"
+            subtitle={`${activity.children.length} child${activity.children.length !== 1 ? 'ren' : ''}`}
+          >
+            <div className="flex flex-col gap-2">
+              {activity.children.length === 0 && (
+                <p className="text-sm text-slate-500">Sin children asignados</p>
+              )}
+              {activity.children.map((child) => (
+                <div
+                  key={child.userActivityId}
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Baby className="h-4 w-4 text-slate-400 shrink-0" strokeWidth={2} aria-hidden />
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-slate-900 truncate">
+                        {child.childFullName ?? '—'}
+                      </p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <ActivityStatusBadge status={child.currentStatus} />
+                        <span className="text-xs text-slate-500">
+                          {child.progressPercentage}% · {child.totalLogs} reg.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  {onDeleteActivityAssignment &&
+                    currentUserName &&
+                    child.createdByUsername === currentUserName && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (confirm(`¿Eliminar asignación de ${child.childFullName}?`)) {
+                          onDeleteActivityAssignment(child.userActivityId)
+                        }
+                      }}
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                      aria-label={`Eliminar asignación de ${child.childFullName}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mt-3">
+              <Field label="Asignada por">
+                {rep.createdByRole ? (
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <AssignedByBadge
+                      role={rep.createdByRole}
+                      name={rep.createdByFullName}
+                      size="sm"
+                    />
+                    <span className="text-xs text-slate-500">
+                      {formatDate(rep.assignedAt)}
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-slate-500">Sin asignar</span>
+                )}
+              </Field>
+            </div>
           </Section>
 
           <Divider />
@@ -244,7 +327,7 @@ function DetailContent({
                 )}
                 <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
                   <Clock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                  Asignada el {formatDate(activity.assignedAt)}
+                  Asignada el {formatDate(rep.assignedAt)}
                 </p>
               </div>
             </div>
@@ -277,7 +360,7 @@ function DetailContent({
           onClick={() => onRegister(activity)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
         >
-          <ClipboardList className="h-4 w-4" strokeWidth={2} aria-hidden />
+          <Eye className="h-4 w-4" strokeWidth={2} aria-hidden />
           Registrar actividad
         </button>
       </div>

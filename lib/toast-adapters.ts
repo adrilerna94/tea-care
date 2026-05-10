@@ -1,7 +1,11 @@
 import { toast } from '@/hooks/use-toast'
 import type { StatChip } from '@/hooks/use-toast'
 
-export function toastSuccess(title: string, description?: string, statsData?: StatChip[]): void {
+export function toastSuccess(
+  title: string,
+  description?: string,
+  statsData?: StatChip[],
+): void {
   toast({ title, description, statsData, variant: 'success', duration: 4500 })
 }
 

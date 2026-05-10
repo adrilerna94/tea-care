@@ -7,31 +7,25 @@ interface BulkAssignStepperMobileProps {
   currentStep: BulkAssignStep
 }
 
-const STEPS = [
-  { label: 'Actividades' },
-  { label: 'Cuidadores' },
-  { label: 'Resumen' },
-]
+const STEPS = [{ label: 'Actividades' }, { label: 'Cuidadores' }, { label: 'Resumen' }]
 
 export function BulkAssignStepperMobile({ currentStep }: BulkAssignStepperMobileProps) {
   return (
     <div className="flex items-center gap-0 w-full">
       {STEPS.map((step, i) => {
         const stepNum = (i + 1) as BulkAssignStep
-        const isDone   = stepNum < currentStep
+        const isDone = stepNum < currentStep
         const isActive = stepNum === currentStep
-        const isLast   = i === STEPS.length - 1
+        const isLast = i === STEPS.length - 1
 
         const circleStyle: React.CSSProperties = isDone
           ? { background: '#7c3aed', borderColor: '#7c3aed', color: '#ffffff' }
           : isActive
-          ? { background: '#12172B', borderColor: '#12172B', color: '#ffffff' }
-          : { background: '#ffffff', borderColor: '#e2e8f0', color: '#94a3b8' }
+            ? { background: '#12172B', borderColor: '#12172B', color: '#ffffff' }
+            : { background: '#ffffff', borderColor: '#e2e8f0', color: '#94a3b8' }
 
         const labelStyle: React.CSSProperties =
-          isDone || isActive
-            ? { color: '#12172B' }
-            : { color: '#94a3b8' }
+          isDone || isActive ? { color: '#12172B' } : { color: '#94a3b8' }
 
         const lineStyle: React.CSSProperties = {
           background: isDone ? '#7c3aed' : '#e2e8f0',

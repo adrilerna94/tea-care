@@ -1,22 +1,27 @@
 'use client'
 
-import { memo } from 'react'
-import { Clock, Star, User } from 'lucide-react'
+import { memo, useState } from 'react'
+import { Clock, Eye, Star, User } from 'lucide-react'
 import { cn } from '@/components/ui/button'
-import type { CarerActivity } from '../../../_shared/types'
+import type { GroupedCarerActivity } from '../../../_shared/types'
 import { ActivityCategoryIcon } from '../../../_shared/components/activity-category-icon'
 import { ActivityProgressBar } from '../../../_shared/components/activity-progress-bar'
 import { ActivityStatusBadge } from '../../../_shared/components/activity-status-badge'
+import { AssignedByBadge } from '../../../_shared/components/assigned-by-badge'
+import { ChildrenAvatarStack } from '../../../_shared/components/children-avatar-stack'
+import { ChildrenListModal } from '../../../_shared/components/children-list-modal'
 import { formatShortDate } from '../../../_shared/utils'
 
 export interface CarerCardProps {
-  activity: CarerActivity
-  onSelect: (a: CarerActivity) => void
-  onRegister: (a: CarerActivity) => void
+  activity: GroupedCarerActivity
+  onSelect: (a: GroupedCarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
   onToggleFav: (id: string, current: boolean) => void
 }
 
 function CarerCardBase({ activity, onSelect, onRegister, onToggleFav }: CarerCardProps) {
+  const [childrenModalOpen, setChildrenModalOpen] = useState(false)
+
   return (
     <article
       className="relative flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
@@ -36,7 +41,7 @@ function CarerCardBase({ activity, onSelect, onRegister, onToggleFav }: CarerCar
         aria-pressed={activity.isFavorite}
         onClick={(e) => {
           e.stopPropagation()
-          onToggleFav(activity.userActivityId, activity.isFavorite)
+          onToggleFav(activity.representativeRow.userActivityId, activity.isFavorite)
         }}
         className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-amber-500 transition hover:bg-amber-50"
       >
@@ -84,7 +89,30 @@ function CarerCardBase({ activity, onSelect, onRegister, onToggleFav }: CarerCar
               : 'Sin registros aún'}
           </span>
         </div>
+        <div className="flex items-center gap-1.5">
+          <ChildrenAvatarStack
+            children={activity.children}
+            max={2}
+            size="sm"
+            onViewAll={() => setChildrenModalOpen(true)}
+          />
+        </div>
+        {activity.representativeRow.createdByRole && (
+          <div className="flex items-center gap-1.5 text-slate-500">
+            <AssignedByBadge
+              role={activity.representativeRow.createdByRole}
+              name={activity.representativeRow.createdByFullName}
+            />
+          </div>
+        )}
       </div>
+
+      <ChildrenListModal
+        isOpen={childrenModalOpen}
+        onClose={() => setChildrenModalOpen(false)}
+        activityTitle={activity.title}
+        children={activity.children}
+      />
 
       <button
         type="button"
@@ -92,9 +120,10 @@ function CarerCardBase({ activity, onSelect, onRegister, onToggleFav }: CarerCar
           e.stopPropagation()
           onRegister(activity)
         }}
-        className="mt-1 inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
       >
-        Registrar actividad
+        <Eye className="h-4 w-4" strokeWidth={2} aria-hidden />
+        Ver / Registrar
       </button>
     </article>
   )

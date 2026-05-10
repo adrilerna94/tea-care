@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useMemo, useTransition, useEffect } from 'react'
+import { useState, useCallback, useMemo, useTransition, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { X, ChevronLeft, Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -16,6 +16,7 @@ import type {
   BulkAssignmentMap,
   BulkAssignStep,
   BulkUpdateActivityRequest,
+  ChildOption,
 } from '../../../../types'
 
 interface BulkAssignDialogProps {
@@ -55,6 +56,7 @@ export function BulkAssignDialog({
   const [assignmentMap, setAssignmentMap] = useState<BulkAssignmentMap>({})
   const [isEditMode, setIsEditMode] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [localCarers, setLocalCarers] = useState<CarerWithChildren[]>(carers)
 
   useEffect(() => {
     setMounted(true)
@@ -65,6 +67,7 @@ export function BulkAssignDialog({
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     setCurrentStep(initialStep ?? 1)
+    setLocalCarers(carers)
     setLocalSelectedActIds(new Set(preselectedActivityIds))
     const preselected = activities.filter((a) => preselectedActivityIds.has(a.activityId))
     const hasExisting = preselected.some((a) => a.carerAssignments.length > 0)
@@ -117,6 +120,14 @@ export function BulkAssignDialog({
       }
       return next
     })
+  }, [])
+
+  const handleChildCreated = useCallback((carerId: string, child: ChildOption) => {
+    setLocalCarers((prev) =>
+      prev.map((c) =>
+        c.carerId === carerId ? { ...c, children: [...c.children, child] } : c,
+      ),
+    )
   }, [])
 
   const handleToggleChild = useCallback(
@@ -241,15 +252,16 @@ export function BulkAssignDialog({
     2: (
       <BulkAssignStepCarers
         selectedActivities={selectedActivities}
-        carers={carers}
+        carers={localCarers}
         assignmentMap={assignmentMap}
         onToggleChild={handleToggleChild}
+        onCreateChild={handleChildCreated}
       />
     ),
     3: (
       <BulkAssignStepSummary
         selectedActivities={selectedActivities}
-        carers={carers}
+        carers={localCarers}
         assignmentMap={assignmentMap}
       />
     ),

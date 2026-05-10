@@ -197,6 +197,33 @@ export const userActivities: UserActivity[] = [
     createdAt: '2026-02-20T10:00:00.000Z',
     isDeleted: false,
   },
+  // act-001 también asignada a child-002 (Diego) — mismo carer-001
+  {
+    userActivityId: 'ua-021',
+    userId: 'carer-001',
+    activityId: 'act-001',
+    childId: 'child-002',
+    createdAt: '2026-02-21T10:00:00.000Z',
+    isDeleted: false,
+  },
+  // act-002 también asignada a child-001 (Lucía) — mismo carer-001
+  {
+    userActivityId: 'ua-022',
+    userId: 'carer-001',
+    activityId: 'act-002',
+    childId: 'child-001',
+    createdAt: '2026-02-22T10:00:00.000Z',
+    isDeleted: false,
+  },
+  // act-005 también asignada a child-004 (Hugo) — carer-002 ya la tiene para child-003
+  {
+    userActivityId: 'ua-023',
+    userId: 'carer-002',
+    activityId: 'act-005',
+    childId: 'child-004',
+    createdAt: '2026-02-23T10:00:00.000Z',
+    isDeleted: false,
+  },
 ]
 
 export const activityLogs: ActivityLog[] = [
@@ -568,6 +595,64 @@ export const activityLogs: ActivityLog[] = [
     notes: null,
     createdAt: '2026-04-19T18:00:00.000Z',
   },
+  // ua-021: 1 completed + 2 with_help
+  {
+    activityLogId: 'log-045',
+    userActivityId: 'ua-021',
+    logDate: '2026-04-15',
+    statusId: 'completed',
+    notes: 'Primera vez que lo intenta.',
+    createdAt: '2026-04-15T18:00:00.000Z',
+  },
+  {
+    activityLogId: 'log-046',
+    userActivityId: 'ua-021',
+    logDate: '2026-04-18',
+    statusId: 'with_help',
+    notes: null,
+    createdAt: '2026-04-18T18:00:00.000Z',
+  },
+  {
+    activityLogId: 'log-047',
+    userActivityId: 'ua-021',
+    logDate: '2026-04-20',
+    statusId: 'with_help',
+    notes: 'Necesitó apoyo para señalar.',
+    createdAt: '2026-04-20T18:00:00.000Z',
+  },
+  // ua-022: 3 completed + 1 with_help
+  {
+    activityLogId: 'log-048',
+    userActivityId: 'ua-022',
+    logDate: '2026-04-14',
+    statusId: 'with_help',
+    notes: null,
+    createdAt: '2026-04-14T18:00:00.000Z',
+  },
+  {
+    activityLogId: 'log-049',
+    userActivityId: 'ua-022',
+    logDate: '2026-04-17',
+    statusId: 'completed',
+    notes: null,
+    createdAt: '2026-04-17T18:00:00.000Z',
+  },
+  {
+    activityLogId: 'log-050',
+    userActivityId: 'ua-022',
+    logDate: '2026-04-19',
+    statusId: 'completed',
+    notes: null,
+    createdAt: '2026-04-19T18:00:00.000Z',
+  },
+  {
+    activityLogId: 'log-051',
+    userActivityId: 'ua-022',
+    logDate: '2026-04-21',
+    statusId: 'completed',
+    notes: 'Lo hizo sola siguiendo las tarjetas.',
+    createdAt: '2026-04-21T18:00:00.000Z',
+  },
 ]
 
 export const userActivityFavorites: UserActivityFavorite[] = [
@@ -699,6 +784,10 @@ type ViewSeed = {
   activityCreatedAt: string
   activityUpdatedAt: string | null
   childId: string | null
+  createdBy: string | null
+  createdByUsername: string | null
+  createdByRole: 'therapist' | 'carer' | 'admin' | null
+  createdByFullName: string | null
 }
 
 const viewSeeds: ViewSeed[] = [
@@ -725,6 +814,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-11-15T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-001',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
   {
     userActivityId: 'ua-002',
@@ -749,6 +842,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-11-20T08:00:00.000Z',
     activityUpdatedAt: '2026-01-10T08:00:00.000Z',
     childId: 'child-002',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
   {
     userActivityId: 'ua-003',
@@ -773,6 +870,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-01T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-001',
+    createdBy: 'carer-001',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-004',
@@ -797,6 +898,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-05T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-002',
+    createdBy: 'carer-001',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-005',
@@ -821,6 +926,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-11-10T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-003',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
   {
     userActivityId: 'ua-006',
@@ -845,6 +954,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-12T08:00:00.000Z',
     activityUpdatedAt: '2026-02-01T08:00:00.000Z',
     childId: 'child-004',
+    createdBy: 'therapist-002',
+    createdByUsername: 'psico02',
+    createdByRole: 'therapist',
+    createdByFullName: 'Carlos López',
   },
   {
     userActivityId: 'ua-007',
@@ -869,6 +982,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-18T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-003',
+    createdBy: 'carer-002',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-008',
@@ -893,6 +1010,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-05T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-004',
+    createdBy: 'carer-002',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-009',
@@ -917,6 +1038,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-20T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-005',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
   {
     userActivityId: 'ua-010',
@@ -941,6 +1066,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-11-25T08:00:00.000Z',
     activityUpdatedAt: '2026-01-15T08:00:00.000Z',
     childId: 'child-006',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
   {
     userActivityId: 'ua-011',
@@ -965,6 +1094,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-08T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-005',
+    createdBy: 'carer-003',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-012',
@@ -989,6 +1122,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-02T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-006',
+    createdBy: 'carer-003',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-013',
@@ -1013,6 +1150,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-15T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-007',
+    createdBy: 'therapist-002',
+    createdByUsername: 'psico02',
+    createdByRole: 'therapist',
+    createdByFullName: 'Carlos López',
   },
   {
     userActivityId: 'ua-014',
@@ -1037,6 +1178,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-22T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-008',
+    createdBy: 'therapist-002',
+    createdByUsername: 'psico02',
+    createdByRole: 'therapist',
+    createdByFullName: 'Carlos López',
   },
   {
     userActivityId: 'ua-015',
@@ -1061,6 +1206,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-08T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-007',
+    createdBy: 'carer-004',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-016',
@@ -1085,6 +1234,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-12T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-008',
+    createdBy: 'carer-004',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-017',
@@ -1109,6 +1262,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-11-28T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-009',
+    createdBy: 'therapist-003',
+    createdByUsername: 'psicoped03',
+    createdByRole: 'therapist',
+    createdByFullName: 'Ana Martínez',
   },
   {
     userActivityId: 'ua-018',
@@ -1133,6 +1290,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2025-12-28T08:00:00.000Z',
     activityUpdatedAt: '2026-02-15T08:00:00.000Z',
     childId: 'child-010',
+    createdBy: 'therapist-003',
+    createdByUsername: 'psicoped03',
+    createdByRole: 'therapist',
+    createdByFullName: 'Ana Martínez',
   },
   {
     userActivityId: 'ua-019',
@@ -1157,6 +1318,10 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-18T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-009',
+    createdBy: 'carer-005',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
   },
   {
     userActivityId: 'ua-020',
@@ -1181,6 +1346,97 @@ const viewSeeds: ViewSeed[] = [
     activityCreatedAt: '2026-01-22T08:00:00.000Z',
     activityUpdatedAt: null,
     childId: 'child-010',
+    createdBy: 'carer-005',
+    createdByUsername: null,
+    createdByRole: 'carer',
+    createdByFullName: null,
+  },
+  // ua-021: act-001 "Pictogramas de saludo" → child-002 Diego (carer-001)
+  {
+    userActivityId: 'ua-021',
+    activityId: 'act-001',
+    carerId: 'carer-001',
+    therapistId: 'therapist-001',
+    categoryId: 1,
+    title: 'Pictogramas de saludo',
+    objective: 'Reconocer pictogramas básicos para saludar.',
+    fullDescription: 'Mostrar tarjetas con saludos y pedir imitación.',
+    steps: '1. Mostrar pictograma. 2. Modelar saludo. 3. Esperar respuesta.',
+    materials: 'Set de pictogramas, espejo.',
+    estimatedMinutes: 10,
+    currentStatus: 'with_help',
+    lastLogDate: '2026-04-20',
+    lastNotes: 'Necesitó apoyo para señalar.',
+    completedCount: 1,
+    withHelpCount: 2,
+    notCompletedCount: 0,
+    isFavorite: false,
+    assignedAt: '2026-02-21T10:00:00.000Z',
+    activityCreatedAt: '2025-11-15T08:00:00.000Z',
+    activityUpdatedAt: null,
+    childId: 'child-002',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
+  },
+  // ua-022: act-002 "Vestirse con secuencia visual" → child-001 Lucía (carer-001)
+  {
+    userActivityId: 'ua-022',
+    activityId: 'act-002',
+    carerId: 'carer-001',
+    therapistId: 'therapist-001',
+    categoryId: 2,
+    title: 'Vestirse con secuencia visual',
+    objective: 'Seguir una secuencia de 4 pasos para vestirse.',
+    fullDescription: null,
+    steps: '1. Camiseta. 2. Pantalón. 3. Calcetines. 4. Zapatos.',
+    materials: 'Tarjetas de secuencia, ropa cómoda.',
+    estimatedMinutes: 15,
+    currentStatus: 'completed',
+    lastLogDate: '2026-04-21',
+    lastNotes: 'Lo hizo sola siguiendo las tarjetas.',
+    completedCount: 3,
+    withHelpCount: 1,
+    notCompletedCount: 0,
+    isFavorite: false,
+    assignedAt: '2026-02-22T10:00:00.000Z',
+    activityCreatedAt: '2025-11-20T08:00:00.000Z',
+    activityUpdatedAt: '2026-01-10T08:00:00.000Z',
+    childId: 'child-001',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
+  },
+  // ua-023: act-005 "Petición funcional con tarjeta" → child-004 Hugo (carer-002)
+  {
+    userActivityId: 'ua-023',
+    activityId: 'act-005',
+    carerId: 'carer-002',
+    therapistId: 'therapist-001',
+    categoryId: 1,
+    title: 'Petición funcional con tarjeta',
+    objective: 'Pedir agua usando una tarjeta PECS.',
+    fullDescription: 'Práctica diaria de petición espontánea.',
+    steps: '1. Mostrar la tarjeta. 2. Esperar contacto visual. 3. Entregar.',
+    materials: 'Tarjeta PECS de agua, vaso.',
+    estimatedMinutes: 10,
+    currentStatus: null,
+    lastLogDate: null,
+    lastNotes: null,
+    completedCount: 0,
+    withHelpCount: 0,
+    notCompletedCount: 0,
+    isFavorite: false,
+    assignedAt: '2026-02-23T10:00:00.000Z',
+    activityCreatedAt: '2025-11-10T08:00:00.000Z',
+    activityUpdatedAt: null,
+    childId: 'child-004',
+    createdBy: 'therapist-001',
+    createdByUsername: 'logopeda01',
+    createdByRole: 'therapist',
+    createdByFullName: 'María García',
   },
 ]
 
@@ -1227,7 +1483,62 @@ function buildView(seed: ViewSeed): CarerActivitiesView {
     childFirstName: child ? child.firstName : null,
     childLastName: child ? child.lastName : null,
     childFullName: child ? child.fullName : null,
+    createdBy: seed.createdBy,
+    createdByUsername: seed.createdByUsername,
+    createdByRole: seed.createdByRole,
+    createdByFullName: seed.createdByFullName,
   }
 }
 
-export const carerActivitiesView: CarerActivitiesView[] = viewSeeds.map(buildView)
+// Array base de seeds — inmutable, construido una sola vez
+const _seedView: CarerActivitiesView[] = viewSeeds.map(buildView)
+const _seedIds = new Set(_seedView.map((r) => r.userActivityId))
+
+// Función dinámica — llamar en cada request, no cachear
+export function getCarerActivitiesView(): CarerActivitiesView[] {
+  const activeIds = new Set(
+    userActivities.filter((ua) => !ua.isDeleted).map((ua) => ua.userActivityId),
+  )
+  const seedActive = _seedView.filter((r) => activeIds.has(r.userActivityId))
+
+  const newRows: CarerActivitiesView[] = userActivities
+    .filter((ua) => !ua.isDeleted && !_seedIds.has(ua.userActivityId))
+    .map((ua) => {
+      const child = ua.childId ? (childInfo[ua.childId] ?? null) : null
+      return {
+        userActivityId:     ua.userActivityId,
+        activityId:         ua.activityId,
+        carerId:            ua.userId,
+        childId:            ua.childId ?? null,
+        childFirstName:     child?.firstName ?? null,
+        childLastName:      child?.lastName  ?? null,
+        childFullName:      child?.fullName  ?? null,
+        therapistId:        '',
+        therapistUserName:  '',
+        therapistFirstName: '',
+        therapistLastName:  '',
+        therapistFullName:  '',
+        therapistEmail:     '',
+        specialtyName:      null,
+        categoryId:         0,
+        categoryName:       '',
+        categoryImageUrl:   null,
+        title:              `Actividad ${ua.activityId}`,
+        objective: null, fullDescription: null, steps: null,
+        materials: null, estimatedMinutes: null,
+        currentStatus: null, lastLogDate: null, lastNotes: null,
+        completedCount: 0, withHelpCount: 0, notCompletedCount: 0,
+        totalLogs: 0, progressPercentage: 0,
+        isFavorite: false,
+        assignedAt: ua.createdAt,
+        activityCreatedAt: ua.createdAt, activityUpdatedAt: null,
+        createdBy: null, createdByUsername: null,
+        createdByRole: null, createdByFullName: null,
+      } satisfies CarerActivitiesView
+    })
+
+  return [...seedActive, ...newRows]
+}
+
+// DEPRECATED: usar getCarerActivitiesView() en código nuevo
+export const carerActivitiesView = _seedView

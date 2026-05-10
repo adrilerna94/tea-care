@@ -3,38 +3,38 @@ export type Specialty = {
   name: string
 }
 
-export type TherapistCarerRelationship = {
-  relationshipId: string
-  therapistId: string
-  carerId: string
-  assignedBy: string | null
-  createdAt: string
-  isActive: boolean
-}
+// export type TherapistCarerRelationship = {
+//   relationshipId: string
+//   therapistId: string
+//   carerId: string
+//   assignedBy: string | null
+//   createdAt: string
+//   isActive: boolean
+// }
 
-export type TherapistCarerView = {
-  relationshipId: string
-  therapistId: string
-  therapistName: string
-  carerId: string
-  carerUserName: string
-  carerEmail: string
-  carerFirstName: string
-  carerLastName: string
-  carerFullName: string | null
-  assignedAt: string
-  assignedBy: string | null
-  totalAssignedActivities: number
-  completedActivities: number
-  inProgressActivities: number
-  notCompletedActivities: number
-  withHelpActivities: number
-  progressPercentage: number
-  isRelationshipActive: boolean
-  carerCity?: string | null
-  carerProvince?: string | null
-  carerPhone?: string | null
-}
+// export type TherapistCarerView = {
+//   relationshipId: string
+//   therapistId: string
+//   therapistName: string
+//   carerId: string
+//   carerUserName: string
+//   carerEmail: string
+//   carerFirstName: string
+//   carerLastName: string
+//   carerFullName: string | null
+//   assignedAt: string
+//   assignedBy: string | null
+//   totalAssignedActivities: number
+//   completedActivities: number
+//   inProgressActivities: number
+//   notCompletedActivities: number
+//   withHelpActivities: number
+//   progressPercentage: number
+//   isRelationshipActive: boolean
+//   carerCity?: string | null
+//   carerProvince?: string | null
+//   carerPhone?: string | null
+// }
 
 export type ActivityStatus = 'completed' | 'with_help' | 'not_completed'
 
@@ -74,6 +74,10 @@ export type CarerActivitiesView = {
   childFirstName: string | null
   childLastName: string | null
   childFullName: string | null
+  createdBy: string | null
+  createdByUsername: string | null
+  createdByRole: 'therapist' | 'carer' | 'admin' | null
+  createdByFullName: string | null
 }
 
 export type Child = {
@@ -85,6 +89,7 @@ export type Child = {
   birthDate: string | null
   notes: string | null
   createdAt: string
+  isDeleted?: boolean
 }
 
 export type UserActivity = {
@@ -111,6 +116,98 @@ export type UserActivityFavorite = {
   activityId: string
   createdAt: string
   isDeleted: boolean
+}
+
+export type Relationship = {
+  relationshipId: string
+  carerId: string
+  childId: string
+  createdAt: string
+}
+
+export type ApiResponse<T> = {
+  success: boolean
+  data: T | null
+  message: string
+  errors: string[]
+}
+
+export type NewChildItemDto = {
+  firstName: string
+  lastName: string
+  birthDate?: string
+  notes?: string
+}
+
+export type BulkAssignChildrenDto = {
+  newChildren: NewChildItemDto[]
+  existingChildIds: string[]
+}
+
+export type ChildDto = {
+  id: string
+  carerId: string
+  firstName: string
+  lastName: string
+  birthDate: string
+  notes: string | null
+}
+
+export type RelationshipResponseDto = {
+  relationshipId: string
+  carerId: string
+  childId: string
+  isActive: boolean
+}
+
+export type BulkChildFailureDto = {
+  ref: string
+  errorCode: string
+  reason: string
+}
+
+export type BulkAssignChildrenResponseDto = {
+  createdChildren: ChildDto[]
+  assignedRelationships: RelationshipResponseDto[]
+  failed: BulkChildFailureDto[]
+}
+
+export type CreateCarerChildRelationshipDto = {
+  carerId: string
+  childId: string
+}
+
+export type CarerActivityAssignmentItemDto = {
+  activityId: string
+  childId: string
+}
+
+export type CarerBulkAssignActivityDto = {
+  assignments: CarerActivityAssignmentItemDto[]
+}
+
+export type CarerBulkAssignmentResultDto = {
+  activityId: string
+  childId: string
+  userActivityId: string | null
+  status: 'created' | 'already_exists' | 'failed'
+  errorCode?: string
+  errorMessage?: string
+}
+
+export type CarerBulkAssignActivityResponseDto = {
+  created: number
+  alreadyExists: number
+  failed: number
+  results: CarerBulkAssignmentResultDto[]
+}
+
+export type UserActivityLogDto = {
+  id: string
+  userActivityId: string
+  status: string
+  notes: string | null
+  createdAt: string
 }
 
 export type ListResponse<T> = {

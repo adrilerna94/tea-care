@@ -15,6 +15,7 @@ import type {
   BulkAssignmentMap,
   BulkAssignStep,
   BulkUpdateActivityRequest,
+  ChildOption,
 } from '../../../../types'
 
 interface BulkAssignDrawerProps {
@@ -56,12 +57,14 @@ export function BulkAssignDrawer({
   const [isDesktop, setIsDesktop] = useState(false)
   const prevStepRef = useRef<BulkAssignStep>(currentStep)
   const [direction, setDirection] = useState<'forward' | 'back'>('forward')
+  const [localCarers, setLocalCarers] = useState<CarerWithChildren[]>(carers)
 
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     setCurrentStep(initialStep ?? 1)
+    setLocalCarers(carers)
     setLocalSelectedActIds(new Set(preselectedActivityIds))
     const preselected = activities.filter((a) => preselectedActivityIds.has(a.activityId))
     const hasExisting = preselected.some((a) => a.carerAssignments.length > 0)
@@ -110,6 +113,14 @@ export function BulkAssignDrawer({
       }
       return next
     })
+  }, [])
+
+  const handleChildCreated = useCallback((carerId: string, child: ChildOption) => {
+    setLocalCarers((prev) =>
+      prev.map((c) =>
+        c.carerId === carerId ? { ...c, children: [...c.children, child] } : c,
+      ),
+    )
   }, [])
 
   const handleToggleChild = useCallback(
@@ -243,16 +254,17 @@ export function BulkAssignDrawer({
     2: (
       <BulkAssignStepCarers
         selectedActivities={selectedActivities}
-        carers={carers}
+        carers={localCarers}
         assignmentMap={assignmentMap}
         onToggleChild={handleToggleChild}
+        onCreateChild={handleChildCreated}
         isMobile
       />
     ),
     3: (
       <BulkAssignStepSummary
         selectedActivities={selectedActivities}
-        carers={carers}
+        carers={localCarers}
         assignmentMap={assignmentMap}
         isMobile
       />

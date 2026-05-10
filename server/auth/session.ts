@@ -27,6 +27,10 @@ export async function getUserId(): Promise<number | null> {
   const session = await getSession()
   return session?.sub ?? null
 }
+export async function getUserEmail(): Promise<string | null> {
+  const session = await getSession()
+  return session?.email ?? null
+}
 
 export async function requireAuth(): Promise<Session> {
   const s = await getSession()

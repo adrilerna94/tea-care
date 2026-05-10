@@ -1,6 +1,9 @@
 import type { NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
+import type { Child } from '@/types/api'
 import { err, ok } from '@/lib/api-helpers'
 import { children } from '../data'
+import { userActivities } from '@/app/api/v1/user-activities/data'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
@@ -84,4 +87,26 @@ export async function PATCH(
   }
 
   return ok(child)
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: { params: Promise<{ carerId: string; childId: string }> },
+) {
+  const { carerId, childId } = await params
+
+  const child = children.find((c) => c.carerId === carerId && c.childId === childId)
+  if (!child) {
+    return err('Child not found', 404)
+  }
+
+  ;(child as Child & { isDeleted?: boolean }).isDeleted = true
+
+  userActivities
+    .filter((ua) => ua.childId === childId && ua.userId === carerId && !ua.isDeleted)
+    .forEach((ua) => {
+      ua.isDeleted = true
+    })
+
+  return new NextResponse(null, { status: 204 })
 }

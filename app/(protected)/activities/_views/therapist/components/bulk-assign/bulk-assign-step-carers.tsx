@@ -1,13 +1,15 @@
 'use client'
 
-import { memo, useCallback, useState, useEffect } from 'react'
-import { UserRound, Baby, Info, ChevronDown } from 'lucide-react'
+import { memo, useCallback, useState, useEffect, useRef } from 'react'
+import { UserRound, Baby, Info, ChevronDown, Plus, X } from 'lucide-react'
 import { cn } from '@/components/ui/button'
 import { ActivityCategoryIcon } from '../../../../components/activity-category-icon'
+import { createChild, ApiError } from '@/lib/api/children'
 import type {
   TherapistActivityView,
   CarerWithChildren,
   BulkAssignmentMap,
+  ChildOption,
 } from '../../../../types'
 
 interface StepCarersProps {
@@ -15,6 +17,7 @@ interface StepCarersProps {
   carers: CarerWithChildren[]
   assignmentMap: BulkAssignmentMap
   onToggleChild: (activityId: string, carerId: string, childId: string) => void
+  onCreateChild?: (carerId: string, child: ChildOption) => void
   isMobile?: boolean
 }
 
@@ -23,6 +26,7 @@ export const BulkAssignStepCarers = memo(function BulkAssignStepCarers({
   carers,
   assignmentMap,
   onToggleChild,
+  onCreateChild,
   isMobile,
 }: StepCarersProps) {
   return (
@@ -34,6 +38,7 @@ export const BulkAssignStepCarers = memo(function BulkAssignStepCarers({
           carers={carers}
           assignmentMap={assignmentMap}
           onToggleChild={onToggleChild}
+          onCreateChild={onCreateChild}
           isMobile={isMobile}
         />
       ))}
@@ -46,6 +51,7 @@ interface ActivityCarerBlockProps {
   carers: CarerWithChildren[]
   assignmentMap: BulkAssignmentMap
   onToggleChild: (activityId: string, carerId: string, childId: string) => void
+  onCreateChild?: (carerId: string, child: ChildOption) => void
   isMobile?: boolean
 }
 
@@ -54,6 +60,7 @@ function ActivityCarerBlock({
   carers,
   assignmentMap,
   onToggleChild,
+  onCreateChild,
   isMobile,
 }: ActivityCarerBlockProps) {
   const activityMap = assignmentMap[activity.activityId] ?? {}
@@ -143,7 +150,7 @@ function ActivityCarerBlock({
           {carers.map((carer) => {
             const selectedChildren = activityMap[carer.carerId] ?? new Set<string>()
             const isCarerActive = selectedChildren.size > 0
-            const isDisabled = carer.children.length === 0
+            const isDisabled = carer.children.length === 0 && !onCreateChild
             const isExpanded = expandedCarers.has(carer.carerId)
             const alreadyAssigned = activity.carerAssignments.some(
               (a) => a.carerId === carer.carerId,
@@ -263,7 +270,7 @@ function ActivityCarerBlock({
                 </div>
 
                 {/* Children panel — inline style for background */}
-                {isExpanded && !isDisabled && (
+                {isExpanded && (
                   <div style={{ background: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
                     {carer.children.map((child) => {
                       const isChildSelected = selectedChildren.has(child.childId)
@@ -278,7 +285,6 @@ function ActivityCarerBlock({
                           className="flex items-center gap-2 w-full text-left px-3 py-2.5"
                           style={{ paddingLeft: '36px' }}
                         >
-                          {/* Child checkbox — inline style */}
                           <div
                             className="w-[15px] h-[15px] rounded-[4px] border-2 flex items-center justify-center shrink-0 transition-colors"
                             style={
@@ -322,6 +328,13 @@ function ActivityCarerBlock({
                         </button>
                       )
                     })}
+                    {onCreateChild && (
+                      <NewChildInlineForm
+                        carerId={carer.carerId}
+                        onCreated={(child) => onCreateChild(carer.carerId, child)}
+                        isMobile
+                      />
+                    )}
                   </div>
                 )}
               </div>
@@ -351,7 +364,6 @@ function ActivityCarerBlock({
             {carers.map((carer) => {
               const selectedChildren = activityMap[carer.carerId] ?? new Set<string>()
               const isCarerActive = selectedChildren.size > 0
-              const isDisabled = carer.children.length === 0
               const alreadyAssigned = activity.carerAssignments.some(
                 (a) => a.carerId === carer.carerId,
               )
@@ -367,11 +379,11 @@ function ActivityCarerBlock({
                   carer={carer}
                   selectedChildren={selectedChildren}
                   isCarerActive={isCarerActive}
-                  isDisabled={isDisabled}
                   alreadyAssigned={alreadyAssigned}
                   alreadyAssignedChildIds={alreadyAssignedChildIds}
                   onToggleCarerCheckbox={handleToggleCarerCheckbox}
                   onToggleChild={handleToggleChild}
+                  onCreateChild={onCreateChild}
                 />
               )
             })}
@@ -386,23 +398,24 @@ interface CarerRowProps {
   carer: CarerWithChildren
   selectedChildren: Set<string>
   isCarerActive: boolean
-  isDisabled: boolean
   alreadyAssigned: boolean
   alreadyAssignedChildIds: Set<string>
   onToggleCarerCheckbox: (carerId: string) => void
   onToggleChild: (carerId: string, childId: string) => void
+  onCreateChild?: (carerId: string, child: ChildOption) => void
 }
 
 function CarerRow({
   carer,
   selectedChildren,
   isCarerActive,
-  isDisabled,
   alreadyAssigned,
   alreadyAssignedChildIds,
   onToggleCarerCheckbox,
   onToggleChild,
+  onCreateChild,
 }: CarerRowProps) {
+  const isDisabled = carer.children.length === 0 && !onCreateChild
   return (
     <div
       className="grid items-stretch transition-colors"
@@ -466,7 +479,7 @@ function CarerRow({
       <div className="self-stretch bg-[--border]" />
 
       <div className="py-2.5 pl-3 pr-2">
-        {isDisabled ? (
+        {carer.children.length === 0 && !onCreateChild ? (
           <div className="flex items-center gap-1.5 py-0.5">
             <Info className="w-3.5 h-3.5 text-red-400 shrink-0" aria-hidden />
             <span className="text-xs text-[--text-muted]">Sin niños asociados</span>
@@ -520,9 +533,163 @@ function CarerRow({
                 </button>
               )
             })}
+            {onCreateChild && (
+              <NewChildInlineForm
+                carerId={carer.carerId}
+                onCreated={(child) => onCreateChild(carer.carerId, child)}
+              />
+            )}
           </div>
         )}
       </div>
     </div>
+  )
+}
+
+// ── Inline form to create a child without leaving the dialog ──────────────────
+
+interface NewChildInlineFormProps {
+  carerId: string
+  onCreated: (child: ChildOption) => void
+  isMobile?: boolean
+}
+
+function NewChildInlineForm({ carerId, onCreated, isMobile }: NewChildInlineFormProps) {
+  const [open, setOpen] = useState(false)
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [birthDate, setBirthDate] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const firstRef = useRef<HTMLInputElement>(null)
+
+  function handleOpen() {
+    setOpen(true)
+    setFirstName('')
+    setLastName('')
+    setBirthDate('')
+    setError(null)
+    setTimeout(() => firstRef.current?.focus(), 50)
+  }
+
+  function handleCancel() {
+    setOpen(false)
+    setError(null)
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!firstName.trim() || !lastName.trim() || !birthDate) return
+    setIsSubmitting(true)
+    setError(null)
+    try {
+      const dto = await createChild({ carerId, firstName, lastName, birthDate })
+      onCreated({
+        childId: dto.id,
+        childFullName: `${dto.firstName} ${dto.lastName}`,
+        firstName: dto.firstName,
+        lastName: dto.lastName,
+        birthDate: dto.birthDate,
+      })
+      setOpen(false)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Error al crear el niño')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const inputCls =
+    'w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-800 outline-none focus:border-violet-400 focus:ring-1 focus:ring-violet-400'
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={handleOpen}
+        className="flex items-center gap-1 text-[11px] font-medium text-violet-600 hover:text-violet-700 transition-colors mt-1"
+        style={isMobile ? { paddingLeft: '36px' } : undefined}
+      >
+        <Plus className="w-3 h-3" aria-hidden />
+        Nuevo niño
+      </button>
+    )
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="mt-2 rounded-lg border border-violet-200 bg-violet-50 p-2.5 space-y-2"
+      style={isMobile ? { marginLeft: '36px' } : undefined}
+    >
+      <div className={isMobile ? 'space-y-1.5' : 'grid grid-cols-2 gap-1.5'}>
+        <div>
+          <label className="text-[10px] font-medium text-slate-500 mb-0.5 block">
+            Nombre <span className="text-red-400">*</span>
+          </label>
+          <input
+            ref={firstRef}
+            type="text"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            placeholder="Nombre"
+            maxLength={50}
+            required
+            className={inputCls}
+          />
+        </div>
+        <div>
+          <label className="text-[10px] font-medium text-slate-500 mb-0.5 block">
+            Apellidos <span className="text-red-400">*</span>
+          </label>
+          <input
+            type="text"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            placeholder="Apellidos"
+            maxLength={50}
+            required
+            className={inputCls}
+          />
+        </div>
+        <div className={isMobile ? '' : 'col-span-2'}>
+          <label className="text-[10px] font-medium text-slate-500 mb-0.5 block">
+            Fecha de nacimiento <span className="text-red-400">*</span>
+          </label>
+          <input
+            type="date"
+            value={birthDate}
+            onChange={(e) => setBirthDate(e.target.value)}
+            max={new Date().toISOString().slice(0, 10)}
+            required
+            className={inputCls}
+          />
+        </div>
+      </div>
+
+      {error && (
+        <p className="text-[11px] text-red-600">{error}</p>
+      )}
+
+      <div className="flex items-center justify-end gap-2 pt-0.5">
+        <button
+          type="button"
+          onClick={handleCancel}
+          disabled={isSubmitting}
+          className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-700 disabled:opacity-50"
+        >
+          <X className="w-3 h-3" aria-hidden />
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          disabled={isSubmitting || !firstName.trim() || !lastName.trim() || !birthDate}
+          className="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-white disabled:opacity-40 transition-opacity"
+          style={{ background: '#7c3aed' }}
+        >
+          {isSubmitting ? 'Creando…' : 'Crear niño'}
+        </button>
+      </div>
+    </form>
   )
 }

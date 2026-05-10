@@ -1,13 +1,13 @@
 'use client'
 
 import { cn } from '@/components/ui/button'
-import type { CarerActivity } from '../../../_shared/types'
+import type { GroupedCarerActivity } from '../../../_shared/types'
 import { CarerCard } from './carer-card'
 
 export interface CarerGridProps {
-  activities: CarerActivity[]
-  onSelect: (a: CarerActivity) => void
-  onRegister: (a: CarerActivity) => void
+  activities: GroupedCarerActivity[]
+  onSelect: (a: GroupedCarerActivity) => void
+  onRegister: (a: GroupedCarerActivity) => void
   onToggleFav: (id: string, current: boolean) => void
   className?: string
 }
@@ -36,7 +36,7 @@ export function CarerGrid({
     <div className={cn('grid grid-cols-1 gap-3 sm:grid-cols-2', className)}>
       {activities.map((activity) => (
         <CarerCard
-          key={activity.userActivityId}
+          key={activity.activityId}
           activity={activity}
           onSelect={onSelect}
           onRegister={onRegister}
