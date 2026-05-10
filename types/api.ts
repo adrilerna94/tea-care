@@ -3,38 +3,38 @@ export type Specialty = {
   name: string
 }
 
-export type TherapistCarerRelationship = {
-  relationshipId: string
-  therapistId: string
-  carerId: string
-  assignedBy: string | null
-  createdAt: string
-  isActive: boolean
-}
+// export type TherapistCarerRelationship = {
+//   relationshipId: string
+//   therapistId: string
+//   carerId: string
+//   assignedBy: string | null
+//   createdAt: string
+//   isActive: boolean
+// }
 
-export type TherapistCarerView = {
-  relationshipId: string
-  therapistId: string
-  therapistName: string
-  carerId: string
-  carerUserName: string
-  carerEmail: string
-  carerFirstName: string
-  carerLastName: string
-  carerFullName: string | null
-  assignedAt: string
-  assignedBy: string | null
-  totalAssignedActivities: number
-  completedActivities: number
-  inProgressActivities: number
-  notCompletedActivities: number
-  withHelpActivities: number
-  progressPercentage: number
-  isRelationshipActive: boolean
-  carerCity?: string | null
-  carerProvince?: string | null
-  carerPhone?: string | null
-}
+// export type TherapistCarerView = {
+//   relationshipId: string
+//   therapistId: string
+//   therapistName: string
+//   carerId: string
+//   carerUserName: string
+//   carerEmail: string
+//   carerFirstName: string
+//   carerLastName: string
+//   carerFullName: string | null
+//   assignedAt: string
+//   assignedBy: string | null
+//   totalAssignedActivities: number
+//   completedActivities: number
+//   inProgressActivities: number
+//   notCompletedActivities: number
+//   withHelpActivities: number
+//   progressPercentage: number
+//   isRelationshipActive: boolean
+//   carerCity?: string | null
+//   carerProvince?: string | null
+//   carerPhone?: string | null
+// }
 
 export type ActivityStatus = 'completed' | 'with_help' | 'not_completed'
 
@@ -74,6 +74,10 @@ export type CarerActivitiesView = {
   childFirstName: string | null
   childLastName: string | null
   childFullName: string | null
+  createdBy: string | null
+  createdByUsername: string | null
+  createdByRole: 'therapist' | 'carer' | 'admin' | null
+  createdByFullName: string | null
 }
 
 export type Child = {
@@ -85,6 +89,7 @@ export type Child = {
   birthDate: string | null
   notes: string | null
   createdAt: string
+  isDeleted?: boolean
 }
 
 export type UserActivity = {
@@ -111,6 +116,37 @@ export type UserActivityFavorite = {
   activityId: string
   createdAt: string
   isDeleted: boolean
+}
+
+export type Relationship = {
+  relationshipId: string
+  carerId: string
+  childId: string
+  createdAt: string
+}
+
+export type BulkAssignChildrenRequest = {
+  newChildren: {
+    firstName: string
+    lastName: string
+    birthDate?: string
+    notes?: string
+  }[]
+  existingChildIds: string[]
+  activityAssignments: {
+    childId: string
+    activityIds: string[]
+  }[]
+}
+
+export type BulkAssignChildrenResult = {
+  createdChildren: Child[]
+  assignedRelationships: Relationship[]
+  assignedActivities: UserActivity[]
+  failed: {
+    childRef: string
+    reason: string
+  }[]
 }
 
 export type ListResponse<T> = {
