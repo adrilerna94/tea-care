@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback, useMemo, useTransition, useEffect, useRef } from 'react'
+import { useState, useCallback, useMemo, useTransition, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { X, ChevronLeft, Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'

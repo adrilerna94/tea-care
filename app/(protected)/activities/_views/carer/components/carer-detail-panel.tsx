@@ -220,7 +220,11 @@ function DetailContent({
                   className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Baby className="h-4 w-4 text-slate-400 shrink-0" strokeWidth={2} aria-hidden />
+                    <Baby
+                      className="h-4 w-4 text-slate-400 shrink-0"
+                      strokeWidth={2}
+                      aria-hidden
+                    />
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900 truncate">
                         {child.childFullName ?? '—'}
@@ -236,19 +240,21 @@ function DetailContent({
                   {onDeleteActivityAssignment &&
                     currentUserName &&
                     child.createdByUsername === currentUserName && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (confirm(`¿Eliminar asignación de ${child.childFullName}?`)) {
-                          onDeleteActivityAssignment(child.userActivityId)
-                        }
-                      }}
-                      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600"
-                      aria-label={`Eliminar asignación de ${child.childFullName}`}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                    </button>
-                  )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (
+                            confirm(`¿Eliminar asignación de ${child.childFullName}?`)
+                          ) {
+                            onDeleteActivityAssignment(child.userActivityId)
+                          }
+                        }}
+                        className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600"
+                        aria-label={`Eliminar asignación de ${child.childFullName}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+                      </button>
+                    )}
                 </div>
               ))}
             </div>

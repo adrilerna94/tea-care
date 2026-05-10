@@ -23,8 +23,8 @@ export function BulkAssignStepperDesktop({ currentStep }: BulkAssignStepperDeskt
         const circleStyle: React.CSSProperties = isDone
           ? { background: '#7c3aed', borderColor: '#7c3aed', color: '#fff' }
           : isActive
-          ? { background: '#12172B', borderColor: '#12172B', color: '#fff' }
-          : { background: '#fff', borderColor: '#e2e8f0', color: '#94a3b8' }
+            ? { background: '#12172B', borderColor: '#12172B', color: '#fff' }
+            : { background: '#fff', borderColor: '#e2e8f0', color: '#94a3b8' }
 
         return (
           <div key={step.label} className="flex items-center flex-1 last:flex-none">

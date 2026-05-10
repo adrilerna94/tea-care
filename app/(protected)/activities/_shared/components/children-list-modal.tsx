@@ -25,7 +25,8 @@ export function ChildrenListModal({
   const body = (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-slate-500">
-        {children.length} child{children.length !== 1 ? 'ren' : ''} asociado{children.length !== 1 ? 's' : ''}
+        {children.length} child{children.length !== 1 ? 'ren' : ''} asociado
+        {children.length !== 1 ? 's' : ''}
       </p>
       <div className="divide-y divide-slate-100">
         {children.map((child) => (
@@ -52,13 +53,23 @@ export function ChildrenListModal({
 
   if (isDesktop) {
     return (
-      <DialogForm open={isOpen} onClose={onClose} title={activityTitle} description="Children asociados a esta actividad">
+      <DialogForm
+        open={isOpen}
+        onClose={onClose}
+        title={activityTitle}
+        description="Children asociados a esta actividad"
+      >
         {body}
       </DialogForm>
     )
   }
   return (
-    <DrawerForm open={isOpen} onClose={onClose} title={activityTitle} description="Children asociados a esta actividad">
+    <DrawerForm
+      open={isOpen}
+      onClose={onClose}
+      title={activityTitle}
+      description="Children asociados a esta actividad"
+    >
       {body}
     </DrawerForm>
   )

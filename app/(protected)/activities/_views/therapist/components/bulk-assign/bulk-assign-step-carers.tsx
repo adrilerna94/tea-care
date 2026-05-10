@@ -667,9 +667,7 @@ function NewChildInlineForm({ carerId, onCreated, isMobile }: NewChildInlineForm
         </div>
       </div>
 
-      {error && (
-        <p className="text-[11px] text-red-600">{error}</p>
-      )}
+      {error && <p className="text-[11px] text-red-600">{error}</p>}
 
       <div className="flex items-center justify-end gap-2 pt-0.5">
         <button

@@ -1,5 +1,10 @@
 import type { NextRequest } from 'next/server'
-import type { Child, Relationship, BulkAssignChildrenDto, BulkAssignChildrenResponseDto } from '@/types/api'
+import type {
+  Child,
+  Relationship,
+  BulkAssignChildrenDto,
+  BulkAssignChildrenResponseDto,
+} from '@/types/api'
 import { err, ok } from '@/lib/api-helpers'
 import { children } from '../data'
 import { relationships } from '../../relationships/data'
@@ -29,14 +34,22 @@ export async function POST(
     const lastName = typeof draft.lastName === 'string' ? draft.lastName.trim() : ''
 
     if (!firstName || !lastName) {
-      failed.push({ ref: `new[${i}]`, errorCode: 'INVALID_INPUT', reason: 'firstName and lastName are required' })
+      failed.push({
+        ref: `new[${i}]`,
+        errorCode: 'INVALID_INPUT',
+        reason: 'firstName and lastName are required',
+      })
       continue
     }
 
     let birthDate: string | null = null
     if (draft.birthDate != null) {
       if (!DATE_PATTERN.test(draft.birthDate)) {
-        failed.push({ ref: `new[${i}]`, errorCode: 'INVALID_BIRTH_DATE', reason: 'birthDate must be in YYYY-MM-DD format' })
+        failed.push({
+          ref: `new[${i}]`,
+          errorCode: 'INVALID_BIRTH_DATE',
+          reason: 'birthDate must be in YYYY-MM-DD format',
+        })
         continue
       }
       birthDate = draft.birthDate
@@ -62,10 +75,7 @@ export async function POST(
   }
 
   // Assign all children (new + existing) to carer via relationships
-  const allChildIds = [
-    ...createdChildren.map((c) => c.childId),
-    ...body.existingChildIds,
-  ]
+  const allChildIds = [...createdChildren.map((c) => c.childId), ...body.existingChildIds]
 
   const assignedRelationships: Relationship[] = allChildIds.map((childId) => {
     const rel: Relationship = {

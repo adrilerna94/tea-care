@@ -10,10 +10,7 @@ import {
   FormSelectTrigger,
   FormSelectValue,
 } from '@/components/ui/select'
-import {
-  formFieldControlClass,
-  formLabelClass,
-} from '@/components/ui/form-field-classes'
+import { formFieldControlClass, formLabelClass } from '@/components/ui/form-field-classes'
 import { DialogForm } from '@/components/ui/dialog-form'
 import { DrawerForm } from '@/components/ui/drawer-form'
 import { useMediaQuery } from '@/hooks/use-media-query'
@@ -57,7 +54,9 @@ export function CarerRegisterModal({
         />
       ))}
       <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
-        <Button type="button" variant="ghost" onClick={onClose}>Cerrar</Button>
+        <Button type="button" variant="ghost" onClick={onClose}>
+          Cerrar
+        </Button>
       </div>
     </div>
   )
@@ -141,16 +140,16 @@ function ChildRegisterForm({
             {child.childFullName ?? '—'}
           </span>
           {total > 1 && (
-            <span className="text-xs text-slate-400">{index + 1}/{total}</span>
+            <span className="text-xs text-slate-400">
+              {index + 1}/{total}
+            </span>
           )}
         </div>
         <div className="flex items-center gap-1.5">
           {child.lastLogDate && !saved && (
             <>
               <ActivityStatusBadge status={child.currentStatus} />
-              <span className="text-xs text-slate-400">
-                último: {child.lastLogDate}
-              </span>
+              <span className="text-xs text-slate-400">último: {child.lastLogDate}</span>
             </>
           )}
           {saved && (
@@ -165,7 +164,10 @@ function ChildRegisterForm({
         <form className="flex flex-col gap-3" onSubmit={handleSubmit(onValid)} noValidate>
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col">
-              <label className={formLabelClass} htmlFor={`status-${child.userActivityId}`}>
+              <label
+                className={formLabelClass}
+                htmlFor={`status-${child.userActivityId}`}
+              >
                 Estado
               </label>
               <FormSelect
@@ -182,7 +184,9 @@ function ChildRegisterForm({
                 </FormSelectTrigger>
                 <FormSelectContent>
                   {STATUS_OPTIONS.map(({ value, label }) => (
-                    <FormSelectItem key={value} value={value}>{label}</FormSelectItem>
+                    <FormSelectItem key={value} value={value}>
+                      {label}
+                    </FormSelectItem>
                   ))}
                 </FormSelectContent>
               </FormSelect>

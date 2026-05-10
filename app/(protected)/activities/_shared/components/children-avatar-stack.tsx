@@ -28,11 +28,14 @@ export function ChildrenAvatarStack({
 
   const visible = children.slice(0, max)
   const dim = size === 'sm' ? 24 : 28
-  const fs  = size === 'sm' ? 9  : 10
+  const fs = size === 'sm' ? 9 : 10
 
   const initials = (c: GroupedChild) =>
     [c.childFirstName, c.childLastName]
-      .filter(Boolean).map((n) => n![0]).join('').toUpperCase() || '?'
+      .filter(Boolean)
+      .map((n) => n![0])
+      .join('')
+      .toUpperCase() || '?'
 
   return (
     <div className="flex items-center gap-1.5">
@@ -44,7 +47,13 @@ export function ChildrenAvatarStack({
               key={c.userActivityId}
               title={c.childFullName ?? undefined}
               className="rounded-full flex items-center justify-center font-semibold shrink-0 border border-white"
-              style={{ width: dim, height: dim, background: col.bg, color: col.color, fontSize: fs }}
+              style={{
+                width: dim,
+                height: dim,
+                background: col.bg,
+                color: col.color,
+                fontSize: fs,
+              }}
             >
               {initials(c)}
             </div>
@@ -53,7 +62,13 @@ export function ChildrenAvatarStack({
         {children.length > max && (
           <div
             className="rounded-full flex items-center justify-center font-semibold shrink-0 border border-white"
-            style={{ width: dim, height: dim, background: '#f1f5f9', color: '#64748b', fontSize: fs }}
+            style={{
+              width: dim,
+              height: dim,
+              background: '#f1f5f9',
+              color: '#64748b',
+              fontSize: fs,
+            }}
           >
             +{children.length - max}
           </div>
@@ -63,7 +78,10 @@ export function ChildrenAvatarStack({
       {children.length > 2 && onViewAll && (
         <button
           type="button"
-          onClick={(e) => { e.stopPropagation(); onViewAll() }}
+          onClick={(e) => {
+            e.stopPropagation()
+            onViewAll()
+          }}
           className="grid h-6 w-6 place-items-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
           aria-label="Ver todos los children"
         >
