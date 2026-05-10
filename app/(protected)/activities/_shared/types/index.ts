@@ -80,6 +80,7 @@ export interface GroupedChild {
   lastLogDate: string | null
   lastNotes: string | null
   isFavorite: boolean
+  createdByUsername: string | null
 }
 
 export interface GroupedCarerActivity {
