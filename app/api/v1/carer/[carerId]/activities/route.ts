@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server'
 import type { CarerActivitiesView } from '@/types/api'
 import { err, filterBySearch, okList, paginate } from '@/lib/api-helpers'
-import { carerActivitiesView } from './data'
+import { getCarerActivitiesView } from './data'
 
 export async function GET(
   request: NextRequest,
@@ -20,7 +20,7 @@ export async function GET(
   const search = searchParams.get('search')
   const childId = searchParams.get('childId')
 
-  let filtered: CarerActivitiesView[] = carerActivitiesView.filter(
+  let filtered: CarerActivitiesView[] = getCarerActivitiesView().filter(
     (row) => row.carerId === carerId,
   )
 
