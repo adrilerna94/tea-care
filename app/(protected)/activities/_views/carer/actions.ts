@@ -1,65 +1,95 @@
 'use server'
 
+import { revalidatePath } from 'next/cache'
+import { apiFetch } from '@/lib/api-fetch'
+import { apiFetch as apiFetchRaw } from '@/server/bff/api-client'
 import type {
+  ApiResponse,
+  BulkAssignChildrenDto,
+  BulkAssignChildrenResponseDto,
+  CarerBulkAssignActivityDto,
+  CarerBulkAssignActivityResponseDto,
   Child,
-  BulkAssignChildrenRequest,
-  BulkAssignChildrenResult,
-  ListResponse,
 } from '@/types/api'
 import type { CarerActivity } from '../../_shared/types'
 
 export async function getCarerChildrenAction(carerId: string): Promise<Child[]> {
-  const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_BASE_URL
-  const res = await fetch(`${baseUrl}/carer/${carerId}/children`)
-  if (!res.ok) throw new Error(`HTTP ${res.status}: failed to fetch children`)
-  const json: ListResponse<Child> = await res.json()
-  return json.data
-}
-
-export async function bulkAssignChildrenAction(
-  carerId: string,
-  dto: BulkAssignChildrenRequest,
-): Promise<BulkAssignChildrenResult> {
-  const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_BASE_URL
-  const res = await fetch(`${baseUrl}/carer/${carerId}/children/bulk`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  })
-  if (!res.ok) throw new Error(`HTTP ${res.status}: failed to bulk assign children`)
-  const json = (await res.json()) as { data: BulkAssignChildrenResult }
-  return json.data
+  const result = await apiFetch<ApiResponse<Child[]>>(
+    `/children/carer/${encodeURIComponent(carerId)}`,
+  )
+  if (!result.success || !result.data) return []
+  return result.data
 }
 
 export async function getCarerActivitiesAction(carerId: string): Promise<CarerActivity[]> {
-  const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_BASE_URL
-  const res = await fetch(`${baseUrl}/carer/${carerId}/activities`, {
-    cache: 'no-store',
+  const result = await apiFetch<ApiResponse<CarerActivity[]>>(
+    `/careractivitiesview/${encodeURIComponent(carerId)}/activities`,
+    { cache: 'no-store' },
+  )
+  if (!result.success || !result.data) return []
+  return result.data
+}
+
+export async function bulkCreateAndAssignChildrenAction(
+  dto: BulkAssignChildrenDto,
+): Promise<BulkAssignChildrenResponseDto> {
+  const res = await apiFetchRaw('/carer/children/bulk', {
+    method: 'POST',
+    body: JSON.stringify(dto),
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status}: failed to fetch activities`)
-  const json = (await res.json()) as { data: CarerActivity[] }
-  return json.data
+  // 200 = all OK, 207 = partial success — both are valid
+  if (res.status !== 200 && res.status !== 207) {
+    const body = await res.json().catch(() => ({})) as ApiResponse<unknown>
+    throw new Error(body.message ?? `API error ${res.status}`)
+  }
+  const result = (await res.json()) as BulkAssignChildrenResponseDto
+  revalidatePath('/activities')
+  return result
+}
+
+export async function bulkAssignActivitiesToChildrenAction(
+  dto: CarerBulkAssignActivityDto,
+): Promise<CarerBulkAssignActivityResponseDto> {
+  const res = await apiFetchRaw('/careractivities/bulk', {
+    method: 'PUT',
+    body: JSON.stringify(dto),
+  })
+  // 200 = all OK, 207 = partial success — both are valid
+  if (res.status !== 200 && res.status !== 207) {
+    const body = await res.json().catch(() => ({})) as ApiResponse<unknown>
+    throw new Error(body.message ?? `API error ${res.status}`)
+  }
+  const result = (await res.json()) as CarerBulkAssignActivityResponseDto
+  revalidatePath('/activities')
+  return result
 }
 
 export async function deleteActivityAssignmentAction(
-  carerId: string,
   userActivityId: string,
 ): Promise<void> {
-  const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_BASE_URL
-  const res = await fetch(`${baseUrl}/carer/${carerId}/activities/${userActivityId}`, {
-    method: 'DELETE',
-  })
-  if (!res.ok && res.status !== 204) {
-    throw new Error(`HTTP ${res.status}: failed to delete activity assignment`)
+  const result = await apiFetch<ApiResponse<boolean>>(
+    `/useractivities/${encodeURIComponent(userActivityId)}`,
+    { method: 'DELETE' },
+  )
+  if (!result.success) {
+    const err = new Error(result.message ?? 'Error al eliminar la asignación') as Error & {
+      code?: string
+    }
+    err.code = result.errors?.[0] ?? 'DELETE_FAILED'
+    throw err
   }
+  revalidatePath('/activities')
 }
 
-export async function deleteChildAction(carerId: string, childId: string): Promise<void> {
-  const baseUrl = process.env.NEXT_PUBLIC_MOCK_API_BASE_URL
-  const res = await fetch(`${baseUrl}/carer/${carerId}/children/${childId}`, {
-    method: 'DELETE',
-  })
-  if (!res.ok && res.status !== 204) {
-    throw new Error(`HTTP ${res.status}: failed to delete child`)
+export async function deleteCarerChildRelationshipAction(
+  relationshipId: string,
+): Promise<void> {
+  const result = await apiFetch<ApiResponse<boolean>>(
+    `/carer-child-relationships/${encodeURIComponent(relationshipId)}`,
+    { method: 'DELETE' },
+  )
+  if (!result.success) {
+    throw new Error(result.message ?? 'Error al eliminar la relación')
   }
+  revalidatePath('/activities')
 }
