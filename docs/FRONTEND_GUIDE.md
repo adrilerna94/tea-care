@@ -9,55 +9,55 @@
 
 ### Framework y Runtime
 
-| Tecnología | Versión | Uso |
-|-----------|---------|-----|
-| Next.js | 16.1.6 | Framework React con App Router |
-| React | 19.2.5 | UI library |
-| TypeScript | 5.4.5 | Tipado estático (modo `strict`) |
-| Node.js | 22.6+ | Runtime — ejecuta TypeScript nativo sin compiladores extra |
+| Tecnología | Versión | Uso                                                        |
+| ---------- | ------- | ---------------------------------------------------------- |
+| Next.js    | 16.1.6  | Framework React con App Router                             |
+| React      | 19.2.5  | UI library                                                 |
+| TypeScript | 5.4.5   | Tipado estático (modo `strict`)                            |
+| Node.js    | 22.6+   | Runtime — ejecuta TypeScript nativo sin compiladores extra |
 
 ### UI y Estilos
 
-| Librería | Versión | Uso |
-|---------|---------|-----|
-| Tailwind CSS | 3.4.4 | Utility-first CSS framework |
-| Lucide React | 0.577.0 | Iconografía SVG |
-| @radix-ui/react-select | 2.2.6 | Primitive accesible para el componente `FormSelect` |
+| Librería               | Versión | Uso                                                 |
+| ---------------------- | ------- | --------------------------------------------------- |
+| Tailwind CSS           | 3.4.4   | Utility-first CSS framework                         |
+| Lucide React           | 0.577.0 | Iconografía SVG                                     |
+| @radix-ui/react-select | 2.2.6   | Primitive accesible para el componente `FormSelect` |
 
 ### Mapas y Visualización
 
-| Librería | Versión | Uso |
-|---------|---------|-----|
-| React Leaflet | 5.0.0 | Mapas interactivos (directorio de terapeutas) |
-| @react-leaflet/core | 3.0.0 | Primitivos React para Leaflet |
-| Leaflet | 1.9.4 | Librería de mapas base |
-| Recharts | 3.8.1 | Gráficos de progreso (barras, áreas) |
+| Librería            | Versión | Uso                                           |
+| ------------------- | ------- | --------------------------------------------- |
+| React Leaflet       | 5.0.0   | Mapas interactivos (directorio de terapeutas) |
+| @react-leaflet/core | 3.0.0   | Primitivos React para Leaflet                 |
+| Leaflet             | 1.9.4   | Librería de mapas base                        |
+| Recharts            | 3.8.1   | Gráficos de progreso (barras, áreas)          |
 
 ### Formularios y Validación
 
-| Librería | Versión | Uso |
-|---------|---------|-----|
-| React Hook Form | 7.72.0 | Gestión de formularios controlados |
-| @hookform/resolvers | 5.2.2 | Adaptador Zod ↔ React Hook Form |
-| Zod | 4.3.6 | Validación de esquemas (sintaxis `error:` de Zod v4) |
+| Librería            | Versión | Uso                                                  |
+| ------------------- | ------- | ---------------------------------------------------- |
+| React Hook Form     | 7.72.0  | Gestión de formularios controlados                   |
+| @hookform/resolvers | 5.2.2   | Adaptador Zod ↔ React Hook Form                      |
+| Zod                 | 4.3.6   | Validación de esquemas (sintaxis `error:` de Zod v4) |
 
 ### HTTP y Estado Servidor
 
-| Herramienta | Uso |
-|------------|-----|
-| `apiFetch` (`lib/api-fetch.ts`) | Wrapper HTTP para llamadas al BFF upstream |
-| Server Components | Data fetching en servidor (sin client fetch) |
-| Server Actions (`"use server"`) | Mutaciones desde el servidor |
-| `server-only` (0.0.1) | Marca código como server-only en build time |
+| Herramienta                     | Uso                                          |
+| ------------------------------- | -------------------------------------------- |
+| `apiFetch` (`lib/api-fetch.ts`) | Wrapper HTTP para llamadas al BFF upstream   |
+| Server Components               | Data fetching en servidor (sin client fetch) |
+| Server Actions (`"use server"`) | Mutaciones desde el servidor                 |
+| `server-only` (0.0.1)           | Marca código como server-only en build time  |
 
 ### Dev Tools
 
-| Herramienta | Versión | Uso |
-|------------|---------|-----|
-| ESLint | 10.0.2 | Linting (flat config `eslint.config.mjs`) |
-| Prettier | 3.8.1 | Formateo de código |
-| PostCSS | 8.4.38 | Procesado de CSS |
-| Autoprefixer | 10.4.19 | Prefijos CSS automáticos |
+| Herramienta  | Versión | Uso                                       |
+| ------------ | ------- | ----------------------------------------- |
+| ESLint       | 10.0.2  | Linting (flat config `eslint.config.mjs`) |
+| Prettier     | 3.8.1   | Formateo de código                        |
+| PostCSS      | 8.4.38  | Procesado de CSS                          |
+| Autoprefixer | 10.4.19 | Prefijos CSS automáticos                  |
 
 ---
 
@@ -134,15 +134,15 @@ TEACare.Frontend/
 
 ### Convenciones de nomenclatura
 
-| Elemento | Convención | Ejemplo |
-|---------|-----------|---------|
-| Componentes | PascalCase | `ActivityCard.tsx` |
-| Páginas (Next.js) | `page.tsx` (fijado por el framework) | `app/(protected)/activities/page.tsx` |
-| Hooks | camelCase + prefijo `use` | `useActivitiesFilter.ts` |
-| Tipos / Interfaces | PascalCase, sin prefijo `I` | `CarerActivitiesView` |
-| Server Actions | camelCase + sufijo `Action` | `assignActivityAction` |
-| Datos (GET) | `data.ts` por feature | `activities/data.ts` |
-| Mutaciones | `actions.ts` por feature | `activities/actions.ts` |
+| Elemento           | Convención                           | Ejemplo                               |
+| ------------------ | ------------------------------------ | ------------------------------------- |
+| Componentes        | PascalCase                           | `ActivityCard.tsx`                    |
+| Páginas (Next.js)  | `page.tsx` (fijado por el framework) | `app/(protected)/activities/page.tsx` |
+| Hooks              | camelCase + prefijo `use`            | `useActivitiesFilter.ts`              |
+| Tipos / Interfaces | PascalCase, sin prefijo `I`          | `CarerActivitiesView`                 |
+| Server Actions     | camelCase + sufijo `Action`          | `assignActivityAction`                |
+| Datos (GET)        | `data.ts` por feature                | `activities/data.ts`                  |
+| Mutaciones         | `actions.ts` por feature             | `activities/actions.ts`               |
 
 ### Patrones arquitectónicos
 
@@ -161,45 +161,54 @@ TEACare.Frontend/
 ```css
 :root {
   /* Fondos */
-  --bg-app:         #f3f5f7;  /* fondo de <main> */
-  --bg-white:       #ffffff;
-  --bg-slate-50:    #f8fafc;
+  --bg-app: #f3f5f7; /* fondo de <main> */
+  --bg-white: #ffffff;
+  --bg-slate-50: #f8fafc;
 
   /* Bordes */
-  --border:         #e2e8f0;
+  --border: #e2e8f0;
 
   /* Texto */
-  --text-primary:   #0f172a;
+  --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted:     #94a3b8;
+  --text-muted: #94a3b8;
 
   /* Botón primario */
   --btn-primary-bg: #0f172a;
   --btn-primary-fg: #ffffff;
 
   /* Badges de estado semánticos */
-  --badge-green-bg: #dcfce7;  --badge-green-fg: #15803d;  /* completado */
-  --badge-amber-bg: #fef9c3;  --badge-amber-fg: #a16207;  /* con ayuda */
-  --badge-red-bg:   #fee2e2;  --badge-red-fg:   #b91c1c;  /* no completado */
-  --badge-slate-bg: #f1f5f9;  --badge-slate-fg: #475569;  /* sin registro */
+  --badge-green-bg: #dcfce7;
+  --badge-green-fg: #15803d; /* completado */
+  --badge-amber-bg: #fef9c3;
+  --badge-amber-fg: #a16207; /* con ayuda */
+  --badge-red-bg: #fee2e2;
+  --badge-red-fg: #b91c1c; /* no completado */
+  --badge-slate-bg: #f1f5f9;
+  --badge-slate-fg: #475569; /* sin registro */
 
   /* Categorías (iconos pasteles) */
-  --icon-teal-bg:   #ccfbf1;  --icon-teal-fg:   #0d9488;  /* higiene */
-  --icon-blue-bg:   #dbeafe;  --icon-blue-fg:   #2563eb;  /* vestirse */
-  --icon-orange-bg: #ffedd5;  --icon-orange-fg: #ea580c;  /* alimentación */
-  --icon-purple-bg: #ede9fe;  --icon-purple-fg: #7c3aed;  /* movilidad */
-  --icon-pink-bg:   #fce7f3;  --icon-pink-fg:   #db2777;  /* comunicación */
+  --icon-teal-bg: #ccfbf1;
+  --icon-teal-fg: #0d9488; /* higiene */
+  --icon-blue-bg: #dbeafe;
+  --icon-blue-fg: #2563eb; /* vestirse */
+  --icon-orange-bg: #ffedd5;
+  --icon-orange-fg: #ea580c; /* alimentación */
+  --icon-purple-bg: #ede9fe;
+  --icon-purple-fg: #7c3aed; /* movilidad */
+  --icon-pink-bg: #fce7f3;
+  --icon-pink-fg: #db2777; /* comunicación */
 
   /* Sombras */
-  --shadow-sm: 0 1px 3px rgba(15,23,42,0.08), 0 1px 2px rgba(15,23,42,0.04);
-  --shadow-md: 0 4px 16px rgba(15,23,42,0.10);
-  --shadow-xl: 0 12px 40px rgba(15,23,42,0.14);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.1);
+  --shadow-xl: 0 12px 40px rgba(15, 23, 42, 0.14);
 }
 
 .dark {
-  --bg-app:       #0f172a;
-  --bg-white:     #1e293b;
-  --border:       #334155;
+  --bg-app: #0f172a;
+  --bg-white: #1e293b;
+  --border: #334155;
   --text-primary: #f1f5f9;
 }
 ```
@@ -208,37 +217,37 @@ TEACare.Frontend/
 
 **Font family:** `'Inter', system-ui, sans-serif`
 
-| Rol tipográfico | Clases Tailwind |
-|----------------|----------------|
-| Título de página | `text-2xl font-bold tracking-tight text-slate-900` |
-| Subtítulo / descripción | `text-sm text-slate-500` |
-| Header de sección | `text-lg font-bold tracking-tight text-slate-900` |
-| `<th>` tabla | `text-sm font-medium text-slate-500` |
-| `<td>` tabla | `text-sm text-slate-700` |
-| Texto auxiliar / muted | `text-sm text-slate-400` |
-| Badges | `text-[11px] font-medium` |
-| Números de estadística | `text-2xl font-bold text-slate-900` |
+| Rol tipográfico         | Clases Tailwind                                    |
+| ----------------------- | -------------------------------------------------- |
+| Título de página        | `text-2xl font-bold tracking-tight text-slate-900` |
+| Subtítulo / descripción | `text-sm text-slate-500`                           |
+| Header de sección       | `text-lg font-bold tracking-tight text-slate-900`  |
+| `<th>` tabla            | `text-sm font-medium text-slate-500`               |
+| `<td>` tabla            | `text-sm text-slate-700`                           |
+| Texto auxiliar / muted  | `text-sm text-slate-400`                           |
+| Badges                  | `text-[11px] font-medium`                          |
+| Números de estadística  | `text-2xl font-bold text-slate-900`                |
 
 ### 3.3 Espaciado y border-radius
 
-| Elemento | Border-radius | Altura / Padding |
-|---------|--------------|-----------------|
-| Cards y wrappers tabla | `rounded-xl` / `rounded-2xl` | `p-4` / `p-5` |
-| Botones | `rounded-md` | `px-4 py-2` |
-| Inputs / SearchBar | `rounded-xl` (mobile) · `rounded-md` (desktop) | `h-12` / `md:h-11` |
-| Badges | `rounded-full` | `px-2 py-0.5` |
-| Drawers mobile | `rounded-t-[1.75rem]` | — |
-| Dropdown select | `rounded-xl` | interior `p-1` |
+| Elemento               | Border-radius                                  | Altura / Padding   |
+| ---------------------- | ---------------------------------------------- | ------------------ |
+| Cards y wrappers tabla | `rounded-xl` / `rounded-2xl`                   | `p-4` / `p-5`      |
+| Botones                | `rounded-md`                                   | `px-4 py-2`        |
+| Inputs / SearchBar     | `rounded-xl` (mobile) · `rounded-md` (desktop) | `h-12` / `md:h-11` |
+| Badges                 | `rounded-full`                                 | `px-2 py-0.5`      |
+| Drawers mobile         | `rounded-t-[1.75rem]`                          | —                  |
+| Dropdown select        | `rounded-xl`                                   | interior `p-1`     |
 
 ### 3.4 Colores de categoría de actividad
 
-| Categoría | bg Tailwind | text Tailwind |
-|-----------|------------|---------------|
-| Higiene personal | `bg-teal-100` | `text-teal-700` |
-| Vestirse | `bg-blue-100` | `text-blue-700` |
-| Alimentación | `bg-orange-100` | `text-orange-700` |
-| Movilidad | `bg-purple-100` | `text-purple-700` |
-| Comunicación | `bg-pink-100` | `text-pink-700` |
+| Categoría        | bg Tailwind     | text Tailwind     |
+| ---------------- | --------------- | ----------------- |
+| Higiene personal | `bg-teal-100`   | `text-teal-700`   |
+| Vestirse         | `bg-blue-100`   | `text-blue-700`   |
+| Alimentación     | `bg-orange-100` | `text-orange-700` |
+| Movilidad        | `bg-purple-100` | `text-purple-700` |
+| Comunicación     | `bg-pink-100`   | `text-pink-700`   |
 
 ---
 
@@ -262,11 +271,11 @@ import { Button, ButtonLink, cn } from '@/components/ui/button'
 <Button as="a" href="https://..." target="_blank" variant="ghost">Enlace externo</Button>
 ```
 
-| Prop | Tipo | Default | Descripción |
-|------|------|---------|-------------|
-| `variant` | `'primary' \| 'ghost' \| 'pill'` | `'primary'` | Estilo visual |
-| `as` | `ElementType` | `'button'` | Elemento HTML subyacente |
-| `className` | `string` | — | Clases adicionales |
+| Prop        | Tipo                             | Default     | Descripción              |
+| ----------- | -------------------------------- | ----------- | ------------------------ |
+| `variant`   | `'primary' \| 'ghost' \| 'pill'` | `'primary'` | Estilo visual            |
+| `as`        | `ElementType`                    | `'button'`  | Elemento HTML subyacente |
+| `className` | `string`                         | —           | Clases adicionales       |
 
 `cn()` también se exporta desde este módulo para composición condicional de clases:
 
@@ -295,11 +304,11 @@ import { Badge } from '@/components/ui/badge'
 <Badge className="bg-slate-100 text-slate-500">Sin registro</Badge>
 ```
 
-| Variant | Aspecto |
-|---------|---------|
-| `default` | `bg-slate-900 text-white` |
-| `secondary` | `bg-slate-100 text-slate-700` |
-| `outline` | `border border-slate-200 bg-white text-slate-700` |
+| Variant     | Aspecto                                           |
+| ----------- | ------------------------------------------------- |
+| `default`   | `bg-slate-900 text-white`                         |
+| `secondary` | `bg-slate-100 text-slate-700`                     |
+| `outline`   | `border border-slate-200 bg-white text-slate-700` |
 
 ---
 
@@ -332,7 +341,7 @@ import {
   FormSelectItem,
 } from '@/components/ui/select'
 
-<FormSelect value={value} onValueChange={setValue}>
+;<FormSelect value={value} onValueChange={setValue}>
   <FormSelectTrigger aria-invalid={!!error}>
     <FormSelectValue placeholder="Selecciona un rol" />
   </FormSelectTrigger>
@@ -355,7 +364,7 @@ Modal centrado para formularios. Se renderiza en un portal sobre `document.body`
 ```tsx
 import { DialogForm } from '@/components/ui/dialog-form'
 
-<DialogForm
+;<DialogForm
   open={isOpen}
   onClose={() => setIsOpen(false)}
   title="Crear usuario"
@@ -366,13 +375,13 @@ import { DialogForm } from '@/components/ui/dialog-form'
 </DialogForm>
 ```
 
-| Prop | Tipo | Default | Descripción |
-|------|------|---------|-------------|
-| `open` | `boolean` | — | Controla visibilidad |
-| `onClose` | `() => void` | — | Callback de cierre |
-| `title` | `string` | — | Título del header |
-| `description` | `string` | — | Subtítulo opcional |
-| `variant` | `'create' \| 'edit' \| 'delete'` | — | `'delete'` oculta el header estándar |
+| Prop          | Tipo                             | Default | Descripción                          |
+| ------------- | -------------------------------- | ------- | ------------------------------------ |
+| `open`        | `boolean`                        | —       | Controla visibilidad                 |
+| `onClose`     | `() => void`                     | —       | Callback de cierre                   |
+| `title`       | `string`                         | —       | Título del header                    |
+| `description` | `string`                         | —       | Subtítulo opcional                   |
+| `variant`     | `'create' \| 'edit' \| 'delete'` | —       | `'delete'` oculta el header estándar |
 
 Solo visible en `md:` y superior. En mobile usar `DrawerForm`.
 
@@ -385,7 +394,7 @@ Bottom sheet desde el borde inferior, solo visible en mobile (`md:hidden`). Admi
 ```tsx
 import { DrawerForm } from '@/components/ui/drawer-form'
 
-<DrawerForm
+;<DrawerForm
   open={isOpen}
   onClose={() => setIsOpen(false)}
   title="Registrar actividad"
@@ -399,8 +408,12 @@ import { DrawerForm } from '@/components/ui/drawer-form'
 
 ```tsx
 <>
-  <DrawerForm open={open} onClose={close} title={title}>{form}</DrawerForm>
-  <DialogForm open={open} onClose={close} title={title}>{form}</DialogForm>
+  <DrawerForm open={open} onClose={close} title={title}>
+    {form}
+  </DrawerForm>
+  <DialogForm open={open} onClose={close} title={title}>
+    {form}
+  </DialogForm>
 </>
 ```
 
@@ -413,7 +426,7 @@ Input de búsqueda con icono izquierdo prefijado (por defecto `Search`).
 ```tsx
 import { SearchBar } from '@/components/ui/search-bar'
 
-<SearchBar
+;<SearchBar
   searchQuery={query}
   onSearchChange={setQuery}
   placeholder="Buscar actividad o terapeuta..."
@@ -421,15 +434,15 @@ import { SearchBar } from '@/components/ui/search-bar'
 
 // Con icono personalizado
 import { Filter } from 'lucide-react'
-<SearchBar searchQuery={q} onSearchChange={setQ} icon={Filter} />
+;<SearchBar searchQuery={q} onSearchChange={setQ} icon={Filter} />
 ```
 
-| Prop | Tipo | Default | Descripción |
-|------|------|---------|-------------|
-| `searchQuery` | `string` | — | Valor controlado |
-| `onSearchChange` | `(v: string) => void` | — | Handler de cambio |
-| `placeholder` | `string` | — | Placeholder del input |
-| `icon` | `LucideIcon` | `Search` | Icono izquierdo |
+| Prop             | Tipo                  | Default  | Descripción           |
+| ---------------- | --------------------- | -------- | --------------------- |
+| `searchQuery`    | `string`              | —        | Valor controlado      |
+| `onSearchChange` | `(v: string) => void` | —        | Handler de cambio     |
+| `placeholder`    | `string`              | —        | Placeholder del input |
+| `icon`           | `LucideIcon`          | `Search` | Icono izquierdo       |
 
 Aplicar debounce de 300ms en el consumer para evitar renders excesivos.
 
@@ -473,13 +486,13 @@ const columns: ColumnDef<User>[] = [
 />
 ```
 
-| Prop | Tipo | Default | Descripción |
-|------|------|---------|-------------|
-| `data` | `TData[]` | — | Filas |
-| `columns` | `ColumnDef<TData>[]` | — | Definición de columnas |
-| `actions` | `(row) => ReactNode` | — | Columna de acciones (opcional) |
-| `actionsColumnWidth` | `string` | `'17%'` | Ancho de la columna acciones |
-| `emptyMessage` | `string` | `'No hay datos'` | Texto en lista vacía |
+| Prop                 | Tipo                 | Default          | Descripción                    |
+| -------------------- | -------------------- | ---------------- | ------------------------------ |
+| `data`               | `TData[]`            | —                | Filas                          |
+| `columns`            | `ColumnDef<TData>[]` | —                | Definición de columnas         |
+| `actions`            | `(row) => ReactNode` | —                | Columna de acciones (opcional) |
+| `actionsColumnWidth` | `string`             | `'17%'`          | Ancho de la columna acciones   |
+| `emptyMessage`       | `string`             | `'No hay datos'` | Texto en lista vacía           |
 
 `ColumnDef.headerShort` muestra el texto abreviado en pantallas `< lg` y el completo en `lg:`.
 
@@ -493,7 +506,7 @@ Composable de card para vistas en grid. Sub-componentes: `CardHeader`, `CardBody
 import { Card, CardHeader, CardBody, CardField, CardFooter } from '@/components/ui/card'
 import { Mail, Phone } from 'lucide-react'
 
-<Card>
+;<Card>
   <CardHeader
     title="María García"
     actions={
@@ -509,7 +522,9 @@ import { Mail, Phone } from 'lucide-react'
     <CardField label="Rol" value={<Badge variant="secondary">Terapeuta</Badge>} />
   </CardBody>
   <CardFooter>
-    <Button variant="ghost" onClick={handleView}>Ver detalle</Button>
+    <Button variant="ghost" onClick={handleView}>
+      Ver detalle
+    </Button>
   </CardFooter>
 </Card>
 ```
@@ -526,15 +541,15 @@ Pantalla vacía para listas sin resultados.
 import { EmptyState } from '@/components/ui/empty-state'
 import { Activity } from 'lucide-react'
 
-<EmptyState
+;<EmptyState
   title="No hay actividades"
   description="Cuando el terapeuta asigne actividades aparecerán aquí."
   icon={<Activity className="h-10 w-10 text-slate-300" />}
-  primaryAction={
-    <Button onClick={handleCreate}>Crear actividad</Button>
-  }
+  primaryAction={<Button onClick={handleCreate}>Crear actividad</Button>}
   secondaryAction={
-    <Button variant="ghost" onClick={handleRefresh}>Recargar</Button>
+    <Button variant="ghost" onClick={handleRefresh}>
+      Recargar
+    </Button>
   }
 />
 ```
@@ -548,7 +563,7 @@ Navegación entre páginas con botones Anterior / Siguiente.
 ```tsx
 import { Pagination } from '@/components/ui/pagination'
 
-<Pagination
+;<Pagination
   page={currentPage}
   totalPages={Math.ceil(total / pageSize)}
   onChange={setCurrentPage}
@@ -590,7 +605,7 @@ Switch accesible con `role="switch"` y `aria-checked`.
 ```tsx
 import { ToggleSwitch } from '@/components/ui/toggle-switch'
 
-<ToggleSwitch
+;<ToggleSwitch
   label="Activo"
   checked={isActive}
   onChange={setIsActive}
@@ -624,7 +639,11 @@ Sistema de notificaciones propio sin dependencias externas. El `<Toaster />` est
 import { toast } from '@/hooks/use-toast'
 
 toast({ title: 'Usuario creado', variant: 'success' })
-toast({ title: 'Error al guardar', description: 'Reinténtalo más tarde', variant: 'error' })
+toast({
+  title: 'Error al guardar',
+  description: 'Reinténtalo más tarde',
+  variant: 'error',
+})
 toast({ title: 'Aviso', variant: 'warning', duration: 6000 })
 
 // Con stat chips (para operaciones bulk):
@@ -632,9 +651,9 @@ toast({
   title: '3 actividades asignadas',
   variant: 'success',
   statsData: [
-    { value: 3, label: 'creadas',      color: 'green'   },
-    { value: 1, label: 'ya existían',  color: 'amber'   },
-    { value: 0, label: 'con error',    color: 'neutral' },
+    { value: 3, label: 'creadas', color: 'green' },
+    { value: 1, label: 'ya existían', color: 'amber' },
+    { value: 0, label: 'con error', color: 'neutral' },
   ],
 })
 
@@ -648,12 +667,12 @@ toast({
 
 **Desde Server Actions** — usar los adapters de `lib/toast-adapters.ts` que devuelven el payload serializable.
 
-| Variante | Icono | Color acento |
-|---------|-------|-------------|
-| `success` | `CheckCircle2` | Verde |
-| `error` | `XCircle` | Rojo |
-| `info` | `Info` | Azul |
-| `warning` | `AlertTriangle` | Ámbar |
+| Variante  | Icono           | Color acento |
+| --------- | --------------- | ------------ |
+| `success` | `CheckCircle2`  | Verde        |
+| `error`   | `XCircle`       | Rojo         |
+| `info`    | `Info`          | Azul         |
+| `warning` | `AlertTriangle` | Ámbar        |
 
 `duration` por defecto: `4000ms`. Cierre automático con barra de progreso animada.
 
@@ -668,13 +687,13 @@ Layout wrapper que encapsula sidebar desktop (250px fija) + header mobile con dr
 import { SidebarContainer } from '@/components/ui/sidebar-container'
 import { requireAuth } from '@/server/auth/session'
 
-export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
+export default async function ProtectedLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   const session = await requireAuth()
-  return (
-    <SidebarContainer role={session.role}>
-      {children}
-    </SidebarContainer>
-  )
+  return <SidebarContainer role={session.role}>{children}</SidebarContainer>
 }
 ```
 
@@ -706,11 +725,11 @@ import { cn } from '@/components/ui/button'
 <input className={cn(formFieldControlClass, hasError && 'ring-2 ring-red-500')} />
 ```
 
-| Token | Clases aplicadas |
-|-------|-----------------|
+| Token                   | Clases aplicadas                                                                                                                                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `formFieldControlClass` | `h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-400 md:h-11 md:rounded-md disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed` |
-| `formLabelClass` | `mb-1.5 block text-xs font-medium text-slate-600` |
-| `formErrorClass` | `mt-1 text-xs font-medium text-red-600` |
+| `formLabelClass`        | `mb-1.5 block text-xs font-medium text-slate-600`                                                                                                                                                                                                                    |
+| `formErrorClass`        | `mt-1 text-xs font-medium text-red-600`                                                                                                                                                                                                                              |
 
 ---
 
@@ -718,48 +737,48 @@ import { cn } from '@/components/ui/button'
 
 ### Breakpoints
 
-| Breakpoint | Prefijo | Ancho | Uso en TEA Care |
-|-----------|---------|-------|----------------|
-| Mobile | (default) | 0px | Cards en grid, `DrawerForm`, header con hamburger, FAB |
-| Medium | `md:` | 768px | Sidebar fija, `DialogForm`, tabla, layout 2 columnas |
-| Large | `lg:` | 1024px | Headers de tabla completos (`headerShort` → `header`) |
+| Breakpoint | Prefijo   | Ancho  | Uso en TEA Care                                        |
+| ---------- | --------- | ------ | ------------------------------------------------------ |
+| Mobile     | (default) | 0px    | Cards en grid, `DrawerForm`, header con hamburger, FAB |
+| Medium     | `md:`     | 768px  | Sidebar fija, `DialogForm`, tabla, layout 2 columnas   |
+| Large      | `lg:`     | 1024px | Headers de tabla completos (`headerShort` → `header`)  |
 
 ### Componentes por breakpoint
 
-| Componente | Mobile | Desktop (`md:`) |
-|-----------|--------|----------------|
-| Navegación | Header sticky + drawer full-screen | Sidebar fija 250px |
-| Lista | Grid de `Card` | `Table` |
-| Formularios | `DrawerForm` (bottom sheet) | `DialogForm` (modal centrado) |
-| Botón crear | FAB flotante `fixed bottom-right` | Botón primario en toolbar |
+| Componente  | Mobile                             | Desktop (`md:`)               |
+| ----------- | ---------------------------------- | ----------------------------- |
+| Navegación  | Header sticky + drawer full-screen | Sidebar fija 250px            |
+| Lista       | Grid de `Card`                     | `Table`                       |
+| Formularios | `DrawerForm` (bottom sheet)        | `DialogForm` (modal centrado) |
+| Botón crear | FAB flotante `fixed bottom-right`  | Botón primario en toolbar     |
 
 ---
 
 ## 6. Iconografía (Lucide React)
 
-| Icono | Nombre Lucide | Uso principal |
-|-------|--------------|---------------|
-| ☰ | `Menu` | Hamburger mobile |
-| ✕ | `X` | Cerrar panels / modales |
-| 🔍 | `Search` | SearchBar |
-| ➕ | `Plus` | Crear / FAB |
-| 🗑 | `Trash2` | `DeleteButton` |
-| ✏️ | `Pencil` | `EditButton` |
-| ✓ | `Check` | Item seleccionado en Select |
-| ∨ | `ChevronDown` | Trigger de Select |
-| ‹ / › | `ChevronLeft / ChevronRight` | Paginación |
-| 🏠 | `LayoutDashboard` | Nav Dashboard |
-| ⚡ | `Activity` | Nav Actividades |
-| 👥 | `Users` | Nav Admin / Carers |
-| 📁 | `FolderTree` | Nav Categorías |
-| 🛡 | `Shield` | Nav Roles |
-| 📄 | `FileText` | Nav documentos |
-| ⚠️ | `AlertCircle` | Nav advertencias |
-| 🤝 | `HeartHandshake` | Nav relaciones / SOS |
-| ✅ | `CheckCircle2` | Toast success |
-| ❌ | `XCircle` | Toast error |
-| ℹ️ | `Info` | Toast info |
-| ⚠️ | `AlertTriangle` | Toast warning |
+| Icono | Nombre Lucide                | Uso principal               |
+| ----- | ---------------------------- | --------------------------- |
+| ☰    | `Menu`                       | Hamburger mobile            |
+| ✕     | `X`                          | Cerrar panels / modales     |
+| 🔍    | `Search`                     | SearchBar                   |
+| ➕    | `Plus`                       | Crear / FAB                 |
+| 🗑    | `Trash2`                     | `DeleteButton`              |
+| ✏️    | `Pencil`                     | `EditButton`                |
+| ✓     | `Check`                      | Item seleccionado en Select |
+| ∨     | `ChevronDown`                | Trigger de Select           |
+| ‹ / › | `ChevronLeft / ChevronRight` | Paginación                  |
+| 🏠    | `LayoutDashboard`            | Nav Dashboard               |
+| ⚡    | `Activity`                   | Nav Actividades             |
+| 👥    | `Users`                      | Nav Admin / Carers          |
+| 📁    | `FolderTree`                 | Nav Categorías              |
+| 🛡    | `Shield`                     | Nav Roles                   |
+| 📄    | `FileText`                   | Nav documentos              |
+| ⚠️    | `AlertCircle`                | Nav advertencias            |
+| 🤝    | `HeartHandshake`             | Nav relaciones / SOS        |
+| ✅    | `CheckCircle2`               | Toast success               |
+| ❌    | `XCircle`                    | Toast error                 |
+| ℹ️    | `Info`                       | Toast info                  |
+| ⚠️    | `AlertTriangle`              | Toast warning               |
 
 **Tamaños estándar:** `h-4 w-4` (inline / botones) · `size-[18px]` (nav sidebar) · `h-5 w-5` (cards / stats) · `h-6 w-6` (headers de sección)
 
@@ -803,37 +822,37 @@ Las Server Actions usan los adapters de `lib/toast-adapters.ts` para devolver pa
 export type ActivityStatus = 'completed' | 'with_help' | 'not_completed'
 
 export type CarerActivitiesView = {
-  userActivityId:       string
-  activityId:           string
-  carerId:              string
-  therapistId:          string
-  therapistFullName:    string
-  therapistEmail:       string
-  specialtyName:        string | null
-  categoryId:           number
-  categoryName:         string
-  categoryImageUrl:     string | null    // null → usar icono Lucide como fallback
-  title:                string
-  objective:            string | null
-  fullDescription:      string | null
-  steps:                string | null
-  materials:            string | null
-  estimatedMinutes:     number | null
-  currentStatus:        ActivityStatus | null
-  lastLogDate:          string | null    // ISO 8601
-  lastNotes:            string | null
-  totalLogs:            number
-  completedCount:       number
-  withHelpCount:        number
-  notCompletedCount:    number
-  progressPercentage:   number           // 0–100
-  isFavorite:           boolean
-  assignedAt:           string           // ISO 8601
-  activityCreatedAt:    string
-  activityUpdatedAt:    string | null
-  childId:              string | null
-  childFullName:        string | null
-  createdByRole:        'therapist' | 'carer' | 'admin' | null
+  userActivityId: string
+  activityId: string
+  carerId: string
+  therapistId: string
+  therapistFullName: string
+  therapistEmail: string
+  specialtyName: string | null
+  categoryId: number
+  categoryName: string
+  categoryImageUrl: string | null // null → usar icono Lucide como fallback
+  title: string
+  objective: string | null
+  fullDescription: string | null
+  steps: string | null
+  materials: string | null
+  estimatedMinutes: number | null
+  currentStatus: ActivityStatus | null
+  lastLogDate: string | null // ISO 8601
+  lastNotes: string | null
+  totalLogs: number
+  completedCount: number
+  withHelpCount: number
+  notCompletedCount: number
+  progressPercentage: number // 0–100
+  isFavorite: boolean
+  assignedAt: string // ISO 8601
+  activityCreatedAt: string
+  activityUpdatedAt: string | null
+  childId: string | null
+  childFullName: string | null
+  createdByRole: 'therapist' | 'carer' | 'admin' | null
 }
 ```
 
@@ -875,17 +894,17 @@ export type ApiResponse<T> = {
 export type ApiRole = 'therapist' | 'carer' | 'admin'
 ```
 
-| Acción | carer | therapist | admin |
-|--------|-------|-----------|-------|
-| Ver actividades propias | ✅ | ✅ | ✅ |
-| Crear actividad | ❌ | ✅ | ✅ |
-| Editar actividad | ❌ | ✅ (propia) | ✅ |
-| Eliminar actividad | ❌ | ✅ (propia) | ✅ |
-| Registrar log de progreso | ✅ | ❌ | — |
-| Marcar favorito | ✅ | ❌ | — |
-| Ver directorio de terapeutas | ✅ | ❌ | — |
-| Ver directorio de carers | ❌ | ✅ | — |
-| Acceso a panel admin | ❌ | ❌ | ✅ |
+| Acción                       | carer | therapist   | admin |
+| ---------------------------- | ----- | ----------- | ----- |
+| Ver actividades propias      | ✅    | ✅          | ✅    |
+| Crear actividad              | ❌    | ✅          | ✅    |
+| Editar actividad             | ❌    | ✅ (propia) | ✅    |
+| Eliminar actividad           | ❌    | ✅ (propia) | ✅    |
+| Registrar log de progreso    | ✅    | ❌          | —     |
+| Marcar favorito              | ✅    | ❌          | —     |
+| Ver directorio de terapeutas | ✅    | ❌          | —     |
+| Ver directorio de carers     | ❌    | ✅          | —     |
+| Acceso a panel admin         | ❌    | ❌          | ✅    |
 
 **Guards en server components:**
 
@@ -913,21 +932,27 @@ Redirige a `/login` si no hay sesión y a `/access-denied` si el rol no tiene ac
 const formatDate = (iso: string | null): string => {
   if (!iso) return '—'
   return new Intl.DateTimeFormat('es-ES', {
-    day: 'numeric', month: 'short',
-  }).format(new Date(iso))  // → "27 abr"
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(iso)) // → "27 abr"
 }
 
 // Color de barra de progreso según estado
 const progressBarColor: Record<ActivityStatus | 'none', string> = {
-  completed:     'bg-green-500',
-  with_help:     'bg-amber-400',
+  completed: 'bg-green-500',
+  with_help: 'bg-amber-400',
   not_completed: 'bg-red-400',
-  none:          'bg-slate-300',
+  none: 'bg-slate-300',
 }
 
 // Iniciales de avatar
 const getInitials = (name: string) =>
-  name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase()
+  name
+    .split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase()
 ```
 
 ---
@@ -1029,6 +1054,7 @@ npm run format:check  # Prettier — solo comprueba (útil en CI)
 - `.vscode/settings.json` activa format-on-save y ESLint auto-fix en save
 
 **Reglas de equipo:**
+
 - Ejecutar `npm run lint` antes de cada push
 - Nunca deshabilitar reglas ESLint sin consenso del equipo
 - No reformatear código manualmente — dejar a Prettier
@@ -1048,4 +1074,4 @@ npm run format:check  # Prettier — solo comprueba (útil en CI)
 
 ---
 
-*Última actualización: ver git log — docs/FRONTEND_GUIDE.md*
+_Última actualización: ver git log — docs/FRONTEND_GUIDE.md_

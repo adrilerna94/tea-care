@@ -2,21 +2,21 @@
 
 ## Quick-reference table
 
-| Route | Page file | Roles | Description |
-|-------|-----------|-------|-------------|
-| `/` | `app/page.tsx` | Public | Landing / home |
-| `/login` | `app/(auth)/login/page.tsx` | Public | Login |
-| `/register` | `app/(auth)/register/page.tsx` | Public | Register |
-| `/dashboard` | `app/(protected)/dashboard/page.tsx` | All | Dashboard |
-| `/activities` | `app/(protected)/activities/page.tsx` | carer, therapist | Role-branched activities view |
-| `/sos` | `app/(protected)/sos/page.tsx` | carer | Crisis support |
-| `/carers` | `app/(protected)/carers/page.tsx` | therapist | Carer directory |
-| `/therapists` | `app/(protected)/therapists/page.tsx` | carer | Therapist directory with map |
-| `/access-denied` | `app/(protected)/access-denied/page.tsx` | All | 403 error page |
-| `/admin/users` | `app/(protected)/admin/users/page.tsx` | admin | User management |
-| `/admin/categories` | `app/(protected)/admin/categories/page.tsx` | admin | Activity category management |
-| `/admin/roles` | `app/(protected)/admin/roles/page.tsx` | admin | Role management |
-| `/admin/activities` | `app/(protected)/admin/activities/page.tsx` | admin | Activity management |
+| Route               | Page file                                   | Roles            | Description                   |
+| ------------------- | ------------------------------------------- | ---------------- | ----------------------------- |
+| `/`                 | `app/page.tsx`                              | Public           | Landing / home                |
+| `/login`            | `app/(auth)/login/page.tsx`                 | Public           | Login                         |
+| `/register`         | `app/(auth)/register/page.tsx`              | Public           | Register                      |
+| `/dashboard`        | `app/(protected)/dashboard/page.tsx`        | All              | Dashboard                     |
+| `/activities`       | `app/(protected)/activities/page.tsx`       | carer, therapist | Role-branched activities view |
+| `/sos`              | `app/(protected)/sos/page.tsx`              | carer            | Crisis support                |
+| `/carers`           | `app/(protected)/carers/page.tsx`           | therapist        | Carer directory               |
+| `/therapists`       | `app/(protected)/therapists/page.tsx`       | carer            | Therapist directory with map  |
+| `/access-denied`    | `app/(protected)/access-denied/page.tsx`    | All              | 403 error page                |
+| `/admin/users`      | `app/(protected)/admin/users/page.tsx`      | admin            | User management               |
+| `/admin/categories` | `app/(protected)/admin/categories/page.tsx` | admin            | Activity category management  |
+| `/admin/roles`      | `app/(protected)/admin/roles/page.tsx`      | admin            | Role management               |
+| `/admin/activities` | `app/(protected)/admin/activities/page.tsx` | admin            | Activity management           |
 
 > **⏸️ `/dashboard`** — Ruta definida en el router pero vista no implementada por limitaciones
 > de tiempo en esta iteración. Candidata para incluir en el siguiente ciclo de desarrollo.
@@ -58,27 +58,28 @@ const session = await requireRole(['carer', 'therapist'])
 >
 > **No exponen lógica de negocio real ni acceden a la base de datos.**
 
-| Ruta Next.js (`/api/...`) | Método | Datos que simula | Endpoint backend real (destino final) | Estado |
-|--------------------------|--------|-----------------|--------------------------------------|--------|
-| `/api/v1/carer/[carerId]/activities` | GET | Lista de actividades asignadas al carer | `GET /api/v1/carer/{carerId}/activities` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/activities/[userActivityId]` | GET / DELETE | Detalle y eliminación de user-activity | `GET/DELETE /api/v1/carer/{carerId}/activities/{id}` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/children` | GET / POST | Lista y creación de hijos del carer | `GET/POST /api/v1/carer/{carerId}/children` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/children/[childId]` | GET / PATCH / DELETE | Detalle y edición de hijo | `GET/PATCH/DELETE /api/v1/carer/{carerId}/children/{id}` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/children/bulk` | POST | Creación masiva de hijos con asignación | `POST /api/v1/carer/{carerId}/children/bulk` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/relationships` | POST | Relación carer-hijo | `POST /api/v1/carer/{carerId}/relationships` | 🟡 Mock activo |
-| `/api/v1/carer/[carerId]/relationships/bulk` | POST | Asignación masiva de relaciones | `POST /api/v1/carer/{carerId}/relationships/bulk` | 🟡 Mock activo |
-| `/api/v1/therapist/[therapistId]/carers` | GET | Lista de carers vinculados al terapeuta | `GET /api/v1/therapist/{therapistId}/carers` | 🟡 Mock activo |
-| `/api/v1/therapist/[therapistId]/carers/[carerId]` | GET | Relación terapeuta-carer específica | `GET /api/v1/therapist/{therapistId}/carers/{id}` | 🟡 Mock activo |
-| `/api/v1/relationships` | GET / POST | Relaciones terapeuta-carer globales | `GET/POST /api/v1/relationships` | 🟡 Mock activo |
-| `/api/v1/relationships/[relationshipId]` | PATCH | Actualizar estado de relación | `PATCH /api/v1/relationships/{id}` | 🟡 Mock activo |
-| `/api/v1/children` | POST | Crear hijo | `POST /api/v1/children` | 🟡 Mock activo |
-| `/api/v1/specialties` | GET | Lista de especialidades de terapeutas | `GET /api/v1/specialties` | 🟡 Mock activo |
-| `/api/v1/therapists-directory` | GET | Directorio público de terapeutas | `GET /api/v1/therapists-directory` | 🟡 Mock activo |
-| `/api/v1/user-activities` | POST | Asignación de actividad a usuario | `POST /api/v1/user-activities` | 🟡 Mock activo |
-| `/api/v1/user-activities/[userActivityId]/logs` | GET / POST | Logs de progreso de una actividad | `GET/POST /api/v1/user-activities/{id}/logs` | 🟡 Mock activo |
-| `/api/v1/user-activities/[userActivityId]/favorite` | PATCH | Toggle de favorito | `PATCH /api/v1/user-activities/{id}/favorite` | 🟡 Mock activo |
+| Ruta Next.js (`/api/...`)                             | Método               | Datos que simula                        | Endpoint backend real (destino final)                    | Estado         |
+| ----------------------------------------------------- | -------------------- | --------------------------------------- | -------------------------------------------------------- | -------------- |
+| `/api/v1/carer/[carerId]/activities`                  | GET                  | Lista de actividades asignadas al carer | `GET /api/v1/carer/{carerId}/activities`                 | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/activities/[userActivityId]` | GET / DELETE         | Detalle y eliminación de user-activity  | `GET/DELETE /api/v1/carer/{carerId}/activities/{id}`     | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/children`                    | GET / POST           | Lista y creación de hijos del carer     | `GET/POST /api/v1/carer/{carerId}/children`              | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/children/[childId]`          | GET / PATCH / DELETE | Detalle y edición de hijo               | `GET/PATCH/DELETE /api/v1/carer/{carerId}/children/{id}` | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/children/bulk`               | POST                 | Creación masiva de hijos con asignación | `POST /api/v1/carer/{carerId}/children/bulk`             | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/relationships`               | POST                 | Relación carer-hijo                     | `POST /api/v1/carer/{carerId}/relationships`             | 🟡 Mock activo |
+| `/api/v1/carer/[carerId]/relationships/bulk`          | POST                 | Asignación masiva de relaciones         | `POST /api/v1/carer/{carerId}/relationships/bulk`        | 🟡 Mock activo |
+| `/api/v1/therapist/[therapistId]/carers`              | GET                  | Lista de carers vinculados al terapeuta | `GET /api/v1/therapist/{therapistId}/carers`             | 🟡 Mock activo |
+| `/api/v1/therapist/[therapistId]/carers/[carerId]`    | GET                  | Relación terapeuta-carer específica     | `GET /api/v1/therapist/{therapistId}/carers/{id}`        | 🟡 Mock activo |
+| `/api/v1/relationships`                               | GET / POST           | Relaciones terapeuta-carer globales     | `GET/POST /api/v1/relationships`                         | 🟡 Mock activo |
+| `/api/v1/relationships/[relationshipId]`              | PATCH                | Actualizar estado de relación           | `PATCH /api/v1/relationships/{id}`                       | 🟡 Mock activo |
+| `/api/v1/children`                                    | POST                 | Crear hijo                              | `POST /api/v1/children`                                  | 🟡 Mock activo |
+| `/api/v1/specialties`                                 | GET                  | Lista de especialidades de terapeutas   | `GET /api/v1/specialties`                                | 🟡 Mock activo |
+| `/api/v1/therapists-directory`                        | GET                  | Directorio público de terapeutas        | `GET /api/v1/therapists-directory`                       | 🟡 Mock activo |
+| `/api/v1/user-activities`                             | POST                 | Asignación de actividad a usuario       | `POST /api/v1/user-activities`                           | 🟡 Mock activo |
+| `/api/v1/user-activities/[userActivityId]/logs`       | GET / POST           | Logs de progreso de una actividad       | `GET/POST /api/v1/user-activities/{id}/logs`             | 🟡 Mock activo |
+| `/api/v1/user-activities/[userActivityId]/favorite`   | PATCH                | Toggle de favorito                      | `PATCH /api/v1/user-activities/{id}/favorite`            | 🟡 Mock activo |
 
 **Leyenda de estado:**
+
 - 🟡 Mock activo — backend aún no tiene este endpoint listo
 - ✅ Migrado — el frontend ya apunta al backend real; esta ruta puede eliminarse
 - 🗑️ Eliminada — mock retirado

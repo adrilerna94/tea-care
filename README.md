@@ -146,12 +146,12 @@ y el cliente nunca puede leer ni manipular.
 
 ### Beneficios de seguridad
 
-| Amenaza | Sin BFF Session | Con BFF Session |
-|---------|----------------|----------------|
-| XSS roba token de autenticación | ✅ Posible (token en JS) | ❌ Imposible (cookie HttpOnly) |
-| CSRF | Requiere CORS configurado | Mitigado con SameSite=Strict |
-| Token expuesto en DevTools | ✅ Visible en Network tab | ❌ Solo la cookie opaca |
-| Renovación de tokens | Manual en cliente | Transparente en servidor |
+| Amenaza                         | Sin BFF Session           | Con BFF Session                |
+| ------------------------------- | ------------------------- | ------------------------------ |
+| XSS roba token de autenticación | ✅ Posible (token en JS)  | ❌ Imposible (cookie HttpOnly) |
+| CSRF                            | Requiere CORS configurado | Mitigado con SameSite=Strict   |
+| Token expuesto en DevTools      | ✅ Visible en Network tab | ❌ Solo la cookie opaca        |
+| Renovación de tokens            | Manual en cliente         | Transparente en servidor       |
 
 ### Cómo funciona en el código
 
@@ -174,12 +174,12 @@ export async function getCarerActivities(carerId: string) {
 
 ### Variables de entorno relacionadas
 
-| Variable | Descripción | Ejemplo |
-|---------|-------------|---------|
-| `BFF_SESSION_SECRET` | Clave para firmar/verificar la cookie de sesión | `openssl rand -base64 32` |
-| `BFF_SESSION_MAX_AGE` | Duración de la sesión en segundos | `86400` (24h) |
-| `BACKEND_API_URL` | URL base del backend real (solo accesible desde el servidor) | `http://localhost:8080` |
-| `BFF_SESSION_SECURE` | Forzar cookie Secure (HTTPS) en producción | `true` |
+| Variable              | Descripción                                                  | Ejemplo                   |
+| --------------------- | ------------------------------------------------------------ | ------------------------- |
+| `BFF_SESSION_SECRET`  | Clave para firmar/verificar la cookie de sesión              | `openssl rand -base64 32` |
+| `BFF_SESSION_MAX_AGE` | Duración de la sesión en segundos                            | `86400` (24h)             |
+| `BACKEND_API_URL`     | URL base del backend real (solo accesible desde el servidor) | `http://localhost:8080`   |
+| `BFF_SESSION_SECURE`  | Forzar cookie Secure (HTTPS) en producción                   | `true`                    |
 
 > **⚠️ `BACKEND_API_URL` nunca debe ser una variable pública (`NEXT_PUBLIC_*`).**  
 > Si está expuesta al cliente, cualquiera puede llamar al backend directamente, anulando el BFF.
