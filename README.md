@@ -94,7 +94,7 @@ The backend lives in a separate repository.
 | **Stack**    | .NET Core + PostgreSQL + Supabase                                                     |
 | **API docs** | [teacare.duckdns.org/index.html](https://teacare.duckdns.org/index.html) (Swagger UI) |
 
-Set `NEXT_PUBLIC_API_BASE_URL=https://teacare.duckdns.org` in your `.env.local` to point this frontend at the live backend.
+Set `API_BASE_URL=https://teacare.duckdns.org` in your `.env.local` to point this frontend at the live backend.
 
 ## Development Setup
 
@@ -114,7 +114,7 @@ npm run dev
 - Environment variables:
   - Copy `.env.local.example` to `.env.local` and fill values.
   - Current variables:
-    - `NEXT_PUBLIC_API_BASE_URL` (backend base URL; backend lives in a separate repo)
+    - `API_BASE_URL` (backend base URL; backend lives in a separate repo)
 
 ## Seguridad — BFF Session (`BFF_SESSION`)
 
@@ -174,12 +174,9 @@ export async function getCarerActivities(carerId: string) {
 
 ### Variables de entorno relacionadas
 
-| Variable              | Descripción                                                  | Ejemplo                   |
-| --------------------- | ------------------------------------------------------------ | ------------------------- |
-| `BFF_SESSION_SECRET`  | Clave para firmar/verificar la cookie de sesión              | `openssl rand -base64 32` |
-| `BFF_SESSION_MAX_AGE` | Duración de la sesión en segundos                            | `86400` (24h)             |
-| `BACKEND_API_URL`     | URL base del backend real (solo accesible desde el servidor) | `http://localhost:8080`   |
-| `BFF_SESSION_SECURE`  | Forzar cookie Secure (HTTPS) en producción                   | `true`                    |
+| Variable             | Descripción                                     | Ejemplo                   |
+| -------------------- | ----------------------------------------------- | ------------------------- |
+| `BFF_SESSION_SECRET` | Clave para firmar/verificar la cookie de sesión | `openssl rand -base64 32` |
 
 > **⚠️ `BACKEND_API_URL` nunca debe ser una variable pública (`NEXT_PUBLIC_*`).**  
 > Si está expuesta al cliente, cualquiera puede llamar al backend directamente, anulando el BFF.
@@ -227,9 +224,10 @@ The app is deployed on Vercel with automatic deployments on every push to `main`
 
 ### Environment variables (Vercel)
 
-| Variable                   | Description                                                 |
-| -------------------------- | ----------------------------------------------------------- |
-| `NEXT_PUBLIC_API_BASE_URL` | Base URL of the backend API — `https://teacare.duckdns.org` |
+| Variable             | Description                                                 |
+| -------------------- | ----------------------------------------------------------- | ------------------------- |
+| `API_BASE_URL`       | Base URL of the backend API — `https://teacare.duckdns.org` |
+| `BFF_SESSION_SECRET` | Clave para firmar/verificar la cookie de sesión             | `openssl rand -base64 32` |
 
 ## Git Workflow (GitFlow-inspired)
 
