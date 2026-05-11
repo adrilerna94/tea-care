@@ -9,7 +9,7 @@ Web app to support caregivers and therapists of children with ASD (TEA). This is
 - TypeScript
 - TailwindCSS
 - Vercel (deployment)
-- Backend is a separate repository (.NET Core + PostgreSQL + Supabase)
+- Backend is a separate repository (.NET Core + PostgreSQL + Supabase) — [repo](https://github.com/qalcaraz/TEACare.Backend) · [API docs (Swagger)](https://teacare.duckdns.org/index.html)
 
 ## Architecture Overview
 
@@ -91,6 +91,18 @@ Web app to support caregivers and therapists of children with ASD (TEA). This is
 # └── favicon.ico
 ```
 
+## Backend
+
+The backend lives in a separate repository.
+
+| | |
+|---|---|
+| **Repo** | [github.com/qalcaraz/TEACare.Backend](https://github.com/qalcaraz/TEACare.Backend) |
+| **Stack** | .NET Core + PostgreSQL + Supabase |
+| **API docs** | [teacare.duckdns.org/index.html](https://teacare.duckdns.org/index.html) (Swagger UI) |
+
+Set `NEXT_PUBLIC_API_BASE_URL=https://teacare.duckdns.org` in your `.env.local` to point this frontend at the live backend.
+
 ## Development Setup
 
 - Recommended Node.js: 18+ (or 20+)
@@ -123,9 +135,22 @@ npm run dev
 
 ## Deployment (Vercel)
 
+**Live app:** [https://tea-care.vercel.app](https://tea-care.vercel.app)
+
+The app is deployed on Vercel with automatic deployments on every push to `main`.
+
+### Deploy steps
+
 1. Create a new Vercel project and link this repo.
 2. Set required environment variables in Vercel (same keys as `.env.local`).
 3. Use the default Next.js build settings.
+4. Every push to `main` triggers an automatic production deployment.
+
+### Environment variables (Vercel)
+
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | Base URL of the backend API — `https://teacare.duckdns.org` |
 
 ## Git Workflow (GitFlow-inspired)
 
@@ -183,7 +208,7 @@ gitGraph
 - `docs:` documentation
 - `refactor:` non-functional code changes
 
-### Working With This Repo’s Structure
+### Working With This Repo's Structure
 
 - Keep changes scoped to the feature you are working on.
   - Example: Activities work should stay within `app/(protected)/activities/*` and shared components only when necessary.
