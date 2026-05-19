@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { apiFetch } from '@/server/bff/api-client'
 import { mapBackendError } from '@/auth/backend-errors'
+import type { ChildOption } from '../activities/types'
 
 const CARERS_PATH = '/carers'
 const RELATIONSHIPS_BASE = '/therapistcarerrelationships'
@@ -82,4 +83,32 @@ export async function updateCarerRelationshipAction(
   }
   const body = await res.json().catch(() => ({}))
   return { success: false, error: mapBackendError(body).globalError }
+}
+
+export async function getCarerChildrenAction(carerId: string): Promise<ChildOption[]> {
+  let res: Response
+  try {
+    res = await apiFetch(`/children/carer/${encodeURIComponent(carerId)}`, {
+      redirectOnForbidden: true,
+    })
+  } catch {
+    return []
+  }
+  if (!res.ok) return []
+  const body = await res.json().catch(() => ({ success: false, data: null }))
+  if (!body.success || !body.data) return []
+  return (
+    body.data as Array<{
+      id: string
+      firstName: string
+      lastName: string
+      birthDate?: string | null
+    }>
+  ).map((c) => ({
+    childId: c.id,
+    childFullName: `${c.firstName} ${c.lastName}`.trim(),
+    firstName: c.firstName,
+    lastName: c.lastName,
+    birthDate: c.birthDate ?? null,
+  }))
 }

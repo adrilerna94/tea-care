@@ -164,6 +164,32 @@ export const SPECIALTY_OPTIONS = [
   'Psicología',
 ] as const
 
+function mapStepItems(arr: unknown[]): string[] {
+  return arr
+    .map((item) =>
+      typeof item === 'object' && item !== null && 'description' in item
+        ? String((item as Record<string, unknown>).description)
+        : String(item),
+    )
+    .filter(Boolean)
+}
+
+export function parseSteps(raw: unknown): string[] {
+  if (raw == null) return []
+  if (Array.isArray(raw)) return mapStepItems(raw)
+  if (typeof raw !== 'string') return []
+  try {
+    const parsed = JSON.parse(raw)
+    if (Array.isArray(parsed)) return mapStepItems(parsed)
+  } catch {
+    // not JSON — fall through to plain-text path
+  }
+  return raw
+    .split('\n')
+    .map((s) => s.replace(/^\s*\d+[.)]\s*/, '').trim())
+    .filter(Boolean)
+}
+
 export function groupCarerActivities(
   activities: CarerActivity[],
 ): GroupedCarerActivity[] {

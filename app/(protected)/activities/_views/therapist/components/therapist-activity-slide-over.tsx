@@ -10,6 +10,7 @@ import { ActivityStatusBadge } from '../../../components/activity-status-badge'
 import { ActivityAvatar } from '../../../components/activity-avatar'
 import { formatShortDate } from '../../../types'
 import type { TherapistActivityView } from '../../../types'
+import { parseSteps } from '../../../_shared/utils'
 import { derivedStatus } from './therapist-activity-row'
 import { TherapistActivityChart } from './therapist-activity-chart'
 
@@ -66,8 +67,7 @@ export function TherapistActivitySlideOver({
   if (!activity) return null
 
   const status = derivedStatus(activity)
-  const steps =
-    typeof activity.steps === 'string' ? activity.steps.split('\n').filter(Boolean) : null
+  const steps = parseSteps(activity.steps)
 
   return (
     <>
@@ -236,7 +236,7 @@ export function TherapistActivitySlideOver({
                 )}
               </p>
             </div>
-            {steps && (
+            {steps.length > 0 && (
               <div>
                 <p className="text-xs uppercase tracking-wide text-[--text-muted] mb-1">
                   Pasos

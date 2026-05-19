@@ -11,7 +11,7 @@ import { AssignedByBadge } from '../../../_shared/components/assigned-by-badge'
 import { ActivityAvatar } from '../../../_shared/components/activity-avatar'
 import { ActivityCategoryIcon } from '../../../_shared/components/activity-category-icon'
 import { ActivityStatusBadge } from '../../../_shared/components/activity-status-badge'
-import { formatDate } from '../../../_shared/utils'
+import { formatDate, parseSteps } from '../../../_shared/utils'
 import { CarerActivitiesChart } from './carer-activities-chart'
 
 export interface CarerDetailPanelProps {
@@ -299,13 +299,9 @@ function DetailContent({
             {activity.steps && (
               <Field label="Pasos">
                 <ol className="list-decimal space-y-0.5 pl-5">
-                  {activity.steps
-                    .split('\n')
-                    .map((s) => s.replace(/^\s*\d+[.)]\s*/, '').trim())
-                    .filter(Boolean)
-                    .map((step, idx) => (
-                      <li key={idx}>{step}</li>
-                    ))}
+                  {parseSteps(activity.steps).map((step, idx) => (
+                    <li key={idx}>{step}</li>
+                  ))}
                 </ol>
               </Field>
             )}

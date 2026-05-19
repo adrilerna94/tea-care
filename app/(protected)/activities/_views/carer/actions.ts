@@ -13,12 +13,31 @@ import type {
 } from '@/types/api'
 import type { CarerActivity } from '../../_shared/types'
 
+type RawChild = {
+  id: string
+  carerId: string
+  firstName: string
+  lastName: string
+  birthDate: string | null
+  notes: string | null
+  createdAt?: string
+}
+
 export async function getCarerChildrenAction(carerId: string): Promise<Child[]> {
-  const result = await apiFetch<ApiResponse<Child[]>>(
+  const result = await apiFetch<ApiResponse<RawChild[]>>(
     `/children/carer/${encodeURIComponent(carerId)}`,
   )
   if (!result.success || !result.data) return []
-  return result.data
+  return result.data.map((c) => ({
+    childId: c.id,
+    carerId: c.carerId,
+    firstName: c.firstName,
+    lastName: c.lastName,
+    fullName: `${c.firstName} ${c.lastName}`.trim(),
+    birthDate: c.birthDate,
+    notes: c.notes,
+    createdAt: c.createdAt ?? '',
+  }))
 }
 
 export async function getCarerActivitiesAction(
