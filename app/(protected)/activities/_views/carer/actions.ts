@@ -24,11 +24,16 @@ type RawChild = {
 }
 
 export async function getCarerChildrenAction(carerId: string): Promise<Child[]> {
-  const result = await apiFetch<ApiResponse<RawChild[]>>(
-    `/children/carer/${encodeURIComponent(carerId)}`,
-  )
-  if (!result.success || !result.data) return []
-  return result.data.map((c) => ({
+  const res = await apiFetchRaw(`/children/carer/${encodeURIComponent(carerId)}`, {
+    method: 'GET',
+    redirectOnForbidden: true,
+  })
+  if (!res.ok) {
+    throw new Error(`Error al cargar children (${res.status})`)
+  }
+  const body = (await res.json().catch(() => null)) as ApiResponse<RawChild[]> | null
+  if (!body?.success || !body.data) return []
+  return body.data.map((c) => ({
     childId: c.id,
     carerId: c.carerId,
     firstName: c.firstName,

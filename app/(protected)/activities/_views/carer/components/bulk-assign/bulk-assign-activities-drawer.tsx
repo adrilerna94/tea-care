@@ -78,7 +78,11 @@ export function BulkAssignActivitiesDrawer({
     if (!open) return
     getCarerChildrenAction(carerId)
       .then(setExistingChildren)
-      .catch(() => {
+      .catch((err: unknown) => {
+        toastError(
+          'Error al cargar children',
+          err instanceof Error ? err.message : 'No se pudieron cargar los children',
+        )
         setExistingChildren([])
       })
     getCarerActivitiesAction(carerId)
